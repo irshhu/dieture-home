@@ -238,14 +238,14 @@
     if (small) {
       z = window.innerWidth / 390;
       root.style.zoom = z;
-      root.style.height = (window.innerHeight / z) + 'px';
+      var strip = document.getElementById('vtoggle') ? 48 : 0; // v1 | v2 strip under the app
+      root.style.height = ((window.innerHeight - strip) / z) + 'px';
     } else {
       z = Math.min(1, (window.innerHeight - 48) / 844);
       root.style.zoom = z;
       root.style.height = '';
     }
     document.documentElement.classList.toggle('is-phone', small);
-    document.documentElement.style.setProperty('--phone-zoom', z);
   }
   window.addEventListener('resize', fit);
 
