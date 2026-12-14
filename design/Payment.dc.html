@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment and billing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F3F3F3; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.x-scroll { scrollbar-width: none; }
+.x-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { .x-anim { transition-duration: 1ms !important; } }
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F3F3F3; font-family: 'Poppins', system-ui, sans-serif; color: #0A0A0A; overflow: hidden">
+  <div style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+    <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+      <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#141414"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#141414"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#141414"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#141414"></rect></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.7a6.6 6.6 0 0 1 9.2 0M5.8 9.1a3.2 3.2 0 0 1 4.4 0" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"></path><circle cx="8" cy="11" r="1.1" fill="#141414"></circle></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#141414" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#141414"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#141414" fill-opacity="0.4"></rect></svg>
+    </div>
+  </div>
+  <div style="flex-shrink: 0; padding: 10px 24px 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 2px; min-width: 0">
+      <a href="Home.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; color: #0A0A0A"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; white-space: nowrap">Payment &amp; billing</h1>
+    </div>
+  </div>
+
+  <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 24px 32px 24px; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0 4px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Payment method</h2>
+    <div role="radiogroup" aria-label="Payment method" style="display: flex; flex-direction: column; gap: 12px">
+      <sc-for list="{{ rows }}" as="X" hint-placeholder-count="2">
+        <button type="button" role="radio" aria-checked="{{ X.checked }}" onClick="{{ X.pick }}" class="x-anim" style="{{ X.style }}"><span aria-hidden="true" style="{{ X.radio }}"><span style="{{ X.dot }}"></span></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 21px; font-weight: 600; color: #111111">{{ X.title }}</span><span style="font-size: 12.5px; line-height: 18px; color: #6B6B6B">{{ X.sub }}</span></span><span style="{{ X.defStyle }}">Default</span></button>
+      </sc-for>
+    </div>
+    <button type="button" onClick="{{ addCard }}" style="border: 1.5px dashed #CFCFCF; border-radius: 12px; background: none; padding: 16px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #8F1440"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="#8F1440" stroke-width="1.6" stroke-linecap="round"></path></svg>Add a new card</button>
+    <h2 style="margin: 10px 4px 0 4px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Billing history</h2>
+    <div style="border-radius: 12px; background: #FFFFFF; padding: 4px 20px">
+      <sc-for list="{{ bills }}" as="b" hint-placeholder-count="3">
+        <div style="{{ b.style }}"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 500">{{ b.title }}</span><span style="font-size: 12px; color: #777777">{{ b.date }}</span></span><span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 14px; font-weight: 600">{{ b.amount }}</span><button type="button" onClick="{{ b.open }}" style="border: none; background: none; padding: 2px 0; font-size: 12px; font-weight: 500; color: #8F1440; text-decoration: underline">Receipt</button></span></div>
+      </sc-for>
+    </div>
+  </div>
+  <div role="status" aria-live="polite" class="x-anim" style="{{ toastStyle }}">
+    <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ toastText }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ toastText: '', toastOn: false }, { sel: 0 });
+  }
+  toast(t) {
+    var self = this;
+    if (this._t) clearTimeout(this._t);
+    this.setState({ toastText: t, toastOn: true });
+    this._t = setTimeout(function () { self.setState({ toastOn: false }); }, 2400);
+  }
+  toastVals(bottom) {
+    var on = this.state.toastOn;
+    return { toastText: this.state.toastText || '', toastStyle: 'position: absolute; left: 24px; right: 24px; bottom: ' + (bottom || 32) + 'px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (on ? 1 : 0) + '; transform: translateY(' + (on ? '0' : '8px') + ')' };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var radioRow = function (on) { return 'width: 100%; box-sizing: border-box; border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 12px; text-align: left; transition: border-color 160ms ease, background-color 160ms ease; border: 1.5px solid ' + (on ? '#3E9A6E' : '#FFFFFF') + '; background: ' + (on ? '#EEF5F1' : '#FFFFFF'); };
+    var radio = function (on) { return 'width: 20px; height: 20px; box-sizing: border-box; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid ' + (on ? '#3E9A6E' : '#9A9A9A'); };
+    var dot = function (on) { return on ? 'width: 11px; height: 11px; border-radius: 50%; background: #3E9A6E' : 'display: none'; };
+    var M = [['Visa \u2022\u2022\u2022\u2022 4242', 'Expires 08/28'], ['Apple Pay', 'Pay with Face ID']];
+    var B = [['Dairy & Gluten Free \u00b7 1 month', '18 Nov 2026', '1,020 QAR'], ['Add-ons \u00b7 bread, juice', '2 Dec 2026', '33 QAR'], ['Dairy & Gluten Free \u00b7 1 week', '11 Nov 2026', '378 QAR']];
+    return Object.assign({
+      rows: M.map(function (r, i) { var on = i === st.sel; return { title: r[0], sub: r[1], checked: on ? 'true' : 'false', pick: function () { self.setState({ sel: i }); self.toast(r[0] + ' is now your default'); }, style: radioRow(on), radio: radio(on), dot: dot(on),
+        defStyle: on ? 'flex-shrink: 0; height: 22px; padding: 0 8px; border-radius: 6px; background: #EAF7EF; color: #14663A; display: inline-flex; align-items: center; font-size: 11px; font-weight: 500' : 'display: none' }; }),
+      addCard: function () { self.toast('Card entry isn\u2019t designed yet'); },
+      bills: B.map(function (b, i) { return { title: b[0], date: b[1], amount: b[2], open: function () { self.toast('Receipt sent to your email'); }, style: 'display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0' + (i < B.length - 1 ? '; border-bottom: 1px solid #EFEFEF' : '') }; })
+    }, this.toastVals());
+  }
+}
+</script>
+</body>
+</html>

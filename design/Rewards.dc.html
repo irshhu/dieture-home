@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get rewards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F3F3F3; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.x-scroll { scrollbar-width: none; }
+.x-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { .x-anim { transition-duration: 1ms !important; } }
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F3F3F3; font-family: 'Poppins', system-ui, sans-serif; color: #0A0A0A; overflow: hidden">
+  <div style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+    <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+      <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#141414"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#141414"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#141414"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#141414"></rect></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.7a6.6 6.6 0 0 1 9.2 0M5.8 9.1a3.2 3.2 0 0 1 4.4 0" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"></path><circle cx="8" cy="11" r="1.1" fill="#141414"></circle></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#141414" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#141414"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#141414" fill-opacity="0.4"></rect></svg>
+    </div>
+  </div>
+  <div style="flex-shrink: 0; padding: 10px 24px 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 2px; min-width: 0">
+      <a href="Home.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; color: #0A0A0A"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; white-space: nowrap">Get Rewards</h1>
+    </div>
+  </div>
+
+  <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 24px 32px 24px; display: flex; flex-direction: column; gap: 12px">
+    <div style="border-radius: 12px; background: #0B0B0B; color: #FFFFFF; padding: 20px; display: flex; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #A1A1A1">Your points</span><span style="font-size: 28px; line-height: 34px; font-weight: 600; color: #81FE9C">{{ points }}</span></span><img src="/_blob/9bde7ea64fd8912e333fd7e4c6b0c87b" alt="" width="72" height="54" style="width: 72px; height: 54px; object-fit: contain; filter: invert(1) brightness(1.4)"></div>
+    <p style="margin: 4px 4px 0 4px; font-size: 12px; line-height: 18px; color: #6B6B6B">Redeemed rewards arrive with your next delivery.</p>
+    <sc-for list="{{ rewards }}" as="r" hint-placeholder-count="4">
+      <div style="border-radius: 12px; background: #FFFFFF; padding: 16px 20px; display: flex; align-items: center; gap: 14px">
+        <span aria-hidden="true" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: #FBEFF3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8F1440" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.2S14 7 12 7z"></path></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 500">{{ r.name }}</span><span style="font-size: 12px; line-height: 17px; color: #777777">{{ r.cost }}</span>
+          <span aria-hidden="true" style="margin-top: 6px; height: 3px; border-radius: 3px; background: #EFEFEF; overflow: hidden"><span style="{{ r.bar }}"></span></span></span>
+        <button type="button" onClick="{{ r.redeem }}" style="{{ r.btnStyle }}">{{ r.btnText }}</button>
+      </div>
+    </sc-for>
+    <a href="PlayWin.dc.html" style="margin-top: 4px; text-align: center; font-size: 13px; font-weight: 500; color: #8F1440; text-decoration: underline; padding: 8px">Earn more points in Play &amp; Win</a>
+  </div>
+  <div role="status" aria-live="polite" class="x-anim" style="{{ toastStyle }}">
+    <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ toastText }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ toastText: '', toastOn: false }, { points: 640, redeemed: {} });
+  }
+  toast(t) {
+    var self = this;
+    if (this._t) clearTimeout(this._t);
+    this.setState({ toastText: t, toastOn: true });
+    this._t = setTimeout(function () { self.setState({ toastOn: false }); }, 2400);
+  }
+  toastVals(bottom) {
+    var on = this.state.toastOn;
+    return { toastText: this.state.toastText || '', toastStyle: 'position: absolute; left: 24px; right: 24px; bottom: ' + (bottom || 32) + 'px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (on ? 1 : 0) + '; transform: translateY(' + (on ? '0' : '8px') + ')' };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var pts = st.points;
+    var R = [['Free Dieture bread', 200], ['Free cold-pressed juice', 250], ['Free protein snack box', 500], ['10% off your next renewal', 800], ['Free 1-day trial for a friend', 1200]];
+    return Object.assign({
+      points: pts + ' pts',
+      rewards: R.map(function (r) { var red = !!(st.redeemed || {})[r[0]], can = pts >= r[1] && !red;
+        return { name: r[0], cost: red ? 'Redeemed · arrives Tue, 15 Dec' : (can ? r[1] + ' points' : r[1] + ' points · ' + (r[1] - pts) + ' to go'),
+          bar: 'display: block; height: 100%; background: ' + (can || red ? '#1E986B' : '#8F1440') + '; width: ' + (red ? 100 : Math.min(100, Math.round(pts / r[1] * 100))) + '%',
+          btnText: red ? 'Redeemed' : 'Redeem',
+          redeem: function () { if (!can) return; var m = Object.assign({}, self.state.redeemed || {}); m[r[0]] = true; self.setState({ redeemed: m, points: pts - r[1] }); self.toast(r[0] + ' added to your next delivery'); },
+          btnStyle: 'flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 36px; font-size: 12.5px; font-weight: 500; ' + (red ? 'border: none; background: #EAF7EF; color: #14663A; pointer-events: none' : (can ? 'border: none; background: #0B0B0B; color: #FFFFFF' : 'border: 1px solid #E2E2E2; background: #FFFFFF; color: #B0B0B0; pointer-events: none')) }; })
+    }, this.toastVals());
+  }
+}
+</script>
+</body>
+</html>

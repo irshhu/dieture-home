@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F3F3">
+<title>Dieture home · Dieture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F3F3F3; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.sr-input::placeholder { color: #B0B0B0; }
+.sr-input::-webkit-search-cancel-button { display: none; }
+.sr-scroll { scrollbar-width: none; }
+.sr-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { .sr-anim { transition-duration: 1ms !important; } }
+</style>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="caption"><b>Dieture app</b><span>Homepage prototype. Tap around: every card, link and button works.</span></div>
+<div id="stage"><div id="phone"></div></div>
+<template id="dc-tpl"><div style="width: 390px; height: 2200px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F3F3F3; font-family: 'Poppins', system-ui, sans-serif; color: #0A0A0A; overflow: hidden">
+  <div class="sr-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 32px; display: flex; flex-direction: column">
+
+  <header style="position: relative; height: 283px; flex-shrink: 0; overflow: hidden; background: #121212; color: #FFFFFF; border-bottom-right-radius: 24px; border-bottom-left-radius: 24px">
+    <img src="assets/0cf4261df62ac4ab3060c58589d55dad.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+
+    <div style="position: absolute; left: 34px; right: 33px; top: 24px; height: 15px; display: flex; align-items: center; justify-content: space-between">
+      <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+      <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+        <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#FFFFFF"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#FFFFFF"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#FFFFFF"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#FFFFFF"></rect></svg>
+        <svg width="15" height="11" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.7a6.6 6.6 0 0 1 9.2 0M5.8 9.1a3.2 3.2 0 0 1 4.4 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><circle cx="8" cy="11" r="1.1" fill="#FFFFFF"></circle></svg>
+        <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#FFFFFF"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#FFFFFF" fill-opacity="0.4"></rect></svg>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 24px; top: 63px; display: flex; align-items: flex-end; gap: 12px">
+      <img src="assets/1b574c299ef7d17a50937c20b93cc1fa.png" alt="Your profile" width="42" height="42" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; display: block; flex-shrink: 0">
+      <div style="display: flex; flex-direction: column">
+        <span style="font-size: 9px; line-height: 14px; font-weight: 200; letter-spacing: 2px; text-transform: uppercase">Good Morning</span>
+        <span style="font-size: 16px; line-height: 24px; font-weight: 600">Nuwaid Poker</span>
+      </div>
+    </div>
+
+    <div style="position: absolute; right: 24px; top: 59px; display: flex; align-items: center; gap: 12px">
+      <a href="Search.dc.html" aria-label="Search" style="width: 49px; height: 49px; border-radius: 50%; border: none; padding: 0; background: rgba(245, 245, 245, 0.1); -webkit-backdrop-filter: blur(8.5px); backdrop-filter: blur(8.5px); display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.2" fill="none" stroke="#FFFFFF" stroke-width="1.3"></circle><path d="M11 11l3.4 3.4" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"></path></svg>
+      </a>
+      <a href="Help.dc.html" aria-label="Customer support" style="width: 49px; height: 49px; border-radius: 50%; border: none; padding: 0; background: rgba(245, 245, 245, 0.1); -webkit-backdrop-filter: blur(8.5px); backdrop-filter: blur(8.5px); display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+        <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><path d="M2.6 10V8.3a5.9 5.9 0 0 1 11.8 0V10" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"></path><rect x="2" y="9" width="3" height="4.4" rx="1.3" fill="none" stroke="#FFFFFF" stroke-width="1.3"></rect><rect x="12" y="9" width="3" height="4.4" rx="1.3" fill="none" stroke="#FFFFFF" stroke-width="1.3"></rect><path d="M13.5 13.4c0 1.4-1.5 2.2-4 2.2" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"></path></svg>
+      </a>
+    </div>
+
+    <p style="position: absolute; left: 24px; top: 184px; margin: 0; font-size: 10px; line-height: 15px; font-weight: 500; letter-spacing: 1.4px; color: #B99E92; white-space: nowrap">YOU ARE THE NATION'S TREASURE</p>
+    <p style="position: absolute; left: 24px; top: 220px; margin: 0; width: 140px; color: #EAEAEA; line-height: 1.1">
+      <span style="display: block; font-size: 12.5px; font-weight: 300">Happy Qatar</span>
+      <span style="display: block; font-size: 17.2px; font-weight: 600">National Day</span>
+    </p>
+  </header>
+
+  <section aria-labelledby="plan-title" style="margin: 20px 24px 0 24px; flex-shrink: 0; border-radius: 12px; background: #000000; padding: 20px; display: flex; flex-direction: column; gap: 6px; color: #FFFFFF">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between">
+        <span style="font-size: 10px; line-height: 12px; letter-spacing: 0.3px; text-transform: uppercase; color: #A1A1A1">{{ pcLabel }}</span>
+        <span style="{{ tagStyle }}"><span aria-hidden="true" style="{{ tagDot }}"></span>{{ tagText }}</span>
+      </div>
+      <h2 id="plan-title" style="margin: 0; font-size: 16px; line-height: 1.2; font-weight: 600">{{ pcTitle }}</h2>
+      <div style="padding-top: 4px; font-size: 12px; line-height: 1.3; color: #7C7C7C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ pcMeta }}</div>
+    </div>
+    <div style="{{ pcChipsStyle }}">
+      <sc-for list="{{ pcChips }}" as="pch" hint-placeholder-count="4">
+        <span style="height: 24px; padding: 0 10px; border-radius: 24px; border: 1px solid #2E2E2E; display: inline-flex; align-items: center; font-size: 11px; color: #C9C9C9">{{ pch.label }}</span>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="flex: 1; min-width: 0; padding-top: 4px; display: flex; flex-direction: column; gap: 12px">
+        <div aria-hidden="true" style="{{ pcTrackStyle }}"><span style="{{ pcFillStyle }}"></span></div>
+        <div style="display: flex; align-items: flex-end; gap: 4px; white-space: nowrap">
+          <span style="{{ pcStatStyle }}"><span style="{{ pcBigStyle }}">{{ pcBig }}</span><span style="font-size: 12px; color: #C9C9C9">{{ pcSmall }}</span></span>
+          <span style="font-size: 12px; line-height: 12px; color: #C9C9C9; overflow: hidden; text-overflow: ellipsis">{{ pcStatLabel }}</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0">
+        <a href="{{ pcHref }}" style="{{ pcLinkStyle }}">{{ pcCta }}</a>
+        <button type="button" onClick="{{ pcAction }}" style="{{ pcBtnStyle }}">{{ pcCta }}</button>
+        <span style="{{ pcNoteStyle }}">{{ pcNote }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="qa-title" style="margin: 24px 24px 0 24px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px">
+    <h2 id="qa-title" style="margin: 0; font-size: 14px; line-height: 21px; font-weight: 500; letter-spacing: -0.3px; color: #595959">Quick Actions</h2>
+    <div style="display: flex; align-items: flex-start; justify-content: space-between">
+      <sc-for list="{{ qaItems }}" as="qi" hint-placeholder-count="5">
+        <button type="button" aria-expanded="{{ qi.expanded }}" onClick="{{ qi.open }}" style="width: 58px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #000000">
+          <span aria-hidden="true" style="width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.87); display: flex; align-items: center; justify-content: center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ qi.icon }}"></path></svg>
+          </span>
+          <span style="width: 50px; font-size: 12px; line-height: 1.2; text-align: center">{{ qi.label }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="{{ qaMoreStyle }}">
+      <sc-for list="{{ qaMore }}" as="qm" hint-placeholder-count="5">
+        <a href="{{ qm.href }}" style="{{ qm.linkStyle }}">
+          <span aria-hidden="true" style="width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.87); display: flex; align-items: center; justify-content: center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ qm.icon }}"></path></svg>
+          </span>
+          <span style="width: 54px; font-size: 12px; line-height: 1.2; text-align: center">{{ qm.label }}</span>
+        </a>
+        <button type="button" onClick="{{ qm.open }}" style="{{ qm.btnStyle }}">
+          <span aria-hidden="true" style="width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.87); display: flex; align-items: center; justify-content: center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ qm.icon }}"></path></svg>
+          </span>
+          <span style="width: 54px; font-size: 12px; line-height: 1.2; text-align: center">{{ qm.label }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="dl-title" style="margin: 24px 24px 0 24px; flex-shrink: 0; border-radius: 12px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span aria-hidden="true" style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; background: #F4F4F4; display: flex; align-items: center; justify-content: center">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#151515" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h12.5v10.5H3.5z"></path><path d="M16 12h4.6l3.9 3.9V19H16"></path><circle cx="8" cy="20.5" r="2"></circle><circle cx="20" cy="20.5" r="2"></circle></svg>
+      </span>
+      <h2 id="dl-title" style="flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 18px; font-weight: 600; color: #000000">{{ dlHeading }}</h2>
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0">
+        <span style="{{ dlTagStyle }}"><span aria-hidden="true" style="{{ dlTagDot }}"></span>{{ dlTag }}</span>
+        <span style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span style="{{ dlOldStyle }}">{{ dlOld }}</span><span style="{{ dlTimeStyle }}">{{ dlTime }}</span></span>
+      </div>
+    </div>
+
+    <ol aria-label="Delivery progress" style="{{ dlTrackerStyle }}">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+        <li aria-current="{{ st.current }}" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px">
+          <span style="width: 100%; display: flex; align-items: center; padding: 5px 0">
+            <span style="{{ st.lineL }}"></span>
+            <span style="{{ st.dotStyle }}">
+              <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="{{ st.tickStyle }}"><path d="M2.2 5.6l2.1 2.1 4.5-4.6" fill="none" stroke="#8F1440" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="{{ st.crossStyle }}"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5" fill="none" stroke="#D93F3F" stroke-width="1.4" stroke-linecap="round"></path></svg>
+              <span aria-hidden="true" style="{{ st.coreStyle }}"></span>
+            </span>
+            <span style="{{ st.lineR }}"></span>
+          </span>
+          <span style="{{ st.labelStyle }}">{{ st.label }}</span>
+        </li>
+      </sc-for>
+    </ol>
+
+    <div style="{{ dlMsgStyle }}">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M9 8.2v4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path><circle cx="9" cy="5.6" r="0.9" fill="currentColor"></circle></svg>
+      <span>{{ dlMsg }}</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{ dlRows }}" as="dr" hint-placeholder-count="2">
+        <a href="{{ dr.href }}" style="{{ dr.linkStyle }}">
+          <span style="display: flex; align-items: center; gap: 12px; min-width: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{ dr.icon }}"></path></svg><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; line-height: 21px; font-weight: 500">{{ dr.title }}</span><span style="font-size: 12px; line-height: 18px; color: #777777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ dr.sub }}</span></span></span>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <button type="button" onClick="{{ dr.open }}" style="{{ dr.btnStyle }}">
+          <span style="display: flex; align-items: center; gap: 12px; min-width: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{ dr.icon }}"></path></svg><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; line-height: 21px; font-weight: 500">{{ dr.title }}</span><span style="font-size: 12px; line-height: 18px; color: #777777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ dr.sub }}</span></span></span>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="cal-title" style="margin: 24px 24px 0 24px; flex-shrink: 0; border-radius: 12px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 8px; border-radius: 999px; background: #FBEFF3; color: #8F1440; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap">
+        <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #8F1440; display: flex; align-items: center; justify-content: center">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="{{ goalIcon }}" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+        <span><span style="color: #A3566F">Goal ·</span> {{ goal }}</span>
+      </span>
+      <button type="button" onClick="{{ openCal }}" style="flex-shrink: 0; border: none; background: none; padding: 0; font-size: 12px; line-height: 20px; font-weight: 500; color: #8F1440; text-decoration: underline; white-space: nowrap">Edit daily calories</button>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 id="cal-title" style="margin: 0; font-size: 12px; line-height: 18px; font-weight: 400; color: #5E5E5E">Daily Calories</h2>
+        <div style="display: flex; flex-direction: column; white-space: nowrap">
+          <span style="font-size: 24px; line-height: 34px; font-weight: 600; color: #111111">{{ kcal }}</span>
+          <span style="font-size: 12px; line-height: 1.4; font-weight: 500; color: #959595">KCAL/DAY</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <sc-for list="{{ macros }}" as="mc" hint-placeholder-count="3">
+          <div style="width: 61px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+            <div role="img" aria-label="{{ mc.aria }}" style="position: relative; width: 61px; height: 61px">
+              <svg width="61" height="61" viewBox="0 0 61 61" aria-hidden="true" style="display: block">
+                <circle cx="30.5" cy="30.5" r="27.5" fill="none" stroke="#E2E2E2" stroke-width="5"></circle>
+                <circle cx="30.5" cy="30.5" r="27.5" fill="none" stroke="{{ mc.color }}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ mc.dash }}"></circle>
+              </svg>
+              <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #111111; white-space: nowrap"><span style="font-size: 16px; line-height: 1.2; font-weight: 600">{{ mc.grams }}</span><span style="font-size: 14px; line-height: 1.2; font-weight: 500">g</span></span>
+            </div>
+            <span style="font-size: 10px; line-height: 1.2; font-weight: 500; letter-spacing: 0.4px; text-transform: uppercase; color: #494949">{{ mc.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cur-title" style="margin-top: 24px; flex-shrink: 0; display: flex; flex-direction: column; gap: 13px">
+    <div style="padding: 0 24px; display: flex; align-items: center; justify-content: space-between">
+      <h2 id="cur-title" style="margin: 0; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Curated for you</h2>
+      <a href="Shop.dc.html" style="border: none; background: none; padding: 0; font-size: 12px; line-height: 18px; font-weight: 600; color: #000000">Shop Now</a>
+    </div>
+    <div class="sr-scroll" style="display: flex; overflow-x: auto; padding: 0 24px; scroll-padding: 0 24px">
+      <a href="Shop.dc.html" style="width: 77.5px; flex-shrink: 0; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; color: #262626">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <img src="assets/f912510925862a8a66b8700092bf1b94.png" alt="" width="43" height="43" style="width: 43px; height: 43px; object-fit: contain; display: block">
+        </span>
+        <span style="padding-top: 8px; font-size: 10px; line-height: 1.2; font-weight: 500; text-align: center">Dieture<br>Bread</span>
+      </a>
+      <a href="Shop.dc.html" style="width: 77.5px; flex-shrink: 0; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; color: #262626">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <img src="assets/78a6869411a59f7716b44a4a3292a121.png" alt="" width="43" height="43" style="width: 43px; height: 43px; object-fit: contain; display: block">
+        </span>
+        <span style="padding-top: 8px; font-size: 10px; line-height: 1.2; font-weight: 500; text-align: center">Kids<br>Meals</span>
+      </a>
+      <a href="Shop.dc.html" style="width: 77.5px; flex-shrink: 0; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; color: #262626">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <img src="assets/4e5ed0713889615b842dc229452d1054.png" alt="" width="43" height="43" style="width: 43px; height: 43px; object-fit: contain; display: block">
+        </span>
+        <span style="padding-top: 8px; font-size: 10px; line-height: 1.2; font-weight: 500; text-align: center">Healthy<br>Snacks</span>
+      </a>
+      <a href="Shop.dc.html" style="width: 77.5px; flex-shrink: 0; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; color: #262626">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <img src="assets/4a4a7b6e8e77632d155ae85d8fe3d7e8.png" alt="" width="43" height="43" style="width: 43px; height: 43px; object-fit: contain; display: block">
+        </span>
+        <span style="padding-top: 8px; font-size: 10px; line-height: 1.2; font-weight: 500; text-align: center">Desire<br>Chocolate</span>
+      </a>
+      <a href="Shop.dc.html" style="width: 77.5px; flex-shrink: 0; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; color: #262626">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <img src="assets/5572f593d82e358339a88b0f70207e5e.png" alt="" width="43" height="43" style="width: 43px; height: 43px; object-fit: contain; display: block">
+        </span>
+        <span style="padding-top: 8px; font-size: 10px; line-height: 1.2; font-weight: 500; text-align: center">Detox</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="pg-title" style="margin: 24px 24px 0 24px; flex-shrink: 0; display: flex; flex-direction: column; gap: 13px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <h2 id="pg-title" style="margin: 0; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Your progress</h2>
+      <a href="Progress.dc.html" style="border: none; background: none; padding: 0; font-size: 12px; line-height: 18px; font-weight: 600; color: #000000">View Details</a>
+    </div>
+    <div style="border-radius: 12px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; line-height: 18px; color: #5E5E5E">Current weight</span>
+          <div style="display: flex; flex-direction: column; align-items: flex-start">
+            <span style="white-space: nowrap; color: #111111"><span style="font-size: 28px; line-height: 35px; font-weight: 600">{{ weightNow }}</span> <span style="font-size: 16px; line-height: 18px; font-weight: 500; color: #555555">kg</span></span>
+            <span style="height: 23px; padding: 0 10px; border-radius: 999px; background: #EAF7EF; display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; color: #14663A; white-space: nowrap">{{ weightChange }}</span>
+          </div>
+        </div>
+        <svg width="147" height="83" viewBox="0 0 147 83" role="img" aria-label="Weight trend, rising from 62.0 to 64.4 kg" style="flex-shrink: 0; display: block">
+          <defs><linearGradient id="pg-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3BAE7E" stop-opacity="0.35"></stop><stop offset="1" stop-color="#3BAE7E" stop-opacity="0"></stop></linearGradient></defs>
+          <path d="M4 72 L32 56 L58 52 L78 36 L98 28 L122 20 L132 4 L144 4 L144 83 L4 83 Z" fill="url(#pg-fill)"></path>
+          <path d="M4 72 L32 56 L58 52 L78 36 L98 28 L122 20 L132 4 L144 4" fill="none" stroke="#3BAE7E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"></path>
+          <circle cx="4" cy="72" r="2.4" fill="#FFFFFF" stroke="#3BAE7E" stroke-width="1.2"></circle><circle cx="32" cy="56" r="2.4" fill="#FFFFFF" stroke="#3BAE7E" stroke-width="1.2"></circle><circle cx="58" cy="52" r="2.4" fill="#FFFFFF" stroke="#3BAE7E" stroke-width="1.2"></circle><circle cx="78" cy="36" r="2.4" fill="#FFFFFF" stroke="#3BAE7E" stroke-width="1.2"></circle><circle cx="98" cy="28" r="2.4" fill="#FFFFFF" stroke="#3BAE7E" stroke-width="1.2"></circle><circle cx="122" cy="20" r="2.4" fill="#FFFFFF" stroke="#3BAE7E" stroke-width="1.2"></circle><circle cx="132" cy="4" r="2.4" fill="#FFFFFF" stroke="#3BAE7E" stroke-width="1.2"></circle>
+        </svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div role="progressbar" aria-label="Progress to goal weight" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ goalPct }}" style="height: 3px; border-radius: 3px; background: #E6E6E6; overflow: hidden">
+          <div style="{{ goalBar }}"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 18px; color: #5E5E5E; white-space: nowrap">
+          <span>Started at {{ weightStart }} kg</span>
+          <span>{{ goalText }}</span>
+        </div>
+      </div>
+      <span aria-hidden="true" style="height: 1px; background: #EBEBEB"></span>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; color: #5E5E5E">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000000" stroke-width="1.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><rect x="1.8" y="1.8" width="12.4" height="12.4" rx="3"></rect><path d="M4.8 8.2a3.2 3.2 0 0 1 6.4 0"></path><path d="M8 8.2l1.3-1.5"></path></svg>
+        <span>Synced from your scale · Today, 6:42 AM</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rw-title" style="margin: 24px 24px 0 24px; flex-shrink: 0; display: flex; flex-direction: column; gap: 13px">
+    <h2 id="rw-title" style="margin: 0; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Rewards and points</h2>
+    <div style="display: flex; gap: 12px">
+      <a href="PlayWin.dc.html" style="position: relative; flex: 1; min-width: 0; height: 116px; box-sizing: border-box; border: none; border-radius: 12px; background: #FFFFFF; padding: 20px; overflow: hidden; display: flex; flex-direction: column; gap: 4px; text-align: left; color: #111111">
+        <img src="assets/d656ee46e73e299d758eb355d194d91b.png" alt="" style="position: absolute; left: 85px; top: 12px; width: 87px; height: 58px; object-fit: contain; pointer-events: none">
+        <span style="position: relative; font-size: 16px; line-height: 20px; font-weight: 600">Play<br>&amp; Win</span>
+        <span style="position: relative; font-size: 12px; line-height: 16px; color: #5D5D5D">Collect points.<br>Unlock rewards.</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="position: absolute; right: 20px; bottom: 20px"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#8F1440" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <a href="Rewards.dc.html" style="position: relative; flex: 1; min-width: 0; height: 116px; box-sizing: border-box; border: none; border-radius: 12px; background: #FFFFFF; padding: 20px; overflow: hidden; display: flex; flex-direction: column; gap: 4px; text-align: left; color: #111111">
+        <img src="assets/9bde7ea64fd8912e333fd7e4c6b0c87b.png" alt="" style="position: absolute; left: 86px; top: 7px; width: 86px; height: 64px; object-fit: contain; pointer-events: none">
+        <span style="position: relative; font-size: 16px; line-height: 20px; font-weight: 600">Get<br>Rewards</span>
+        <span style="position: relative; font-size: 12px; line-height: 16px; color: #5D5D5D">Every point<br>brings you closer.</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="position: absolute; right: 20px; bottom: 20px"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#8F1440" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="kt-title" style="margin: 24px 24px 0 24px; flex-shrink: 0; border-radius: 12px; background: #FFFFFF; padding: 20px; display: flex; align-items: flex-start; gap: 16px">
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+      <h2 id="kt-title" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: #111111">From our kitchen</h2>
+      <p style="margin: 0; font-size: 12px; line-height: 18px; color: #777777">This week we’re cooking with fresh herbs and seasonal produce.</p>
+    </div>
+    <button type="button" aria-label="Play video: Plating tricks, 30 seconds" onClick="{{ openVideo }}" style="width: 92px; flex-shrink: 0; margin-top: -7px; border: none; background: none; padding: 0; display: flex; flex-direction: column; gap: 8px; text-align: left; color: #000000">
+      <img src="assets/d07b6e9438c28b125b4b083a81a144eb.png" alt="" width="92" height="62" style="width: 92px; height: 62px; border-radius: 6px; object-fit: cover; display: block">
+      <span style="display: flex; align-items: center; gap: 8px">
+        <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #F1F1F1; display: flex; align-items: center; justify-content: center">
+          <svg width="8" height="9" viewBox="0 0 8 9"><path d="M1 0.8v7.4L7.2 4.5z" fill="#8F1440"></path></svg>
+        </span>
+        <span style="display: flex; flex-direction: column">
+          <span style="font-size: 10px; line-height: 13px">Plating tricks</span>
+          <span style="font-size: 9px; line-height: 12px; color: #555555">30 sec</span>
+        </span>
+      </span>
+    </button>
+  </section>
+
+  <section aria-labelledby="bp-title" style="margin-top: 24px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="padding: 0 24px; display: flex; flex-direction: column; gap: 2px">
+      <h2 id="bp-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #111111">Best Pairing</h2>
+      <p style="margin: 0; font-size: 12px; line-height: 18px; color: #5E5E5E">Arrives with your meals · Wed, 2 Dec</p>
+    </div>
+    <div class="sr-scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 24px; scroll-padding: 0 24px">
+      <sc-for list="{{ addons }}" as="ad" hint-placeholder-count="3">
+        <article style="width: 160px; flex-shrink: 0; border-radius: 12px; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column">
+          <img src="{{ ad.photo }}" alt="{{ ad.name }}" width="160" height="104" style="width: 160px; height: 104px; object-fit: cover; display: block">
+          <div style="padding: 14px; display: flex; flex-direction: column; gap: 4px; white-space: nowrap">
+            <h3 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; color: #111111">{{ ad.name }}</h3>
+            <span style="font-size: 11px; line-height: 16px; color: #5E5E5E">{{ ad.sub }}</span>
+          </div>
+          <div style="padding: 0 14px 14px 14px; display: flex; align-items: center; justify-content: space-between">
+            <span style="font-size: 12px; line-height: 18px; font-weight: 600; color: #111111; white-space: nowrap">{{ ad.price }}</span>
+            <button type="button" aria-label="{{ ad.btnLabel }}" aria-pressed="{{ ad.pressed }}" onClick="{{ ad.toggle }}" style="{{ ad.btnStyle }}">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="{{ ad.plusStyle }}"><path d="M10 4.5v11M4.5 10h11" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"></path></svg>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="{{ ad.tickStyle }}"><path d="M5 10.4l3.2 3.2L15 6.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  </div>
+
+  <div aria-hidden="{{ qsHidden }}" onClick="{{ closeSheet }}" class="sr-anim" style="{{ qsBackdrop }}"></div>
+  <div role="dialog" aria-modal="true" aria-label="{{ qsLabel }}" aria-hidden="{{ qsHidden }}" class="sr-anim" style="{{ qsSheet }}">
+    <div aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 5px; border-radius: 3px; background: #D9D9D9; margin: 10px auto 0 auto"></div>
+    <div class="sr-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 24px 28px 24px">
+
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 4px; min-width: 0">
+          <button type="button" aria-label="Back" onClick="{{ swapBack }}" style="{{ qsBackStyle }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">{{ qsTitle }}</h2>
+        </div>
+        <button type="button" aria-label="Close" onClick="{{ closeSheet }}" style="width: 40px; height: 40px; flex-shrink: 0; margin-right: -8px; border: none; border-radius: 50%; background: #F3F3F3; padding: 0; display: flex; align-items: center; justify-content: center">
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <p style="{{ qsSubStyle }}">{{ qsSub }}</p>
+
+      <div style="{{ pnPause }}">
+        <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Pause from</div>
+        <div class="sr-scroll" style="margin: 10px -24px 0 -24px; padding: 0 24px; display: flex; gap: 8px; overflow-x: auto">
+          <sc-for list="{{ pauseDays }}" as="pd" hint-placeholder-count="7">
+            <button type="button" aria-pressed="{{ pd.pressed }}" aria-label="{{ pd.aria }}" onClick="{{ pd.pick }}" class="sr-anim" style="{{ pd.style }}">
+              <span style="{{ pd.wdStyle }}">{{ pd.wd }}</span>
+              <span style="font-size: 17px; line-height: 22px; font-weight: 600">{{ pd.num }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 20px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">For how long</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ pauseLens }}" as="pl" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{ pl.pressed }}" onClick="{{ pl.pick }}" class="sr-anim" style="{{ pl.style }}">{{ pl.label }}</button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 20px; border-radius: 12px; background: #F5F5F5; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 14px; line-height: 20px; font-weight: 600">{{ pauseRange }}</span>
+          <span style="font-size: 12px; line-height: 18px; color: #6B6B6B">{{ pauseEnd }}</span>
+        </div>
+        <button type="button" onClick="{{ confirmPause }}" style="margin-top: 20px; width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">Pause deliveries</button>
+      </div>
+
+      <div style="{{ pnSwapList }}">
+        <sc-for list="{{ swapRows }}" as="sw" hint-placeholder-count="4">
+          <button type="button" onClick="{{ sw.pick }}" style="{{ sw.style }}">
+            <img src="{{ sw.photo }}" alt="" width="52" height="52" style="width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; display: block">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left">
+              <span style="font-size: 10px; line-height: 14px; letter-spacing: 1px; font-weight: 500; color: #1F8A5F">{{ sw.slot }}</span>
+              <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ sw.name }}</span>
+              <span style="font-size: 11.5px; line-height: 16px; color: #777777">{{ sw.kcal }}</span>
+            </span>
+            <span style="flex-shrink: 0; height: 32px; padding: 0 12px; border-radius: 32px; border: 1px solid #D6D6D6; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #111111"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 6.5h10l-2.6-2.6M14.5 11.5h-10l2.6 2.6" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Swap</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="{{ pnSwapAlts }}">
+        <div role="radiogroup" aria-label="Choose a dish" style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ swapAlts }}" as="al" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{ al.checked }}" onClick="{{ al.pick }}" class="sr-anim" style="{{ al.style }}">
+              <img src="{{ al.photo }}" alt="" width="56" height="56" style="width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex-shrink: 0; display: block">
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left">
+                <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #111111">{{ al.name }}</span>
+                <span style="font-size: 11.5px; line-height: 16px; color: #777777">{{ al.kcal }}</span>
+              </span>
+              <span aria-hidden="true" style="{{ al.radio }}"><span style="{{ al.dot }}"></span></span>
+            </button>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{ confirmSwap }}" style="{{ swapBtnStyle }}">Swap dish</button>
+      </div>
+
+      <div style="{{ pnSwitch }}">
+        <div role="radiogroup" aria-label="Meal plans" style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ switchPlans }}" as="sp" hint-placeholder-count="5">
+            <button type="button" role="radio" aria-checked="{{ sp.checked }}" onClick="{{ sp.pick }}" class="sr-anim" style="{{ sp.style }}">
+              <span aria-hidden="true" style="{{ sp.radio }}"><span style="{{ sp.dot }}"></span></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left">
+                <span style="font-size: 15px; line-height: 21px; font-weight: 600; color: #111111">{{ sp.name }}</span>
+                <span style="font-size: 12px; line-height: 17px; color: #6B6B6B">{{ sp.desc }}</span>
+              </span>
+              <span style="{{ sp.currentStyle }}">Current</span>
+            </button>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{ confirmSwitch }}" style="{{ switchBtnStyle }}">{{ switchBtnText }}</button>
+      </div>
+
+      <div style="{{ pnMeals }}">
+        <div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #EFEFEF; padding: 4px 16px">
+          <sc-for list="{{ mealRows }}" as="mr" hint-placeholder-count="4">
+            <div style="{{ mr.style }}">
+              <span style="display: flex; flex-direction: column">
+                <span style="font-size: 14px; line-height: 20px; font-weight: 500">{{ mr.label }}</span>
+                <span style="font-size: 11.5px; line-height: 16px; color: #8A8A8A">{{ mr.hint }}</span>
+              </span>
+              <span style="display: flex; align-items: center; gap: 4px">
+                <button type="button" aria-label="{{ mr.minusLabel }}" onClick="{{ mr.minus }}" style="{{ mr.minusStyle }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+                <span aria-live="polite" style="width: 28px; text-align: center; font-size: 16px; line-height: 22px; font-weight: 600">{{ mr.count }}</span>
+                <button type="button" aria-label="{{ mr.plusLabel }}" onClick="{{ mr.plus }}" style="{{ mr.plusStyle }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7 3v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 12px 4px 0 4px; font-size: 12px; line-height: 18px; color: #6B6B6B">{{ mealsSummary }}</p>
+        <button type="button" onClick="{{ saveMeals }}" style="{{ mealsBtnStyle }}">Save changes</button>
+      </div>
+
+      <div style="{{ pnAll }}">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ allActions }}" as="aa" hint-placeholder-count="9">
+            <button type="button" onClick="{{ aa.open }}" style="border: none; border-radius: 12px; background: #F5F5F5; padding: 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #111111">
+              <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ aa.icon }}"></path></svg>
+              </span>
+              <span style="font-size: 11.5px; line-height: 15px; text-align: center">{{ aa.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="{{ pnSupport }}">
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{ supportRows }}" as="su" hint-placeholder-count="4">
+            <button type="button" onClick="{{ su.open }}" style="{{ su.style }}">
+              <span aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #F5F5F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ su.icon }}"></path></svg></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left"><span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #111111">{{ su.title }}</span><span style="font-size: 12px; line-height: 17px; color: #777777">{{ su.sub }}</span></span>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="{{ pnInstr }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ instrChips }}" as="ic" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{ ic.pressed }}" onClick="{{ ic.toggle }}" class="sr-anim" style="{{ ic.style }}">{{ ic.label }}</button>
+          </sc-for>
+        </div>
+        <label for="dl-note" style="display: block; margin-top: 18px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Note for the driver</label>
+        <textarea id="dl-note" rows="3" placeholder="e.g. Building 12, 3rd floor, flat 304" value="{{ instrText }}" onChange="{{ onInstr }}" style="margin-top: 8px; width: 100%; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #E2E2E2; padding: 12px 14px; font-family: inherit; font-size: 14px; line-height: 20px; color: #111111; resize: none; outline: none"></textarea>
+        <button type="button" onClick="{{ saveInstr }}" style="margin-top: 20px; width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">Save instructions</button>
+      </div>
+
+      <div style="{{ pnToday }}">
+        <sc-for list="{{ todayRows }}" as="tr" hint-placeholder-count="4">
+          <div style="{{ tr.style }}">
+            <img src="{{ tr.photo }}" alt="" width="52" height="52" style="width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; display: block">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+              <span style="font-size: 10px; line-height: 14px; letter-spacing: 1px; font-weight: 500; color: #1F8A5F">{{ tr.slot }}</span>
+              <span style="font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ tr.name }}</span>
+              <span style="font-size: 11.5px; line-height: 16px; color: #777777">{{ tr.kcal }}</span>
+            </span>
+          </div>
+        </sc-for>
+        <div style="margin-top: 12px; border-radius: 12px; background: #F5F5F5; padding: 12px 14px; display: flex; justify-content: space-between; font-size: 13px; line-height: 18px"><span style="color: #5E5E5E">Today's total</span><span style="font-weight: 600">{{ todayTotal }}</span></div>
+        <button type="button" onClick="{{ openSwapFromToday }}" style="margin-top: 20px; width: 100%; height: 56px; border: 1.5px solid #0B0B0B; border-radius: 28px; background: #FFFFFF; color: #0B0B0B; font-size: 16px; line-height: 22px">Swap a dish for tomorrow</button>
+      </div>
+
+      <div style="{{ pnCal }}">
+        <div style="border-radius: 12px; background: #F5F5F5; padding: 20px; display: flex; align-items: center; justify-content: space-between">
+          <button type="button" aria-label="Lower by 50 kcal" onClick="{{ calMinus }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D6D6D6; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8" stroke="#111111" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+          <span aria-live="polite" style="display: flex; flex-direction: column; align-items: center"><span style="font-size: 30px; line-height: 38px; font-weight: 600">{{ calDraftText }}</span><span style="font-size: 12px; line-height: 16px; color: #8A8A8A">KCAL/DAY</span></span>
+          <button type="button" aria-label="Raise by 50 kcal" onClick="{{ calPlus }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D6D6D6; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7 3v8" stroke="#111111" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+        </div>
+        <p style="margin: 8px 4px 0 4px; font-size: 12px; line-height: 18px; color: #6B6B6B">{{ calMacroText }}</p>
+        <div style="margin-top: 18px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Your goal</div>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ goalChips }}" as="gc" hint-placeholder-count="5">
+            <button type="button" aria-pressed="{{ gc.pressed }}" onClick="{{ gc.pick }}" class="sr-anim" style="{{ gc.style }}">{{ gc.label }}</button>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{ saveCal }}" style="margin-top: 20px; width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">Save</button>
+      </div>
+
+      <div style="{{ pnShop }}">
+        <div class="sr-scroll" style="margin: 0 -24px; padding: 0 24px; display: flex; gap: 8px; overflow-x: auto">
+          <sc-for list="{{ shopCats }}" as="sc" hint-placeholder-count="5">
+            <button type="button" aria-pressed="{{ sc.pressed }}" onClick="{{ sc.pick }}" class="sr-anim" style="{{ sc.style }}"><img src="{{ sc.img }}" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">{{ sc.label }}</button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ shopItems }}" as="si" hint-placeholder-count="3">
+            <div style="border-radius: 12px; border: 1px solid #EFEFEF; padding: 10px 12px 10px 10px; display: flex; align-items: center; gap: 12px">
+              <img src="{{ si.photo }}" alt="" width="56" height="56" style="width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex-shrink: 0; display: block">
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 500">{{ si.name }}</span><span style="font-size: 12px; line-height: 17px; color: #777777">{{ si.sub }}</span><span style="font-size: 12px; line-height: 17px; font-weight: 600">{{ si.price }}</span></span>
+              <button type="button" aria-label="{{ si.btnLabel }}" aria-pressed="{{ si.pressed }}" onClick="{{ si.toggle }}" style="{{ si.btnStyle }}">
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="{{ si.plusStyle }}"><path d="M10 4.5v11M4.5 10h11" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="{{ si.tickStyle }}"><path d="M5 10.4l3.2 3.2L15 6.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 14px 4px 0 4px; font-size: 12px; line-height: 18px; color: #6B6B6B">{{ shopNote }}</p>
+      </div>
+
+      <div style="{{ pnProgress }}">
+        <div style="border-radius: 12px; background: #F5F5F5; padding: 16px 20px">
+          <div style="font-size: 12px; line-height: 16px; color: #6B6B6B">Log today's weight</div>
+          <div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between">
+            <button type="button" aria-label="Minus 0.1 kg" onClick="{{ wMinus }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D6D6D6; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8" stroke="#111111" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+            <span aria-live="polite" style="font-size: 28px; line-height: 36px; font-weight: 600">{{ wDraftText }} <span style="font-size: 16px; font-weight: 500; color: #555555">kg</span></span>
+            <button type="button" aria-label="Plus 0.1 kg" onClick="{{ wPlus }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D6D6D6; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7 3v8" stroke="#111111" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+          </div>
+        </div>
+        <button type="button" onClick="{{ saveWeight }}" style="margin-top: 14px; width: 100%; height: 52px; border: none; border-radius: 26px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; line-height: 22px">Save weight</button>
+        <div style="margin-top: 20px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">History</div>
+        <div style="margin-top: 6px">
+          <sc-for list="{{ wHistory }}" as="wh" hint-placeholder-count="6">
+            <div style="{{ wh.style }}"><span style="font-size: 13px; line-height: 18px; color: #5E5E5E">{{ wh.date }}</span><span style="display: flex; align-items: baseline; gap: 8px"><span style="{{ wh.diffStyle }}">{{ wh.diff }}</span><span style="font-size: 14px; line-height: 20px; font-weight: 600">{{ wh.kg }}</span></span></div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="{{ pnPlay }}">
+        <div style="border-radius: 12px; background: #0B0B0B; color: #FFFFFF; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #A1A1A1">Your points</span><span style="font-size: 22px; line-height: 28px; font-weight: 600; color: #81FE9C">{{ pointsText }}</span></div>
+        <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ boxes }}" as="bx" hint-placeholder-count="3">
+            <button type="button" aria-label="{{ bx.aria }}" onClick="{{ bx.open }}" class="sr-anim" style="{{ bx.style }}">
+              <img src="assets/d656ee46e73e299d758eb355d194d91b.png" alt="" width="64" height="43" style="{{ bx.imgStyle }}">
+              <span style="{{ bx.prizeStyle }}">{{ bx.prize }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin: 14px 4px 0 4px; text-align: center; font-size: 13px; line-height: 19px; color: #5E5E5E">{{ playNote }}</p>
+      </div>
+
+      <div style="{{ pnRewards }}">
+        <div style="border-radius: 12px; background: #0B0B0B; color: #FFFFFF; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #A1A1A1">Your points</span><span style="font-size: 22px; line-height: 28px; font-weight: 600; color: #81FE9C">{{ pointsText }}</span></div>
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ rewardRows }}" as="rr" hint-placeholder-count="4">
+            <div style="border-radius: 12px; border: 1px solid #EFEFEF; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <span style="display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 500">{{ rr.name }}</span><span style="font-size: 12px; line-height: 17px; color: #777777">{{ rr.cost }}</span></span>
+              <button type="button" onClick="{{ rr.redeem }}" style="{{ rr.btnStyle }}">{{ rr.btnText }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="{{ pnVideo }}">
+        <button type="button" aria-label="{{ vAria }}" onClick="{{ toggleVideo }}" style="position: relative; width: 100%; height: 194px; border: none; border-radius: 12px; padding: 0; overflow: hidden; background: #111111; display: block">
+          <img src="assets/d07b6e9438c28b125b4b083a81a144eb.png" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.85">
+          <span aria-hidden="true" style="{{ vPlayStyle }}"><svg width="22" height="24" viewBox="0 0 8 9"><path d="M1 0.8v7.4L7.2 4.5z" fill="#8F1440"></path></svg></span>
+          <span aria-hidden="true" style="{{ vPauseStyle }}"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10" stroke="#8F1440" stroke-width="2.4" stroke-linecap="round"></path></svg></span>
+          <span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, 0.3)"><span style="{{ vBarStyle }}"></span></span>
+        </button>
+        <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 16px; line-height: 22px; font-weight: 600">Plating tricks</span><span style="font-size: 12px; color: #8A8A8A">30 sec</span></div>
+        <p style="margin: 4px 0 0 0; font-size: 13px; line-height: 19px; color: #5E5E5E">Our chef shows three quick ways to make your meals look as good as they taste.</p>
+      </div>
+
+      <div style="{{ pnPick }}">
+        <div role="radiogroup" aria-label="{{ pickAria }}" style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ pickRows }}" as="pr" hint-placeholder-count="4">
+            <button type="button" role="radio" aria-checked="{{ pr.checked }}" onClick="{{ pr.pick }}" class="sr-anim" style="{{ pr.style }}">
+              <span aria-hidden="true" style="{{ pr.radio }}"><span style="{{ pr.dot }}"></span></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left"><span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #111111">{{ pr.title }}</span><span style="font-size: 12px; line-height: 17px; color: #777777">{{ pr.sub }}</span></span>
+            </button>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{ pickExtra }}" style="{{ pickExtraStyle }}">{{ pickExtraText }}</button>
+        <button type="button" onClick="{{ savePick }}" style="margin-top: 20px; width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">Save</button>
+      </div>
+
+      <div style="{{ pnAllergy }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ allergyChips }}" as="ac" hint-placeholder-count="8">
+            <button type="button" aria-pressed="{{ ac.pressed }}" onClick="{{ ac.toggle }}" class="sr-anim" style="{{ ac.style }}">{{ ac.label }}</button>
+          </sc-for>
+        </div>
+        <p style="margin: 14px 4px 0 4px; font-size: 12px; line-height: 18px; color: #6B6B6B">{{ allergyNote }}</p>
+        <button type="button" onClick="{{ saveAllergy }}" style="margin-top: 20px; width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">Save allergies</button>
+      </div>
+
+      <div style="{{ pnDishes }}">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ planDishes }}" as="pdh" hint-placeholder-count="4">
+            <div style="border-radius: 12px; border: 1px solid #EFEFEF; overflow: hidden">
+              <img src="{{ pdh.photo }}" alt="" width="160" height="96" style="width: 100%; height: 96px; object-fit: cover; display: block">
+              <div style="padding: 10px 12px"><div style="font-size: 13px; line-height: 18px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ pdh.name }}</div><div style="margin-top: 2px; font-size: 11.5px; color: #777777">{{ pdh.kcal }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{ dishesSwitch }}" style="{{ dishesBtnStyle }}">{{ dishesBtnText }}</button>
+      </div>
+
+      <div aria-live="polite" style="{{ pnDone }}">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #E3F4EB; display: flex; align-items: center; justify-content: center">
+          <span style="width: 44px; height: 44px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center"><svg width="20" height="16" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </span>
+        <h3 style="margin: 16px 0 0 0; font-size: 20px; line-height: 28px; font-weight: 600">{{ doneTitle }}</h3>
+        <p style="margin: 6px 0 0 0; font-size: 13px; line-height: 20px; color: #5E5E5E">{{ doneText }}</p>
+        <button type="button" onClick="{{ closeSheet }}" style="margin-top: 24px; width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div role="status" aria-live="polite" class="sr-anim" style="{{ hToastStyle }}">
+    <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ hToastText }}</span>
+  </div>
+
+  <div aria-hidden="{{ rnHidden }}" onClick="{{ closeRenew }}" class="sr-anim" style="{{ rnBackdrop }}"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="rn-title" aria-hidden="{{ rnHidden }}" class="sr-anim" style="{{ rnSheet }}">
+    <div aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 5px; border-radius: 3px; background: #D9D9D9; margin: 10px auto 0 auto"></div>
+
+    <div style="{{ rnChooseStyle }}">
+      <div class="sr-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 24px 20px 24px">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <h2 id="rn-title" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 300; color: #000000">Select the<br><span style="font-size: 25px; line-height: 32px; font-weight: 600">Plan Duration</span></h2>
+          <button type="button" aria-label="Close" onClick="{{ closeRenew }}" style="width: 44px; height: 44px; flex-shrink: 0; margin-right: -10px; border: none; border-radius: 50%; background: #F3F3F3; padding: 0; display: flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"></path></svg>
+          </button>
+        </div>
+        <p style="margin: 6px 0 0 0; font-size: 12px; line-height: 18px; color: #6B6B6B">Renewing <span style="font-weight: 600; color: #111111">{{ planName }}</span> · starts Fri, 18 Dec, right after your current plan</p>
+
+        <div role="radiogroup" aria-label="Plan duration" style="margin-top: 22px; display: flex; flex-direction: column; gap: 14px">
+          <sc-for list="{{ durations }}" as="du" hint-placeholder-count="4">
+            <button type="button" role="radio" aria-checked="{{ du.checked }}" onClick="{{ du.pick }}" class="sr-anim" style="{{ du.style }}">
+              <span style="{{ du.badgeStyle }}">{{ du.badge }}</span>
+              <span style="display: flex; align-items: flex-start; gap: 12px">
+                <span aria-hidden="true" style="{{ du.radioStyle }}"><span style="{{ du.radioDot }}"></span></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 18px; line-height: 24px; font-weight: 600; color: #111111; white-space: nowrap">{{ du.titleA }}<span style="color: #3E9A6E">{{ du.titleB }}</span></span>
+                  <span style="{{ du.subStyle }}">{{ du.sub }}</span>
+                </span>
+                <span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+                  <span style="display: flex; align-items: baseline; gap: 5px; white-space: nowrap">
+                    <span style="font-size: 13px; color: #8A8A8A; text-decoration: line-through">{{ du.was }}</span>
+                    <span style="font-size: 16px; font-weight: 600; color: #111111">{{ du.price }}</span>
+                    <span style="font-size: 11px; color: #111111">QAR/day</span>
+                  </span>
+                  <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #3E9A6E">{{ du.save }}</span>
+                </span>
+              </span>
+              <span style="{{ du.extrasStyle }}">
+                <span aria-hidden="true" style="display: block; margin: 0 0 8px 50px; width: 64%; border-top: 1px dashed #CFCFCF"></span>
+                <sc-for list="{{ du.extras }}" as="ex" hint-placeholder-count="2">
+                  <span style="display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 20px; color: #4A4A4A">
+                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex-shrink: 0"><path d="M2 6.3l2.4 2.4L10 3.2" fill="none" stroke="#3E9A6E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <span><span style="font-weight: 600">{{ ex.a }}</span> {{ ex.b }}</span>
+                  </span>
+                </sc-for>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin: 14px 12px 0 12px; text-align: center; font-size: 11px; line-height: 16px; color: #9A9A9A">Flexible 1-Year Plan: Pause as often as you want, just use your meals before the year ends to avoid losing them.</p>
+      </div>
+
+      <div style="flex-shrink: 0; border-top: 1px solid #EFEFEF; background: #FAFAFA; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; line-height: 14px; color: #8A8A8A">
+        <span style="display: flex; align-items: center; gap: 6px"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="#8A8A8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h12.5v10.5H3.5zM16 12h4.6l3.9 3.9V19H16"></path><circle cx="8" cy="20.5" r="2"></circle><circle cx="20" cy="20.5" r="2"></circle></svg>Free<br>Delivery</span>
+        <span aria-hidden="true" style="width: 1px; height: 20px; background: #E2E2E2"></span>
+        <span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8A8A8A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11l-2.5-2.5M15 12H4l2.5 2.5"></path></svg>Flexible Changes<br>&amp; Swaps</span>
+        <span aria-hidden="true" style="width: 1px; height: 20px; background: #E2E2E2"></span>
+        <span style="display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8A8A8A" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M9 9C7.5 6 6 4.2 6.8 3.2c.9-1.1 2.2-.6 2.2 1.3 0-1.9 1.3-2.4 2.2-1.3C12 4.2 10.5 6 9 9zM9 9c3 1.5 4.8 3 3.8 3.8-1.1.9-2.6-.1-3.8-1.3M9 9c-3 1.5-4.8 3-3.8 3.8 1.1.9 2.6-.1 3.8-1.3M9 11.5v4"></path></svg>Pure<br>Ingredients</span>
+      </div>
+
+      <div style="flex-shrink: 0; padding: 14px 24px 24px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 16px; line-height: 22px; font-weight: 600">{{ rnLabel }}</span>
+            <span style="font-size: 12px; line-height: 16px; color: #8A8A8A">{{ rnDays }}</span>
+          </span>
+          <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap">
+            <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 13px; color: #8A8A8A; text-decoration: line-through">{{ rnWas }}</span><span style="font-size: 20px; line-height: 26px; font-weight: 600">{{ rnTotal }}</span></span>
+            <span style="font-size: 12px; line-height: 16px; color: #3E9A6E">{{ rnSaving }}</span>
+          </span>
+        </div>
+        <button type="button" onClick="{{ payRenew }}" style="width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">{{ rnPayText }}</button>
+      </div>
+    </div>
+
+    <div aria-live="polite" style="{{ rnDoneStyle }}">
+      <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #E3F4EB; display: flex; align-items: center; justify-content: center">
+        <span style="width: 44px; height: 44px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center"><svg width="20" height="16" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </span>
+      <h2 style="margin: 16px 0 0 0; font-size: 20px; line-height: 28px; font-weight: 600">Plan renewed</h2>
+      <p style="margin: 6px 0 0 0; font-size: 13px; line-height: 20px; color: #5E5E5E">{{ rnDoneText }}</p>
+      <button type="button" onClick="{{ closeRenew }}" style="margin-top: 24px; width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px">Done</button>
+    </div>
+  </div>
+
+  <section aria-label="Search" aria-hidden="{{ searchHidden }}" class="sr-anim" style="{{ searchStyle }}">
+    <div style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
+      <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+      <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+        <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#141414"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#141414"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#141414"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#141414"></rect></svg>
+        <svg width="15" height="11" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.7a6.6 6.6 0 0 1 9.2 0M5.8 9.1a3.2 3.2 0 0 1 4.4 0" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"></path><circle cx="8" cy="11" r="1.1" fill="#141414"></circle></svg>
+        <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#141414" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#141414"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#141414" fill-opacity="0.4"></rect></svg>
+      </div>
+    </div>
+
+    <div style="padding: 14px 24px 0 18px; display: flex; align-items: center; gap: 2px">
+      <button type="button" aria-label="Back" onClick="{{ closeSearch }}" style="width: 44px; height: 44px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: flex-start; color: #0A0A0A">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600">Search</h2>
+    </div>
+
+    <div style="margin: 20px 24px 0 24px; height: 50px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); display: flex; align-items: center; padding: 0 6px 0 18px; gap: 10px">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex-shrink: 0"><circle cx="7.2" cy="7.2" r="5.2" fill="none" stroke="#0A0A0A" stroke-width="1.3"></circle><path d="M11 11l3.4 3.4" stroke="#0A0A0A" stroke-width="1.3" stroke-linecap="round"></path></svg>
+      <label for="home-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search plans</label>
+      <input id="home-search" class="sr-input" type="search" placeholder="Search" autocomplete="off" ref="{{ setInput }}" value="{{ query }}" onChange="{{ onQuery }}" style="flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; line-height: 22px; color: #0A0A0A; caret-color: #8F1440; padding: 0">
+      <button type="button" aria-label="Clear search" onClick="{{ clearQuery }}" style="width: 40px; height: 40px; flex-shrink: 0; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="#0A0A0A" stroke-width="1.3" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+
+    <div style="margin: 16px 24px 0 24px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1px; color: #A3A3A3">{{ resultsLabel }}</div>
+
+    <div class="sr-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 24px 24px 24px">
+      <div style="{{ cardStyle }}">
+        <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+          <a href="PlanMenu.dc.html" style="width: 100%; border: none; background: none; padding: 0; display: flex; flex-direction: column; text-align: left; color: #0A0A0A">
+            <span style="{{ r.rowStyle }}">
+              <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #F3F3F3; display: flex; align-items: center; justify-content: center">
+                <img src="{{ r.photo }}" alt="" width="32" height="32" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; display: block">
+              </span>
+              <span style="display: flex; flex-direction: column; min-width: 0">
+                <span style="font-size: 14.5px; line-height: 20px; font-weight: 500">{{ r.name }}</span>
+                <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 17px; color: #A3A3A3">View Dishes<svg width="6" height="8" viewBox="0 0 6 8" aria-hidden="true"><path d="M1 0.8L5 4 1 7.2z" fill="#A3A3A3"></path></svg></span>
+              </span>
+            </span>
+            <span aria-hidden="true" style="{{ r.lineStyle }}"></span>
+          </a>
+        </sc-for>
+      </div>
+      <p style="{{ emptyStyle }}">No results for “{{ query }}”. Try another plan or dish.</p>
+    </div>
+  </section>
+
+</div></template>
+<script type="text/x-dc" id="dc-logic" data-props='{"planState":{"editor":"enum","options":["active","nearExpiry","expired","paused","upcoming","none"],"default":"nearExpiry"},"deliveryState":{"editor":"enum","options":["preparing","packed","onTheWay","late","delivered","missed","dayOff","paused"],"default":"onTheWay"},"plan":{"editor":"enum","options":["Lifestyle","Keto","Dairy & Gluten Free","Fitness","Diabetic"],"default":"Dairy & Gluten Free"},"goal":{"editor":"enum","options":["Weight loss","Weight gain","Maintain weight","Build muscle","Eat healthier"],"default":"Weight gain"},"$preview":{"width":390,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { searchOpen: false, query: '', added: {}, renewOpen: false, renewStep: 'choose', renewDur: 3, renewed: false, sheet: null, sheetDone: false, paused: false, pauseStart: 0, pauseLen: 2, swapStep: 'list', swapSlot: 0, swapAlt: 0, swapMap: {}, switchPick: null, planOverride: null, mealCounts: { b: 1, l: 2, d: 0, s: 1 }, mealDraft: null, hToast: '', hToastOn: false };
+  }
+  plans() {
+    return [
+      { name: 'Lifestyle', tags: 'balanced everyday teriyaki beef rice', photo: 'assets/328629b6f048fcd2d7d095ba30f08edd.jpg' },
+      { name: 'Keto', tags: 'low carb salmon high fat', photo: 'assets/7936bc9258e19385f3e3bf241ad1a18a.jpg' },
+      { name: 'Fitness', tags: 'high protein shrimp caesar salad', photo: 'assets/4e14a4c8513490ad151d859e6cafd948.jpg' },
+      { name: 'Dairy & Gluten Free', tags: 'gf df chickpea sweet potato', photo: 'assets/90265b84f18cc128051f22dcb66dd721.jpg' },
+      { name: 'Diabetic', tags: 'diabetes low sugar low gi blood sugar', photo: 'assets/7d71d5c269a2be83e106fb3c180344c3.jpg' }
+    ];
+  }
+  hToast(text) {
+    var self = this;
+    if (this._ht) clearTimeout(this._ht);
+    this.setState({ hToast: text, hToastOn: true });
+    this._ht = setTimeout(function () { self.setState({ hToastOn: false }); }, 2600);
+  }
+  moreVals(go, done, P) {
+    var self = this;
+    var st = this.state;
+    var sheet = st.sheet;
+    var show = function (cond) { return cond && !done ? 'display: block; margin-top: 18px' : 'display: none'; };
+    var chip = function (on) { return 'height: 40px; padding: 0 16px; border-radius: 40px; font-size: 13px; font-weight: 500; transition: background-color 160ms ease, color 160ms ease; border: 1.5px solid ' + (on ? '#8F1440' : '#E2E2E2') + '; background: ' + (on ? '#FBEFF3' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111'); };
+    var radioRow = function (on) { return 'width: 100%; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: border-color 160ms ease, background-color 160ms ease; border: 1.5px solid ' + (on ? '#3E9A6E' : '#E2E2E2') + '; background: ' + (on ? '#EEF5F1' : '#FFFFFF'); };
+    var radio = function (on) { return 'width: 20px; height: 20px; box-sizing: border-box; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid ' + (on ? '#3E9A6E' : '#9A9A9A'); };
+    var dot = function (on) { return on ? 'width: 11px; height: 11px; border-radius: 50%; background: #3E9A6E' : 'display: none'; };
+    var fmt = function (n) { return n >= 1000 ? Math.floor(n / 1000) + ',' + ('00' + (n % 1000)).slice(-3) : '' + n; };
+    var I = {
+      chat: 'M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z',
+      call: 'M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z',
+      wa: 'M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c0 3.5 3 6.5 6.5 6.5',
+      faq: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.5h.01'
+    };
+    var toast = function (t) { return function () { self.hToast(t); }; };
+
+    /* support */
+    var supportRows = [
+      { icon: I.chat, title: 'Chat with us', sub: 'Message our customer care team', open: toast('Opening chat with customer care…') },
+      { icon: I.call, title: 'Call us', sub: 'Talk to someone right away', open: toast('Calling Dieture customer care…') },
+      { icon: I.wa, title: 'WhatsApp', sub: 'Message us on WhatsApp', open: toast('Opening WhatsApp…') },
+      { icon: I.faq, title: 'FAQs', sub: 'Answers to common questions', open: toast('FAQs aren’t designed yet') }
+    ].map(function (r, i, a) { return Object.assign(r, { style: 'width: 100%; border: none; background: none; padding: 12px 0; display: flex; align-items: center; gap: 12px' + (i < a.length - 1 ? '; border-bottom: 1px solid #EFEFEF' : '') }); });
+
+    /* delivery instructions */
+    var CH = ['Leave at the door', 'Ring the bell', 'Call on arrival', 'Hand to security'];
+    var chipSel = st.instrChipDraft || st.instrChips || {};
+    var instrChips = CH.map(function (c) {
+      var on = !!chipSel[c];
+      return { label: c, pressed: on ? 'true' : 'false', style: chip(on), toggle: function () { var m = Object.assign({}, self.state.instrChipDraft || self.state.instrChips || {}); if (m[c]) delete m[c]; else m[c] = true; self.setState({ instrChipDraft: m }); } };
+    });
+    var instrSummary = function (chips, text) { var parts = CH.filter(function (c) { return chips[c]; }); if (text) parts.push(text); return parts.join(' · '); };
+    var savedInstr = instrSummary(st.instrChips || {}, st.instrText || '');
+
+    /* today */
+    var TODAY = [['BREAKFAST', 'hat'], ['LUNCH', 'scs'], ['LUNCH', 'tgs'], ['SNACK', 'cpb']];
+    var tk = 0;
+    var todayRows = TODAY.map(function (t, i) { var m = P[t[1]]; tk += m[1]; return { slot: t[0], name: m[0], kcal: m[1] + ' kcal', photo: m[2], style: 'display: flex; align-items: center; gap: 12px; padding: 10px 0' + (i < TODAY.length - 1 ? '; border-bottom: 1px solid #EFEFEF' : '') }; });
+
+    /* calories */
+    var kcal = st.kcal || 1440;
+    var kd = st.kcalDraft || kcal;
+    var GOALS = ['Weight loss', 'Weight gain', 'Maintain weight', 'Build muscle', 'Eat healthier'];
+    var goalNow = st.goalOverride || this.props.goal || 'Weight gain';
+    var gd = st.goalDraft || goalNow;
+    var goalChips = GOALS.map(function (g) { var on = g === gd; return { label: g, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ goalDraft: g }); } }; });
+    var scale = function (k) { return [Math.round(118 * k / 1440), Math.round(142 * k / 1440), Math.round(48 * k / 1440)]; };
+    var md = scale(kd);
+    var Cc = 2 * Math.PI * 27.5;
+    var mk = scale(kcal);
+    var macros = [['Protein', mk[0], '#F7CB15', 0.42], ['Carbs', mk[1], '#2EB8DB', 0.92], ['Fats', mk[2], '#C79BF2', 0.27]].map(function (m) {
+      return { label: m[0], grams: m[1], color: m[2], dash: Math.round(Cc * m[3] * 10) / 10 + ' ' + Math.round(Cc * 10) / 10, aria: m[0] + ' ' + m[1] + ' grams a day' };
+    });
+
+    /* shop */
+    var CATS = [['Dieture Bread', 'assets/f912510925862a8a66b8700092bf1b94.png'], ['Kids Meals', 'assets/78a6869411a59f7716b44a4a3292a121.png'], ['Healthy Snacks', 'assets/4e5ed0713889615b842dc229452d1054.png'], ['Desire Chocolate', 'assets/4a4a7b6e8e77632d155ae85d8fe3d7e8.png'], ['Detox', 'assets/5572f593d82e358339a88b0f70207e5e.png']];
+    var sc = st.shopCat || 0;
+    var shopCats = CATS.map(function (c, i) { var on = i === sc; return { label: c[0], img: c[1], pressed: on ? 'true' : 'false', pick: function () { self.setState({ shopCat: i }); },
+      style: 'flex-shrink: 0; height: 40px; padding: 0 14px 0 8px; border-radius: 40px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background-color 160ms ease; border: 1.5px solid ' + (on ? '#8F1440' : '#E2E2E2') + '; background: ' + (on ? '#FBEFF3' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111') }; });
+    var ITEMS = [
+      { id: 'bread', name: 'Fresh-baked bread', sub: 'Baked this morning', price: 'From QAR 18', photo: 'assets/4006e8a7a333a50579c01891dfc529a9.png' },
+      { id: 'juice', name: 'Cold-pressed juice', sub: 'Green or citrus', price: 'From QAR 15', photo: 'assets/0f73d45e0e91a8d87a266ab7ed4e48fb.png' },
+      { id: 'protein', name: 'Protein snack box', sub: 'For training days', price: 'From QAR 22', photo: 'assets/7d71d5c269a2be83e106fb3c180344c3.jpg' }
+    ];
+    var shopItems = ITEMS.map(function (a) {
+      var on = !!(st.added || {})[a.id];
+      return Object.assign({}, a, { pressed: on ? 'true' : 'false', btnLabel: (on ? 'Remove ' : 'Add ') + a.name,
+        toggle: function () { var m = Object.assign({}, self.state.added || {}); if (m[a.id]) delete m[a.id]; else m[a.id] = true; self.setState({ added: m }); },
+        btnStyle: 'width: 36px; height: 36px; flex-shrink: 0; border: none; border-radius: 999px; padding: 0; display: flex; align-items: center; justify-content: center; background: ' + (on ? '#1E986B' : '#000000'),
+        plusStyle: on ? 'display: none' : 'display: block', tickStyle: on ? 'display: block' : 'display: none' });
+    });
+    var nAdded = Object.keys(st.added || {}).length;
+
+    /* weight */
+    var wStart = 62.0, wGoal = 68.0;
+    var wNow = st.weightNow || 64.4;
+    var wd = st.wDraft || wNow;
+    var LOG = [['14 Dec', wNow], ['7 Dec', 64.0], ['30 Nov', 63.6], ['23 Nov', 63.1], ['16 Nov', 62.6], ['9 Nov', 62.0]];
+    var wHistory = LOG.map(function (l, i) {
+      var d = i < LOG.length - 1 ? Math.round((l[1] - LOG[i + 1][1]) * 10) / 10 : null;
+      return { date: i === 0 ? 'Today, ' + l[0] : l[0], kg: l[1].toFixed(1) + ' kg', diff: d === null ? 'Start' : (d >= 0 ? '+' : '') + d.toFixed(1),
+        diffStyle: 'font-size: 11px; color: ' + (d === null ? '#8A8A8A' : '#1E986B'),
+        style: 'display: flex; justify-content: space-between; align-items: center; padding: 10px 0' + (i < LOG.length - 1 ? '; border-bottom: 1px solid #F1F1F1' : '') };
+    });
+    var pct = Math.max(0, Math.min(100, Math.round((wNow - wStart) / (wGoal - wStart) * 100)));
+    var diff = Math.round((wNow - wStart) * 10) / 10;
+
+    /* points */
+    var pts = st.points === undefined ? 640 : st.points;
+    var PRIZES = [20, 50, 10];
+    var opened = st.boxOpened;
+    var boxes = [0, 1, 2].map(function (i) {
+      var isOpen = opened === i, other = opened !== null && opened !== undefined && !isOpen;
+      return { aria: 'Gift box ' + (i + 1), prize: '+' + PRIZES[i] + ' pts',
+        open: function () { if (self.state.boxOpened === null || self.state.boxOpened === undefined) { self.setState({ boxOpened: i, points: (self.state.points === undefined ? 640 : self.state.points) + PRIZES[i] }); self.hToast('You won ' + PRIZES[i] + ' points!'); } },
+        style: 'height: 104px; border-radius: 12px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: background-color 200ms ease, opacity 200ms ease; border: 1.5px solid ' + (isOpen ? '#3E9A6E' : '#EFEFEF') + '; background: ' + (isOpen ? '#EEF5F1' : '#FFFFFF') + '; opacity: ' + (other ? 0.45 : 1) + (opened !== null && opened !== undefined ? '; pointer-events: none' : ''),
+        imgStyle: isOpen ? 'display: none' : 'width: 64px; height: 43px; object-fit: contain',
+        prizeStyle: isOpen ? 'font-size: 18px; line-height: 24px; font-weight: 600; color: #1E986B' : 'display: none' };
+    });
+    var REWARDS = [['Free Dieture bread', 200], ['Free cold-pressed juice', 250], ['Free protein snack box', 500], ['10% off your next renewal', 800]];
+    var rewardRows = REWARDS.map(function (r) {
+      var red = !!(st.redeemed || {})[r[0]], can = pts >= r[1] && !red;
+      return { name: r[0], cost: r[1] + ' points', btnText: red ? 'Redeemed' : 'Redeem',
+        redeem: function () { if (!can) return; var m = Object.assign({}, self.state.redeemed || {}); m[r[0]] = true; self.setState({ redeemed: m, points: pts - r[1] }); self.hToast(r[0] + ' added to your next delivery'); },
+        btnStyle: 'flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 36px; font-size: 12.5px; font-weight: 500; ' + (red ? 'border: none; background: #EAF7EF; color: #14663A; pointer-events: none' : (can ? 'border: none; background: #0B0B0B; color: #FFFFFF' : 'border: 1px solid #E2E2E2; background: #FFFFFF; color: #B0B0B0; pointer-events: none')) };
+    });
+
+    /* video */
+    var playing = !!st.videoPlaying;
+
+    /* pick lists: address, time, payment */
+    var PICK = {
+      address: { title: 'Delivery address', sub: 'Where should we deliver?', key: 'addressSel', rows: [['Home', 'Building 12, Street 840, Al Sadd, Doha'], ['Office', 'Tower 3, West Bay, Doha']], extra: '+ Add a new address' },
+      time: { title: 'Delivery time', sub: 'Pick the window that suits you. Changes apply from Tue, 15 Dec.', key: 'timeSel', rows: [['7:00 - 9:00 AM', 'Early morning'], ['9:00 - 11:00 AM', 'Morning'], ['12:30 - 1:00 PM', 'Lunchtime'], ['6:00 - 8:00 PM', 'Evening, for the next day']], extra: '' },
+      payment: { title: 'Payment & billing', sub: 'Used for renewals and add-ons', key: 'paySel', rows: [['Visa •••• 4242', 'Expires 08/28'], ['Apple Pay', 'Pay with Face ID']], extra: '+ Add a new card' }
+    };
+    var DEF = { addressSel: 0, timeSel: 2, paySel: 0 };
+    var pk = PICK[sheet] || PICK.address;
+    var curSel = st[pk.key] === undefined ? DEF[pk.key] : st[pk.key];
+    var draftSel = st.pickDraft === null || st.pickDraft === undefined ? curSel : st.pickDraft;
+    var pickRows = pk.rows.map(function (r, i) { var on = i === draftSel; return { title: r[0], sub: r[1], checked: on ? 'true' : 'false', pick: function () { self.setState({ pickDraft: i }); }, style: radioRow(on), radio: radio(on), dot: dot(on) }; });
+    var timeIdx = st.timeSel === undefined ? 2 : st.timeSel;
+
+    /* allergies */
+    var ALG = ['Nuts', 'Peanuts', 'Dairy', 'Gluten', 'Eggs', 'Shellfish', 'Fish', 'Soy', 'Sesame'];
+    var aDraft = st.allergyDraft || st.allergies || {};
+    var allergyChips = ALG.map(function (a) { var on = !!aDraft[a]; return { label: a, pressed: on ? 'true' : 'false', style: chip(on), toggle: function () { var m = Object.assign({}, self.state.allergyDraft || self.state.allergies || {}); if (m[a]) delete m[a]; else m[a] = true; self.setState({ allergyDraft: m }); } }; });
+    var aList = ALG.filter(function (a) { return aDraft[a]; });
+
+    /* plan dishes */
+    var dp = st.dishesPlan || 'Lifestyle';
+    var PLAN_D = { 'Lifestyle': ['tbr', 'hat', 'brm', 'scs'], 'Keto': ['tgs', 'csg', 'scs', 'ces'], 'Dairy & Gluten Free': ['csp', 'cpb', 'tgs', 'tbr'], 'Fitness': ['ces', 'tgs', 'scs', 'brm'], 'Diabetic': ['csp', 'csg', 'tgs', 'cpb'] };
+    var planDishes = (PLAN_D[dp] || PLAN_D.Lifestyle).map(function (k) { return { name: P[k][0], kcal: P[k][1] + ' kcal', photo: P[k][2] }; });
+    var curPlan = st.planOverride || this.props.plan || 'Dairy & Gluten Free';
+    var isCurPlan = dp === curPlan;
+
+    return {
+      titles: {
+        support: ['How can we help?', 'We’re here every day.'],
+        instr: ['Delivery instructions', 'Shared with your driver for every delivery.'],
+        today: ['Today’s meals', 'Mon, 14 Dec · on the way'],
+        cal: ['Edit daily calories', 'Your meals are portioned to match. Changes apply from Tue, 15 Dec.'],
+        shop: ['Shop', 'Add extras to your next delivery.'],
+        progress: ['Your progress', 'Started at 62.0 kg · goal 68.0 kg'],
+        play: ['Play & Win', 'Pick a gift box to win points. One try a day.'],
+        rewards: ['Get Rewards', 'Use your points on extras for your next delivery.'],
+        video: ['From our kitchen', ''],
+        address: [PICK.address.title, PICK.address.sub], time: [PICK.time.title, PICK.time.sub], payment: [PICK.payment.title, PICK.payment.sub],
+        allergy: ['Allergies', 'We’ll keep these out of your meals.'],
+        dishes: [dp, 'A few dishes from this plan']
+      },
+      openers: {
+        support: go('support'), instr: function () { go('instr')(); self.setState({ instrChipDraft: null, instrDraftText: self.state.instrText || '' }); },
+        today: go('today'), cal: function () { go('cal')(); self.setState({ kcalDraft: null, goalDraft: null }); }, shop: function (i) { go('shop')(); self.setState({ shopCat: i || 0 }); },
+        progress: function () { go('progress')(); self.setState({ wDraft: null }); }, play: go('play'), rewards: go('rewards'),
+        video: function () { go('video')(); self.setState({ videoPlaying: false }); },
+        address: function () { go('address')(); self.setState({ pickDraft: null }); }, time: function () { go('time')(); self.setState({ pickDraft: null }); }, payment: function () { go('payment')(); self.setState({ pickDraft: null }); },
+        allergy: function () { go('allergy')(); self.setState({ allergyDraft: null }); },
+        dishes: function (plan) { go('dishes')(); self.setState({ dishesPlan: plan }); }
+      },
+      pnSupport: show(sheet === 'support'), supportRows: supportRows,
+      pnInstr: show(sheet === 'instr'), instrChips: instrChips, instrText: st.instrDraftText || '',
+      onInstr: function (e) { self.setState({ instrDraftText: e.target.value }); },
+      saveInstr: function () { self.setState({ instrChips: Object.assign({}, self.state.instrChipDraft || self.state.instrChips || {}), instrText: (self.state.instrDraftText || '').trim(), sheet: null }); self.hToast('Delivery instructions saved'); },
+      instrSub: savedInstr || 'Write delivery instruction for driver',
+      pnToday: show(sheet === 'today'), todayRows: todayRows, todayTotal: fmt(tk) + ' kcal',
+      openSwapFromToday: go('swap'),
+      pnCal: show(sheet === 'cal'), calDraftText: fmt(kd), calMacroText: 'About ' + md[0] + 'g protein · ' + md[1] + 'g carbs · ' + md[2] + 'g fats a day',
+      calMinus: function () { self.setState({ kcalDraft: Math.max(1200, kd - 50) }); }, calPlus: function () { self.setState({ kcalDraft: Math.min(3000, kd + 50) }); },
+      goalChips: goalChips,
+      saveCal: function () { self.setState({ kcal: kd, goalOverride: gd, sheet: null }); self.hToast('Daily calories set to ' + fmt(kd) + ' kcal'); },
+      kcal: fmt(kcal), macros: macros, goal: goalNow,
+      pnShop: show(sheet === 'shop'), shopCats: shopCats, shopItems: shopItems,
+      shopNote: nAdded ? nAdded + (nAdded === 1 ? ' extra' : ' extras') + ' added to your next delivery.' : 'Tap + to add an extra to your next delivery.',
+      pnProgress: show(sheet === 'progress'), wDraftText: wd.toFixed(1), wHistory: wHistory,
+      wMinus: function () { self.setState({ wDraft: Math.round((wd - 0.1) * 10) / 10 }); }, wPlus: function () { self.setState({ wDraft: Math.round((wd + 0.1) * 10) / 10 }); },
+      saveWeight: function () { self.setState({ weightNow: wd, wDraft: null }); self.hToast('Weight saved: ' + wd.toFixed(1) + ' kg'); },
+      weightNow: wNow.toFixed(1), weightChange: (diff >= 0 ? '+' : '') + diff.toFixed(1) + ' kg since start',
+      goalText: 'Goal ' + wGoal.toFixed(1) + ' · ' + Math.max(0, Math.round((wGoal - wNow) * 10) / 10).toFixed(1) + ' kg to go',
+      goalPct: pct, goalBar: 'height: 3px; border-radius: 3px; background: #8F1440; transition: width 300ms ease; width: ' + pct + '%',
+      pnPlay: show(sheet === 'play'), boxes: boxes, pointsText: fmt(pts) + ' pts',
+      playNote: opened === null || opened === undefined ? 'Tap a box to see what you win.' : 'Nice! Come back tomorrow for another try.',
+      pnRewards: show(sheet === 'rewards'), rewardRows: rewardRows,
+      pnVideo: show(sheet === 'video'), vAria: playing ? 'Pause video' : 'Play video',
+      toggleVideo: function () { self.setState({ videoPlaying: !self.state.videoPlaying }); },
+      vPlayStyle: playing ? 'display: none' : 'position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); display: flex; align-items: center; justify-content: center; padding-left: 4px; box-sizing: border-box',
+      vPauseStyle: playing ? 'position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); display: flex; align-items: center; justify-content: center' : 'display: none',
+      vBarStyle: 'display: block; height: 100%; background: #8F1440; ' + (playing ? 'width: 100%; transition: width 30s linear' : 'width: 0; transition: none'),
+      pnPick: show(sheet === 'address' || sheet === 'time' || sheet === 'payment'), pickRows: pickRows, pickAria: pk.title,
+      pickExtraText: pk.extra, pickExtraStyle: pk.extra ? 'margin-top: 12px; border: none; background: none; padding: 6px 0; font-size: 13px; font-weight: 500; color: #8F1440' : 'display: none',
+      pickExtra: function () { self.hToast('Adding a new one isn’t designed yet'); },
+      savePick: function () { var o = { sheet: null }; o[pk.key] = draftSel; self.setState(o); self.hToast(pk.title + ' updated: ' + pk.rows[draftSel][0]); },
+      deliveryTime: PICK.time.rows[timeIdx][0],
+      pnAllergy: show(sheet === 'allergy'), allergyChips: allergyChips,
+      allergyNote: aList.length ? 'We’ll leave out: ' + aList.join(', ') + '.' : 'No allergies selected.',
+      saveAllergy: function () { self.setState({ allergies: Object.assign({}, aDraft), sheet: null }); self.hToast('Allergies saved'); },
+      pnDishes: show(sheet === 'dishes'), planDishes: planDishes,
+      dishesBtnText: isCurPlan ? 'This is your current plan' : 'Switch to ' + dp,
+      dishesBtnStyle: 'margin-top: 20px; width: 100%; height: 56px; border: none; border-radius: 28px; font-size: 16px; line-height: 22px; ' + (isCurPlan ? 'background: #E6E6E6; color: #FFFFFF; pointer-events: none' : 'background: #0B0B0B; color: #FFFFFF'),
+      dishesSwitch: function () { if (isCurPlan) return; self.setState({ sheet: 'switch', sheetDone: false, switchPick: dp, searchOpen: false, query: '' }); }
+    };
+  }
+  cardVals(base) {
+    var self = this;
+    var st = this.state;
+    var planState = st.paused ? 'paused' : (this.props.planState || 'nearExpiry');
+    var dlState = st.paused ? 'paused' : (this.props.deliveryState || 'onTheWay');
+    var name = base.planName;
+    var meals = base.mealsLine;
+    var TONE = { green: '#1E986B', amber: '#F5A524', red: '#E5484D', grey: '#9A9A9A', blue: '#4DA3FF' };
+    var resume = function () { self.setState({ paused: false }); self.hToast('Plan resumed. Deliveries restart on Tue, 15 Dec.'); };
+    var PS = {
+      active: { label: 'Your plan', tag: 'Active', tone: 'green', title: name, meta: meals, bar: [12, 24, '#FFFFFF'], big: '12', bigColor: '#81FE9C', small: '/24', statLabel: 'Service days used', cta: 'Manage plan', href: 'PlanMenu.dc.html' },
+      nearExpiry: { label: 'Your plan', tag: 'Ending soon', tone: 'amber', title: name, meta: meals + ' · ends Thu, 17 Dec', bar: [21, 24, '#FFFFFF'], big: '21', bigColor: '#81FE9C', small: '/24', statLabel: 'Service days used', cta: 'Renew now', href: 'Renew.dc.html', note: 'Save 20%' },
+      expired: { label: 'Previous plan', tag: 'Expired', tone: 'red', title: name, meta: 'Expired on 30 Nov 2026', bar: null, big: '', small: '', statLabel: 'No meals scheduled', cta: 'Renew plan', href: 'Renew.dc.html' },
+      paused: { label: 'Your plan', tag: 'Paused', tone: 'grey', title: name, meta: 'Paused · deliveries stopped', bar: [10, 24, '#646464'], big: '14', bigColor: '#FFFFFF', small: '', statLabel: 'Service days remaining', cta: 'Resume plan', action: resume },
+      upcoming: { label: 'Your plan', tag: 'Upcoming', tone: 'blue', title: name, meta: 'Starts on Sun, 20 Dec 2026', bar: null, big: '24', bigColor: '#FFFFFF', small: '', statLabel: 'service days · 1 month', cta: 'View plan', href: 'PlanMenu.dc.html' },
+      none: { label: 'Dieture plans', tag: '', tone: null, title: 'Healthy meals, planned for you', meta: 'Pick a plan that fits your goals.', bar: null, big: '', small: '', statLabel: '', cta: 'Explore plans', href: 'PlanMenu.dc.html', chips: ['Lifestyle', 'Keto', 'Fitness', 'Diabetic'] }
+    };
+    var p = PS[planState] || PS.nearExpiry;
+    var tc = p.tone ? TONE[p.tone] : null;
+    var ctaBase = 'height: 28px; padding: 0 12px; border: none; border-radius: 43px; background: #FFFFFF; color: #111111; font-size: 12px; line-height: 13.3px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center';
+
+    var DS = {
+      preparing: { tag: 'Preparing', tone: 'amber', step: 0 }, packed: { tag: 'Packed', tone: 'blue', step: 1 }, onTheWay: { tag: 'Live', tone: 'green', step: 2 },
+      late: { tag: 'Delayed', tone: 'amber', step: 2, stepTone: '#F5A524', old: '12:30', time: '1:00 - 1:30 PM', msg: 'Sorry, your delivery is running about 30 min late. We’ll keep you posted.', msgTone: 'amber', rows: ['instr', 'support'] },
+      delivered: { tag: 'Delivered', tone: 'green', step: 4, time: 'Delivered 12:48 PM', rows: ['rate', 'meals'] },
+      missed: { tag: 'Missed', tone: 'red', step: 3, failed: true, msg: 'We couldn’t reach you at your address. Contact us to arrange your meals.', msgTone: 'red', rows: ['support', 'address'] },
+      dayOff: { heading: 'No Delivery Today', tag: 'Day off', tone: 'grey', step: null, time: '', msg: 'Your next delivery is on Tue, 15 Dec, ' + base.deliveryTime + '.', msgTone: 'grey', rows: ['next', 'instr'] },
+      paused: { heading: 'Deliveries Paused', tag: 'Paused', tone: 'grey', step: null, time: '', msg: 'Your plan is paused, so there’s no delivery today. Resume any time to restart.', msgTone: 'grey', rows: ['resume', 'meals'] }
+    };
+    var d = DS[dlState] || DS.onTheWay;
+    var MT = { green: ['#EAF7EF', '#14663A'], amber: ['#FFF4E0', '#8A5A00'], red: ['#FDECEC', '#A32828'], grey: ['#F0F0F0', '#555555'], blue: ['#EAF3FE', '#1F5FA8'] };
+    var dt = MT[d.tone];
+    var curTone = d.stepTone || (d.failed ? '#D93F3F' : '#1E986B');
+    var names = ['Prepared', 'Packed', 'On the way', 'Delivered'];
+    var steps = d.step === null ? [] : names.map(function (n, i) {
+      var done = i < d.step, now = i === d.step, failNow = now && d.failed;
+      var line = function (show, filled) { return show ? 'flex: 1; height: 2px; background: ' + (filled ? curTone : '#E2E2E2') : 'flex: 1; height: 2px'; };
+      return { label: n, current: now ? 'step' : 'false', lineL: line(i > 0, i <= d.step), lineR: line(i < 3, i < d.step),
+        dotStyle: 'width: 20px; height: 20px; box-sizing: border-box; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1.5px solid ' + (now ? curTone : (done ? '#EDEDED' : '#CFCFCF')) + (now && !failNow ? '; box-shadow: 0 0 0 5px ' + curTone + '1A' : ''),
+        tickStyle: done ? 'display: block' : 'display: none', tickColor: curTone, crossStyle: failNow ? 'display: block' : 'display: none',
+        coreStyle: now && !failNow ? 'width: 8px; height: 8px; border-radius: 50%; background: ' + curTone : 'display: none',
+        labelStyle: 'font-size: 10px; line-height: 15px; white-space: nowrap; font-weight: ' + (now ? 600 : 500) + '; color: ' + (now ? (d.failed ? '#A32828' : (d.stepTone ? '#8A5A00' : '#1E986B')) : (done ? '#3D3D3D' : '#6B6B6B')) };
+    });
+    var RI = {
+      instr: { icon: 'M13.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4M13.5 3.5L18.5 8.5V11M13.5 3.5v5h5M19.6 13.6l1.3 1.3-5.6 5.6H14v-1.3z', title: 'Delivery Instructions', sub: base.instrSub, open: base.openInstr },
+      meals: { icon: 'M5 9h14l-1.2 11H6.2zM8.5 9V6.5a3.5 3.5 0 0 1 7 0V9M5 9l2.5-4.5', title: 'View Today’s Meals', sub: meals, href: 'TodayMeals.dc.html' },
+      support: { icon: 'M4.5 14v-2a7.5 7.5 0 0 1 15 0v2M3.8 13h2.7v5H5.3a1.5 1.5 0 0 1-1.5-1.5zM17.5 13h2.7v3.5a1.5 1.5 0 0 1-1.5 1.5h-1.2zM18.5 18c0 1.7-1.8 2.5-5 2.5', title: 'Contact Support', sub: 'We’ll help sort it out', href: 'Help.dc.html' },
+      rate: { icon: 'M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z', title: 'Rate Today’s Meals', sub: 'Tell us how your meals were', href: 'TodayMeals.dc.html' },
+      address: { icon: 'M12 20.5s-6-5.6-6-10.5a6 6 0 0 1 12 0c0 4.9-6 10.5-6 10.5zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', title: 'Check Delivery Address', sub: 'Make sure your address is right', href: 'Address.dc.html' },
+      next: { icon: 'M5 6.5h14v13H5zM5 10.5h14M9 4v4M15 4v4', title: 'View Next Delivery', sub: 'Tue, 15 Dec · ' + meals, open: function () { self.hToast('Next delivery: Tue, 15 Dec, ' + base.deliveryTime); } },
+      resume: { icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM10 8.8v6.4l5-3.2z', title: 'Resume Plan', sub: 'Restart deliveries from Tue, 15 Dec', open: resume }
+    };
+    var rowKeys = d.rows || ['instr', 'meals'];
+    var dlRows = rowKeys.map(function (k, i) {
+      var r = RI[k];
+      var s = 'width: 100%; box-sizing: border-box; border: none; background: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; color: #151515; padding: ' + (i === 0 ? '4px 0 14px 0; border-bottom: 1px solid #EFEFEF' : '14px 0 0 0');
+      return { icon: r.icon, title: r.title, sub: r.sub, href: r.href || 'Home.dc.html', open: r.open || function () {}, linkStyle: r.href ? s : 'display: none', btnStyle: r.href ? 'display: none' : s };
+    });
+    var mt = d.msgTone ? MT[d.msgTone] : null;
+    var time = d.time === undefined ? base.deliveryTime : d.time;
+
+    return {
+      pcLabel: p.label, pcTitle: p.title, pcMeta: p.meta,
+      tagText: p.tag,
+      tagStyle: tc ? 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 3px; background: #111111; font-size: 8px; line-height: 12px; font-weight: 500; letter-spacing: 0.5px; border: 1px solid ' + tc : 'display: none',
+      tagDot: 'width: 5.33px; height: 5.33px; border-radius: 50%; background: ' + (tc || '#1E986B'),
+      pcChips: (p.chips || []).map(function (c) { return { label: c }; }),
+      pcChipsStyle: p.chips ? 'display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px' : 'display: none',
+      pcTrackStyle: p.bar ? 'width: 100%; max-width: 181px; height: 3px; border-radius: 1.33px; background: rgba(255, 255, 255, 0.16); overflow: hidden; display: flex' : 'display: none',
+      pcFillStyle: p.bar ? 'display: block; height: 2.67px; border-radius: 1.33px; background: ' + p.bar[2] + '; width: ' + Math.round(p.bar[0] / p.bar[1] * 1000) / 10 + '%' : 'display: none',
+      pcStatStyle: p.big ? 'font-weight: 500; line-height: 15.5px' : 'display: none',
+      pcBigStyle: 'font-size: 18px; color: ' + (p.bigColor || '#FFFFFF'), pcBig: p.big, pcSmall: p.small, pcStatLabel: p.statLabel,
+      pcCta: p.cta, pcHref: p.href || 'Home.dc.html', pcAction: p.action || function () {},
+      pcLinkStyle: p.href ? ctaBase : 'display: none', pcBtnStyle: p.href ? 'display: none' : ctaBase,
+      pcNote: p.note || '', pcNoteStyle: p.note ? 'font-size: 12px; line-height: 12px; font-weight: 700; text-transform: uppercase; color: #1E986B' : 'display: none',
+      dlHeading: d.heading || 'Today’s Delivery', dlTag: d.tag,
+      dlTagStyle: 'height: 19px; box-sizing: border-box; padding: 0 10px; border-radius: 5px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; white-space: nowrap; background: ' + dt[0] + '; color: ' + dt[1],
+      dlTagDot: 'width: 6px; height: 6px; border-radius: 50%; background: ' + TONE[d.tone],
+      dlTime: time, dlTimeStyle: time ? 'font-size: ' + (time.length > 16 ? 13 : 15) + 'px; line-height: 20px; color: #080808' : 'display: none',
+      dlOld: d.old || '', dlOldStyle: d.old ? 'font-size: 12px; line-height: 20px; color: #9A9A9A; text-decoration: line-through' : 'display: none',
+      dlTrackerStyle: d.step === null ? 'display: none' : 'list-style: none; margin: 0; padding: 12px 6px 14px 6px; border-radius: 12px; background: #F7F7F7; display: flex',
+      steps: steps,
+      dlMsg: d.msg || '', dlMsgStyle: mt ? 'border-radius: 12px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; font-size: 12px; line-height: 18px; background: ' + mt[0] + '; color: ' + mt[1] : 'display: none',
+      dlRows: dlRows
+    };
+  }
+  qaVals() {
+    var self = this;
+    var st = this.state;
+    var sheet = st.sheet;
+    var open = !!sheet;
+    var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var day = function (n) { return WD[((n - 13) % 7 + 7) % 7] + ', ' + n + ' Dec'; };
+    var ICON = {
+      pause: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM10 9v6M14 9v6',
+      resume: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM10 8.8v6.4l5-3.2z',
+      swap: 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM8.5 10h7l-2-2M15.5 14h-7l2 2',
+      switchPlan: 'M12 7.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM8.2 16.5c.8-1.6 2.2-2.4 3.8-2.4s3 .8 3.8 2.4M19.5 9.5A8 8 0 0 0 5.6 6.3M4.5 14.5a8 8 0 0 0 13.9 3.2M5.2 3.6l.4 2.8 2.8-.3M18.8 20.4l-.4-2.8-2.8.3',
+      meals: 'M4 11.5h16a8 8 0 0 1-16 0zM9 7.5c0-1.2 1-1.2 1-2.4M12 7.5c0-1.2 1-1.2 1-2.4M15 7.5c0-1.2 1-1.2 1-2.4M9.5 19.4h5',
+      all: 'M6 4.5h3A1.5 1.5 0 0 1 10.5 6v3A1.5 1.5 0 0 1 9 10.5H6A1.5 1.5 0 0 1 4.5 9V6A1.5 1.5 0 0 1 6 4.5zM15 4.5h3A1.5 1.5 0 0 1 19.5 6v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 13.5 9V6A1.5 1.5 0 0 1 15 4.5zM6 13.5h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 9 19.5H6A1.5 1.5 0 0 1 4.5 18v-3A1.5 1.5 0 0 1 6 13.5zM15 13.5h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5z',
+      address: 'M12 20.5s-6-5.6-6-10.5a6 6 0 0 1 12 0c0 4.9-6 10.5-6 10.5zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+      time: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
+      allergy: 'M12 3.5l7 3v5.2c0 4-3 7.1-7 8.8-4-1.7-7-4.8-7-8.8V6.5zM9 12l2 2 4-4',
+      billing: 'M3.5 6.5h17v11h-17zM3.5 10h17M7 14.5h3',
+      help: 'M4.5 14v-2a7.5 7.5 0 0 1 15 0v2M3.8 13h2.7v5H5.3a1.5 1.5 0 0 1-1.5-1.5zM17.5 13h2.7v3.5a1.5 1.5 0 0 1-1.5 1.5h-1.2zM18.5 18c0 1.7-1.8 2.5-5 2.5'
+    };
+    var go = function (name) { return function () { self.setState({ sheet: name, sheetDone: false, swapStep: 'list', swapAlt: 0, switchPick: null, mealDraft: Object.assign({}, self.state.mealCounts) }); }; };
+    var resume = function () { self.setState({ paused: false }); self.hToast('Plan resumed. Deliveries restart on Tue, 15 Dec.'); };
+
+    var qaItems = [
+      st.paused ? { icon: ICON.resume, label: 'Resume Plan', open: resume } : { icon: ICON.pause, label: 'Pause Plan', open: go('pause') },
+      { icon: ICON.swap, label: 'Swap Dish', open: go('swap') },
+      { icon: ICON.switchPlan, label: 'Switch Plan', open: go('switch') },
+      { icon: ICON.meals, label: 'Edit Meals', open: go('meals') },
+      { icon: st.qaExpanded ? 'M6 14.5l6-6 6 6' : ICON.all, label: st.qaExpanded ? 'Show Less' : 'View All', expanded: st.qaExpanded ? 'true' : 'false', open: function () { self.setState({ qaExpanded: !self.state.qaExpanded }); } }
+    ];
+    var soon = function (n) { return function () { self.hToast(n + ' isn\u2019t designed yet'); }; };
+    var qaMore = null;
+
+    /* pause */
+    var LENS = [1, 2, 3, 7];
+    var ps = st.pauseStart, pl = LENS[st.pauseLen];
+    var startN = 15 + ps, endN = startN + pl - 1, planEnd = 17 + pl;
+    var pauseDays = [];
+    for (var i = 0; i < 7; i++) {
+      (function (i) {
+        var n = 15 + i, on = i === ps;
+        pauseDays.push({
+          wd: WD[((n - 13) % 7 + 7) % 7].toUpperCase(), num: n, pressed: on ? 'true' : 'false', aria: WDL[((n - 13) % 7 + 7) % 7] + ' ' + n + ' December',
+          pick: function () { self.setState({ pauseStart: i }); },
+          style: 'flex: 0 0 52px; height: 64px; border-radius: 12px; border: 1.5px solid ' + (on ? '#0B0B0B' : '#E2E2E2') + '; background: ' + (on ? '#0B0B0B' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#111111') + '; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: background-color 160ms ease, color 160ms ease',
+          wdStyle: 'font-size: 10px; line-height: 13px; letter-spacing: 0.6px; color: ' + (on ? 'rgba(255,255,255,0.75)' : '#8A8A8A')
+        });
+      })(i);
+    }
+    var pauseLens = LENS.map(function (l, i) {
+      var on = i === st.pauseLen;
+      return { label: l === 7 ? '1 week' : l + (l === 1 ? ' day' : ' days'), pressed: on ? 'true' : 'false', pick: function () { self.setState({ pauseLen: i }); },
+        style: 'height: 40px; padding: 0 16px; border-radius: 40px; font-size: 13px; font-weight: 500; transition: background-color 160ms ease, color 160ms ease; border: 1.5px solid ' + (on ? '#8F1440' : '#E2E2E2') + '; background: ' + (on ? '#FBEFF3' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111') };
+    });
+    var pauseRange = pl === 1 ? 'No delivery on ' + day(startN) : 'No deliveries ' + day(startN) + ' – ' + day(endN);
+    var pauseEnd = 'Nothing is lost: your plan now ends on ' + day(planEnd) + ' instead of Thu, 17 Dec.';
+
+    /* swap */
+    var P = {
+      hat: ['Halloumi Avocado Toast', 380, 'assets/a42d9f73ca328cb5079ac026a909b1b6.jpg'], ghs: ['Grilled Halloumi Sandwich', 386, 'assets/c102bdd3d609545ded80638a5b4ba3d2.jpg'],
+      ces: ['Chicken And Egg Sandwich', 352, 'assets/77cc17584ad38fca87db449171cf7dca.jpg'], csg: ['Caesar Salad With Grilled Shrimp', 234, 'assets/4e14a4c8513490ad151d859e6cafd948.jpg'],
+      scs: ['Shrimp Caesar Salad', 540, 'assets/8938f27d08030908b68c5e5ddd4ce49e.jpg'], tgs: ['Teriyaki Glazed Salmon', 610, 'assets/7936bc9258e19385f3e3bf241ad1a18a.jpg'],
+      tbr: ['Teriyaki Beef With Egg Fried Rice', 498, 'assets/328629b6f048fcd2d7d095ba30f08edd.jpg'], csp: ['Chickpea And Roasted Sweet Potato Salad', 312, 'assets/90265b84f18cc128051f22dcb66dd721.jpg'],
+      brm: ['Beef Ragout With Macaroni', 458, 'assets/0e2fce0a701333b90f1d51f93a1ee60c.jpg'], cpb: ['Chickpea Power Bowl', 220, 'assets/7d71d5c269a2be83e106fb3c180344c3.jpg']
+    };
+    var SLOTS = [['BREAKFAST', 'hat', ['ghs', 'ces', 'csg']], ['LUNCH', 'scs', ['tbr', 'csp', 'brm']], ['LUNCH', 'tgs', ['tbr', 'csp', 'brm']], ['SNACK', 'cpb', ['csp', 'csg', 'ces']]];
+    var mv = this.moreVals(go, st.sheetDone, P);
+    var cur = function (si) { return P[(st.swapMap || {})[si] || SLOTS[si][1]]; };
+    var swapRows = SLOTS.map(function (sl, si) {
+      var m = cur(si);
+      return { slot: sl[0], name: m[0], kcal: m[1] + ' kcal', photo: m[2],
+        pick: function () { self.setState({ swapStep: 'alts', swapSlot: si, swapAlt: 0 }); },
+        style: 'width: 100%; border: none; background: none; padding: 12px 0; display: flex; align-items: center; gap: 12px; color: #111111' + (si < SLOTS.length - 1 ? '; border-bottom: 1px solid #EFEFEF' : '') };
+    });
+    var ss = st.swapSlot || 0;
+    var curKey = (st.swapMap || {})[ss] || SLOTS[ss][1];
+    var altKeys = [curKey].concat(SLOTS[ss][2].filter(function (k) { return k !== curKey; })).slice(0, 4);
+    var swapAlts = altKeys.map(function (k, i) {
+      var on = i === st.swapAlt;
+      return { name: P[k][0] + (i === 0 ? ' (current)' : ''), kcal: P[k][1] + ' kcal', photo: P[k][2], checked: on ? 'true' : 'false',
+        pick: function () { self.setState({ swapAlt: i }); },
+        style: 'width: 100%; border-radius: 12px; padding: 10px 14px 10px 10px; display: flex; align-items: center; gap: 12px; transition: border-color 160ms ease, background-color 160ms ease; border: 1.5px solid ' + (on ? '#3E9A6E' : '#E2E2E2') + '; background: ' + (on ? '#EEF5F1' : '#FFFFFF'),
+        radio: 'width: 20px; height: 20px; box-sizing: border-box; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid ' + (on ? '#3E9A6E' : '#9A9A9A'),
+        dot: on ? 'width: 11px; height: 11px; border-radius: 50%; background: #3E9A6E' : 'display: none' };
+    });
+    var canSwap = st.swapAlt > 0;
+
+    /* switch */
+    var PLANS = [['Lifestyle', 'Balanced, everyday meals'], ['Keto', 'Low carb, high fat'], ['Dairy & Gluten Free', 'No dairy, no gluten'], ['Fitness', 'High protein for training days'], ['Diabetic', 'Low sugar for steady energy']];
+    var curPlan = st.planOverride || this.props.plan || 'Dairy & Gluten Free';
+    var pick = st.switchPick || curPlan;
+    var switchPlans = PLANS.map(function (p) {
+      var on = p[0] === pick, isCur = p[0] === curPlan;
+      return { name: p[0], desc: p[1], checked: on ? 'true' : 'false', pick: function () { self.setState({ switchPick: p[0] }); },
+        style: 'width: 100%; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: border-color 160ms ease, background-color 160ms ease; border: 1.5px solid ' + (on ? '#3E9A6E' : '#E2E2E2') + '; background: ' + (on ? '#EEF5F1' : '#FFFFFF'),
+        radio: 'width: 20px; height: 20px; box-sizing: border-box; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid ' + (on ? '#3E9A6E' : '#9A9A9A'),
+        dot: on ? 'width: 11px; height: 11px; border-radius: 50%; background: #3E9A6E' : 'display: none',
+        currentStyle: isCur ? 'flex-shrink: 0; height: 22px; padding: 0 8px; border-radius: 6px; background: #F1F1F1; color: #555555; display: inline-flex; align-items: center; font-size: 11px; font-weight: 500' : 'display: none' };
+    });
+    var canSwitch = pick !== curPlan;
+
+    /* meals */
+    var ML = [['b', 'Breakfast', 'Morning meal'], ['l', 'Lunch', 'Midday meal'], ['d', 'Dinner', 'Evening meal'], ['s', 'Snacks', 'Between meals']];
+    var draft = st.mealDraft || st.mealCounts;
+    var totalDraft = ML.reduce(function (a, m) { return a + (draft[m[0]] || 0); }, 0);
+    var stepBtn = function (enabled) { return 'width: 36px; height: 36px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid ' + (enabled ? '#D6D6D6' : '#EEEEEE') + '; background: #FFFFFF; color: ' + (enabled ? '#111111' : '#C4C4C4') + (enabled ? '' : '; pointer-events: none'); };
+    var mealRows = ML.map(function (m, i) {
+      var c = draft[m[0]] || 0;
+      var canMinus = c > 0 && totalDraft > 1, canPlus = c < 3;
+      var set = function (v) { var d = Object.assign({}, self.state.mealDraft || self.state.mealCounts); d[m[0]] = v; self.setState({ mealDraft: d }); };
+      return { label: m[1], hint: m[2], count: c, minusLabel: 'Fewer ' + m[1].toLowerCase(), plusLabel: 'More ' + m[1].toLowerCase(),
+        minus: function () { if (canMinus) set(c - 1); }, plus: function () { if (canPlus) set(c + 1); },
+        minusStyle: stepBtn(canMinus), plusStyle: stepBtn(canPlus),
+        style: 'display: flex; align-items: center; justify-content: space-between; padding: 12px 0' + (i < ML.length - 1 ? '; border-bottom: 1px solid #F1F1F1' : '') };
+    });
+    var lineOf = function (c) { return ML.filter(function (m) { return c[m[0]]; }).map(function (m) { return m[1] + ' x ' + c[m[0]]; }).join(' • '); };
+    var mealsChanged = ML.some(function (m) { return (draft[m[0]] || 0) !== (st.mealCounts[m[0]] || 0); });
+
+    /* all */
+    var allActions = [
+      { icon: st.paused ? ICON.resume : ICON.pause, label: st.paused ? 'Resume Plan' : 'Pause Plan', open: st.paused ? function () { self.setState({ sheet: null }); resume(); } : go('pause') },
+      { icon: ICON.swap, label: 'Swap Dish', open: go('swap') },
+      { icon: ICON.switchPlan, label: 'Switch Plan', open: go('switch') },
+      { icon: ICON.meals, label: 'Edit Meals', open: go('meals') },
+      { icon: ICON.address, label: 'Delivery Address', open: function () { self.hToast('Delivery Address isn’t designed yet'); } },
+      { icon: ICON.time, label: 'Delivery Time', open: function () { self.hToast('Delivery Time isn’t designed yet'); } },
+      { icon: ICON.allergy, label: 'Allergies', open: function () { self.hToast('Allergies isn’t designed yet'); } },
+      { icon: ICON.billing, label: 'Payment & Billing', open: function () { self.hToast('Payment & Billing isn’t designed yet'); } },
+      { icon: ICON.help, label: 'Get Help', open: function () { self.hToast('Get Help isn’t designed yet'); } }
+    ];
+
+    var TITLES = { pause: ['Pause your plan', 'Pick when to stop deliveries. Your remaining days move to the end of your plan.'],
+      swap: st.swapStep === 'alts' ? ['Choose a new ' + SLOTS[ss][0].toLowerCase(), 'For Tue, 15 Dec · same calories range'] : ['Swap a dish', 'Tomorrow, Tue 15 Dec · tap a meal to swap it'],
+      'switch': ['Switch your plan', 'Your days left and meals per day stay the same.'],
+      meals: ['Edit meals per day', 'Changes apply from Tue, 15 Dec.'],
+      all: ['All actions', ''] };
+    var t = TITLES[sheet] || mv.titles[sheet] || ['', ''];
+    var done = st.sheetDone;
+    var show = function (cond) { return cond && !done ? 'display: block; margin-top: 18px' : 'display: none'; };
+    var btn = function (enabled) { return 'margin-top: 20px; width: 100%; height: 56px; border: none; border-radius: 28px; font-size: 16px; line-height: 22px; ' + (enabled ? 'background: #0B0B0B; color: #FFFFFF' : 'background: #E6E6E6; color: #FFFFFF; pointer-events: none'); };
+    var planNow = curPlan;
+
+    var op = mv.openers;
+    var LS = 'width: 58px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #000000';
+    var BS = 'width: 58px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #000000';
+    qaMore = [
+      { icon: ICON.address, label: 'Delivery Address', href: 'Address.dc.html' },
+      { icon: ICON.time, label: 'Delivery Time', open: op.time },
+      { icon: ICON.allergy, label: 'Allergies', open: op.allergy },
+      { icon: ICON.billing, label: 'Payment', href: 'Payment.dc.html' },
+      { icon: ICON.help, label: 'Get Help', href: 'Help.dc.html' }
+    ].map(function (q) { return Object.assign(q, { href: q.href || 'Home.dc.html', linkStyle: q.open ? 'display: none' : LS, btnStyle: q.open ? BS : 'display: none', open: q.open || function () {} }); });
+    var extra = { openSupport: op.support, openInstr: op.instr, openToday: op.today, openCal: op.cal, openProgress: op.progress, openPlay: op.play, openRewards: op.rewards, openVideo: op.video,
+      openShop0: function () { op.shop(0); }, openShop1: function () { op.shop(1); }, openShop2: function () { op.shop(2); }, openShop3: function () { op.shop(3); }, openShop4: function () { op.shop(4); } };
+    delete mv.titles; delete mv.openers;
+    return Object.assign({
+      qaItems: qaItems,
+      qaMore: qaMore,
+      qaMoreStyle: st.qaExpanded ? 'margin-top: 16px; display: flex; align-items: flex-start; justify-content: space-between' : 'display: none',
+      planName: planNow,
+      mealsLine: lineOf(st.mealCounts),
+      tagText: st.paused ? 'Paused' : 'Active',
+      tagStyle: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 3px; background: #111111; font-size: 8px; line-height: 12px; font-weight: 500; letter-spacing: 0.5px; border: 1px solid ' + (st.paused ? '#9A9A9A' : '#1E986B'),
+      tagDot: 'width: 5.33px; height: 5.33px; border-radius: 50%; background: ' + (st.paused ? '#9A9A9A' : '#1E986B'),
+      closeSheet: function () { self.setState({ sheet: null }); },
+      qsHidden: open ? 'false' : 'true',
+      qsLabel: t[0],
+      qsTitle: done ? '' : t[0],
+      qsSub: done ? '' : t[1],
+      qsSubStyle: !done && t[1] ? 'margin: 4px 0 0 0; font-size: 12.5px; line-height: 19px; color: #6B6B6B' : 'display: none',
+      qsBackStyle: sheet === 'swap' && st.swapStep === 'alts' && !done ? 'width: 36px; height: 36px; margin-left: -8px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center' : 'display: none',
+      swapBack: function () { self.setState({ swapStep: 'list' }); },
+      qsBackdrop: 'position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); transition: opacity 260ms ease, visibility 0s linear ' + (open ? '0s' : '260ms') + '; opacity: ' + (open ? 1 : 0) + '; visibility: ' + (open ? 'visible' : 'hidden'),
+      qsSheet: 'position: absolute; left: 0; right: 0; top: 844px; z-index: 21; box-sizing: border-box; max-height: 760px; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px 24px 0 0; background: #FFFFFF; color: #0A0A0A; transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ' + (open ? '0s' : '340ms') + '; transform: translateY(' + (open ? '-100%' : '0') + '); visibility: ' + (open ? 'visible' : 'hidden'),
+      pnPause: show(sheet === 'pause'),
+      pnSwapList: sheet === 'swap' && st.swapStep !== 'alts' && !done ? 'display: block; margin-top: 8px' : 'display: none',
+      pnSwapAlts: show(sheet === 'swap' && st.swapStep === 'alts'),
+      pnSwitch: show(sheet === 'switch'),
+      pnMeals: show(sheet === 'meals'),
+      pnAll: show(sheet === 'all'),
+      pnDone: done ? 'display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0 0 0' : 'display: none',
+      doneTitle: st.doneTitle || '', doneText: st.doneText || '',
+      pauseDays: pauseDays, pauseLens: pauseLens, pauseRange: pauseRange, pauseEnd: pauseEnd,
+      confirmPause: function () { self.setState({ paused: true, sheetDone: true, doneTitle: 'Plan paused', doneText: pauseRange + '. Your plan now ends on ' + day(planEnd) + '. Tap Resume Plan any time to restart sooner.' }); },
+      swapRows: swapRows, swapAlts: swapAlts,
+      swapBtnStyle: btn(canSwap),
+      confirmSwap: function () { if (!canSwap) return; var m = Object.assign({}, self.state.swapMap || {}); m[ss] = altKeys[st.swapAlt]; self.setState({ swapMap: m, swapStep: 'list' }); self.hToast(SLOTS[ss][0].charAt(0) + SLOTS[ss][0].slice(1).toLowerCase() + ' swapped to ' + P[altKeys[st.swapAlt]][0]); },
+      switchPlans: switchPlans,
+      switchBtnText: canSwitch ? 'Switch to ' + pick : 'Choose a plan',
+      switchBtnStyle: btn(canSwitch),
+      confirmSwitch: function () { if (!canSwitch) return; self.setState({ planOverride: pick, sheetDone: true, doneTitle: 'Switching to ' + pick, doneText: 'Your ' + pick + ' meals start on Tue, 15 Dec. Your days left and meals per day stay the same.' }); },
+      mealRows: mealRows,
+      mealsSummary: 'You’ll get ' + totalDraft + (totalDraft === 1 ? ' meal' : ' meals') + ' a day: ' + lineOf(draft) + '.',
+      mealsBtnStyle: btn(mealsChanged),
+      saveMeals: function () { if (!mealsChanged) return; self.setState({ mealCounts: Object.assign({}, draft), sheet: null }); self.hToast('Meals updated from Tue, 15 Dec'); },
+      allActions: allActions,
+      hToastText: st.hToast || '',
+      hToastStyle: 'position: absolute; left: 24px; right: 24px; top: 772px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (st.hToastOn ? 1 : 0) + '; transform: translateY(' + (st.hToastOn ? '0' : '8px') + ')'
+    }, mv, extra);
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var q = st.query.trim().toLowerCase();
+    var list = this.plans().filter(function (p) { return !q || (p.name + ' ' + p.tags).toLowerCase().indexOf(q) !== -1; });
+    var results = list.map(function (p, i) {
+      return Object.assign({}, p, {
+        open: function () { self.setState({ sheet: 'dishes', sheetDone: false, dishesPlan: p.name }); },
+        rowStyle: 'width: 100%; display: flex; align-items: center; gap: 16px; padding: ' + (i === 0 ? '0' : '12px') + ' 0 ' + (i === list.length - 1 ? '0' : '12px') + ' 0',
+        lineStyle: i === list.length - 1 ? 'display: none' : 'display: block; width: calc(100% - 56px); height: 1px; margin-left: 56px; background: #EFEFEF'
+      });
+    });
+    var open = st.searchOpen;
+    var used = 21, total = 24;
+    var stepNames = ['Prepared', 'Packed', 'On the way', 'Delivered'];
+    var cur = 2;
+    var steps = stepNames.map(function (n, i) {
+      var done = i < cur, now = i === cur;
+      var line = function (show, filled) { return show ? 'flex: 1; height: 2px; background: ' + (filled ? '#1E986B' : '#E2E2E2') : 'flex: 1; height: 2px'; };
+      return {
+        label: n,
+        current: now ? 'step' : 'false',
+        lineL: line(i > 0, i <= cur),
+        lineR: line(i < stepNames.length - 1, i < cur),
+        dotStyle: 'width: 20px; height: 20px; box-sizing: border-box; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1.5px solid ' + (now ? '#1E986B' : (done ? '#EDEDED' : '#CFCFCF')) + (now ? '; box-shadow: 0 0 0 5px rgba(30, 152, 107, 0.1)' : ''),
+        tickStyle: done ? 'display: block' : 'display: none',
+        tickColor: '#1E986B',
+        coreStyle: now ? 'width: 8px; height: 8px; border-radius: 50%; background: #1E986B' : 'display: none',
+        labelStyle: 'font-size: 10px; line-height: 15px; white-space: nowrap; font-weight: ' + (now ? 600 : 500) + '; color: ' + (now ? '#1E986B' : (done ? '#3D3D3D' : '#6B6B6B'))
+      };
+    });
+    var C = 2 * Math.PI * 27.5;
+    var macros = [['Protein', 118, '#F7CB15', 0.42], ['Carbs', 142, '#2EB8DB', 0.92], ['Fats', 48, '#C79BF2', 0.27]].map(function (m) {
+      var len = Math.round(C * m[3] * 10) / 10;
+      return { label: m[0], grams: m[1], color: m[2], dash: len + ' ' + Math.round(C * 10) / 10, aria: m[0] + ' ' + m[1] + ' grams a day' };
+    });
+    var wStart = 62.0, wNow = 64.4, wGoal = 68.0;
+    var pct = Math.round((wNow - wStart) / (wGoal - wStart) * 100);
+    var diff = Math.round((wNow - wStart) * 10) / 10;
+    var addons = [
+      { id: 'bread', name: 'Fresh-baked bread', sub: 'Baked this morning', price: 'From QAR 18', photo: 'assets/4006e8a7a333a50579c01891dfc529a9.png' },
+      { id: 'juice', name: 'Cold-pressed juice', sub: 'Green or citrus', price: 'From QAR 15', photo: 'assets/0f73d45e0e91a8d87a266ab7ed4e48fb.png' },
+      { id: 'protein', name: 'Protein snack box', sub: 'For training days', price: 'From QAR 22', photo: 'assets/7d71d5c269a2be83e106fb3c180344c3.jpg' }
+    ].map(function (a) {
+      var on = !!(st.added || {})[a.id];
+      return Object.assign({}, a, {
+        pressed: on ? 'true' : 'false',
+        btnLabel: (on ? 'Remove ' : 'Add ') + a.name + (on ? ' from' : ' to') + ' your delivery',
+        toggle: function () { var m = Object.assign({}, self.state.added || {}); if (m[a.id]) delete m[a.id]; else m[a.id] = true; self.setState({ added: m }); },
+        btnStyle: 'width: 32px; height: 32px; flex-shrink: 0; border: none; border-radius: 999px; padding: 0; display: flex; align-items: center; justify-content: center; transition: background-color 160ms ease; background: ' + (on ? '#1E986B' : '#000000'),
+        plusStyle: on ? 'display: none' : 'display: block',
+        tickStyle: on ? 'display: block' : 'display: none'
+      });
+    });
+    var goal = this.props.goal || 'Weight gain';
+    var GOALS = {
+      'Weight loss': ['M6 2.5v7M3 6.5l3 3 3-3', 'Set below your daily needs'],
+      'Weight gain': ['M6 9.5v-7M3 5.5l3-3 3 3', 'Set above your daily needs'],
+      'Maintain weight': ['M2.5 4.5h7M2.5 7.5h7', 'Set to match your daily needs'],
+      'Build muscle': ['M2 6h8M3.5 4v4M8.5 4v4', 'Extra protein for muscle'],
+      'Eat healthier': ['M6 10s-3.5-2-3.5-4.8A2 2 0 0 1 6 4a2 2 0 0 1 3.5 1.2C9.5 8 6 10 6 10z', 'Balanced meals every day']
+    };
+    var gd = GOALS[goal] || GOALS['Weight gain'];
+    var DUR = [
+      { a: '1 Day trial', b: '', sub: '', was: '68', price: '59', save: 'Save 5%', badge: '', extras: [], days: 1, total: 59, full: 68 },
+      { a: '1 Week', b: '', sub: '', was: '60', price: '54', save: 'Save 10%', badge: '', extras: [], days: 7, total: 378, full: 420 },
+      { a: '1 Month', b: '', sub: '', was: '49', price: '34', save: 'Save 11%', badge: 'Most Popular', tone: 'pink', extras: [{ a: '10', b: 'Plan Changes Included' }], days: 30, total: 1020, full: 1470 },
+      { a: '3 + ', b: '1 Months', sub: 'Pay for only 3 months', was: '38', price: '21.50', save: 'Save 25%', badge: 'Best Deal', tone: 'gold', extras: [{ a: '30 Days', b: 'Free' }, { a: '40', b: 'Plan Changes Included' }], days: 122, total: 2187, full: 3180, saving: '540.40' }
+    ];
+    var num = function (n) { return n >= 1000 ? Math.floor(n / 1000) + ',' + ('00' + (n % 1000)).slice(-3) : '' + n; };
+    var di = st.renewDur;
+    var durations = DUR.map(function (d, i) {
+      var on = i === di;
+      return {
+        titleA: d.a, titleB: d.b, sub: d.sub, was: d.was, price: d.price, save: d.save, badge: d.badge, extras: d.extras,
+        checked: on ? 'true' : 'false',
+        pick: function () { self.setState({ renewDur: i }); },
+        style: 'position: relative; width: 100%; box-sizing: border-box; border-radius: 12px; padding: ' + (d.extras.length ? '20px 16px 14px 16px' : '22px 16px') + '; display: flex; flex-direction: column; gap: 10px; text-align: left; transition: border-color 160ms ease, background-color 160ms ease; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); border: 1.5px solid ' + (on ? '#3E9A6E' : '#FFFFFF') + '; background: ' + (on ? '#EEF5F1' : '#FFFFFF'),
+        badgeStyle: d.badge ? 'position: absolute; top: -11px; right: 16px; height: 22px; padding: 0 10px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 500; white-space: nowrap; background: ' + (d.tone === 'gold' ? '#F2DFA6' : '#F7D5DD') + '; color: ' + (d.tone === 'gold' ? '#5C4A12' : '#5A0C28') : 'display: none',
+        radioStyle: 'width: 20px; height: 20px; box-sizing: border-box; flex-shrink: 0; margin-top: 2px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid ' + (on ? '#3E9A6E' : '#9A9A9A'),
+        radioDot: on ? 'width: 11px; height: 11px; border-radius: 50%; background: #3E9A6E' : 'display: none',
+        subStyle: d.sub ? 'font-size: 12.5px; line-height: 18px; color: #111111' : 'display: none',
+        extrasStyle: d.extras.length ? 'display: flex; flex-direction: column' : 'display: none'
+      };
+    });
+    var sel = DUR[di];
+    var selLabel = sel.a + sel.b;
+    var rnOpen = st.renewOpen, done = st.renewStep === 'done';
+    var planNm = this.state.planOverride || this.props.plan || 'Dairy & Gluten Free';
+    var base = {
+      openRenew: function () { if (!self.state.renewed) self.setState({ renewOpen: true, renewStep: 'choose' }); },
+      closeRenew: function () { self.setState({ renewOpen: false }); },
+      payRenew: function () { self.setState({ renewStep: 'done', renewed: true }); },
+      durations: durations,
+      rnLabel: selLabel,
+      rnDays: 'Total ' + sel.days + (sel.days === 1 ? ' day' : ' days') + ' delivery',
+      rnTotal: num(sel.total) + ' QAR',
+      rnWas: num(sel.full),
+      rnSaving: 'Saving ' + (sel.saving || num(sel.full - sel.total)) + ' QAR',
+      rnPayText: 'Pay ' + num(sel.total) + ' QAR',
+      rnDoneText: 'Your ' + planNm + ' plan continues on Fri, 18 Dec for ' + selLabel.toLowerCase() + '. We\u2019ve sent the receipt to your email.',
+      rnHidden: rnOpen ? 'false' : 'true',
+      rnBackdrop: 'position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); transition: opacity 260ms ease, visibility 0s linear ' + (rnOpen ? '0s' : '260ms') + '; opacity: ' + (rnOpen ? 1 : 0) + '; visibility: ' + (rnOpen ? 'visible' : 'hidden'),
+      rnSheet: 'position: absolute; left: 0; right: 0; top: 844px; z-index: 21; box-sizing: border-box; max-height: 790px; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px 24px 0 0; background: #F3F3F3; color: #0A0A0A; transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ' + (rnOpen ? '0s' : '340ms') + '; transform: translateY(' + (rnOpen ? '-100%' : '0') + '); visibility: ' + (rnOpen ? 'visible' : 'hidden'),
+      rnChooseStyle: done ? 'display: none' : 'flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column',
+      rnDoneStyle: done ? 'display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 24px 32px 24px; background: #FFFFFF' : 'display: none',
+      renewBtnText: st.renewed ? 'Renewed' : 'Renew now',
+      renewBtnStyle: 'height: 28px; padding: 0 12px; border: none; border-radius: 43px; font-size: 12px; line-height: 13.3px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; ' + (st.renewed ? 'background: #1E986B; color: #FFFFFF; cursor: default' : 'background: #FFFFFF; color: #111111'),
+      renewTickStyle: st.renewed ? 'display: block' : 'display: none',
+      renewNote: st.renewed ? 'From 18 Dec' : 'Save 20%',
+      renewNoteStyle: 'font-size: 12px; line-height: 12px; font-weight: 700; text-transform: uppercase; color: ' + (st.renewed ? '#81FE9C' : '#1E986B'),
+      goal: goal,
+      goalIcon: gd[0],
+      goalNote: gd[1],
+      addons: addons,
+      weightNow: wNow.toFixed(1),
+      weightStart: wStart.toFixed(1),
+      weightChange: (diff >= 0 ? '+' : '') + diff.toFixed(1) + ' kg since start',
+      goalText: 'Goal ' + wGoal.toFixed(1) + ' \u00b7 ' + (Math.round((wGoal - wNow) * 10) / 10).toFixed(1) + ' kg to go',
+      goalPct: pct,
+      goalBar: 'height: 3px; border-radius: 3px; background: #8F1440; width: ' + pct + '%',
+      kcal: '1,440',
+      macros: macros,
+      steps: steps,
+      planName: this.props.plan || 'Dairy & Gluten Free',
+      daysUsed: used,
+      daysTotal: total,
+      progressStyle: 'display: block; height: 2.67px; border-radius: 1.33px; background: #FFFFFF; width: ' + Math.round(used / total * 1000) / 10 + '%',
+      searchExpanded: open ? 'true' : 'false',
+      searchHidden: open ? 'false' : 'true',
+      openSearch: function () {
+        self.setState({ searchOpen: true });
+        setTimeout(function () { if (self._input) self._input.focus({ preventScroll: true }); }, 320);
+      },
+      closeSearch: function () { if (self._input) self._input.blur(); self.setState({ searchOpen: false, query: '' }); },
+      setInput: function (el) { self._input = el; },
+      query: st.query,
+      onQuery: function (e) { self.setState({ query: e.target.value }); },
+      clearQuery: function () { self.setState({ query: '' }); if (self._input) self._input.focus({ preventScroll: true }); },
+      resultsLabel: q ? (list.length + (list.length === 1 ? ' result' : ' results')) : 'Search Results',
+      results: results,
+      cardStyle: list.length ? 'border-radius: 12px; background: #FFFFFF; padding: 20px' : 'display: none',
+      emptyStyle: list.length ? 'display: none' : 'margin: 24px 0 0 0; text-align: center; font-size: 13px; line-height: 20px; color: #7A7A7A',
+      searchStyle: 'position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #F3F3F3; color: #0A0A0A; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ' + (open ? '0s' : '320ms') + '; transform: translateX(' + (open ? '0' : '100%') + '); visibility: ' + (open ? 'visible' : 'hidden')
+    };
+    var all = Object.assign(base, this.qaVals());
+    return Object.assign(all, this.cardVals(all));
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>

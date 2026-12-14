@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose a meal plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F3F3F3; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.x-scroll { scrollbar-width: none; }
+.x-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { .x-anim { transition-duration: 1ms !important; } }
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #3D3D3D; font-family: 'Poppins', system-ui, sans-serif; color: #0A0A0A; overflow: hidden">
+  <div style="height: 48px; flex-shrink: 0; color: #FFFFFF; opacity: 0.35; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+    <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+      <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#FFFFFF"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#FFFFFF"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#FFFFFF"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#FFFFFF"></rect></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.7a6.6 6.6 0 0 1 9.2 0M5.8 9.1a3.2 3.2 0 0 1 4.4 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><circle cx="8" cy="11" r="1.1" fill="#FFFFFF"></circle></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#FFFFFF"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#FFFFFF" fill-opacity="0.4"></rect></svg>
+    </div>
+  </div>
+  <a href="Search.dc.html" aria-label="Close meal plans" style="position: absolute; left: 0; right: 0; top: 0; height: 60px; z-index: 2"></a>
+  <div style="flex-shrink: 0; height: 60px"></div>
+  <div style="flex: 1 1 auto; min-height: 0; border-radius: 32px 32px 0 0; background: #F3F3F3; display: flex; flex-direction: column; overflow: hidden">
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 24px 24px 16px 24px">
+      <h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.5px; color: #000000">Choose a meal plan</h1>
+      <div role="radiogroup" aria-label="Meal plans" style="margin-top: 18px; display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{ plans }}" as="p" hint-placeholder-count="5">
+          <div style="{{ p.cardStyle }}">
+            <button type="button" role="radio" aria-checked="{{ p.checked }}" onClick="{{ p.pick }}" style="width: 100%; border: none; background: none; padding: 0; display: flex; align-items: flex-start; gap: 14px; text-align: left; color: #111111">
+              <span aria-hidden="true" style="{{ p.iconBox }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.icon }}"></path></svg></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+                <span style="{{ p.goalStyle }}">Best for your goal</span>
+                <span style="font-size: 17px; line-height: 23px; font-weight: 600">{{ p.name }}</span>
+                <span style="margin-top: 4px; font-size: 13px; line-height: 17px; color: #8A8A8A">{{ p.desc }}</span>
+              </span>
+              <span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; padding-top: {{ p.pricePad }}"><span style="font-size: 17px; line-height: 22px; font-weight: 600; white-space: nowrap">{{ p.price }}</span><span style="font-size: 11px; line-height: 15px; font-weight: 500; color: #8A8A8A">Per day</span></span>
+            </button>
+            <div style="{{ p.moreStyle }}">
+              <div style="position: relative; margin: 18px -8px 0 -8px">
+                <div class="x-scroll" ref="{{ p.setRow }}" style="display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth; padding: 0 8px">
+                  <sc-for list="{{ p.dishes }}" as="d" hint-placeholder-count="3">
+                    <div style="flex: 0 0 92px; display: flex; flex-direction: column; gap: 10px">
+                      <div style="width: 92px; height: 84px; border-radius: 14px; overflow: hidden; background: #2A2A2A"><img src="{{ d.photo }}" alt="{{ d.name }}" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.07); display: block"></div>
+                      <span style="font-size: 11px; line-height: 14px; font-weight: 500; color: #111111; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ d.name }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <button type="button" aria-label="More dishes" onClick="{{ p.next }}" style="position: absolute; right: 4px; top: 26px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: rgba(40, 40, 40, 0.75); padding: 0; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              </div>
+              <button type="button" onClick="{{ p.fullMenu }}" style="margin: 18px auto 0 auto; border: none; background: none; padding: 6px 8px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #8F1440">View full menu<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="#8F1440" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex-shrink: 0; padding: 10px 20px 24px 20px"><button type="button" onClick="{{ select }}" style="width: 100%; height: 54px; border: none; border-radius: 27px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px; display: flex; align-items: center; justify-content: center">{{ selectText }}</button></div>
+  </div>
+  <div role="status" aria-live="polite" class="x-anim" style="{{ toastStyle }}">
+    <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ toastText }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ toastText: '', toastOn: false }, { sel: 0 });
+  }
+  toast(t) {
+    var self = this;
+    if (this._t) clearTimeout(this._t);
+    this.setState({ toastText: t, toastOn: true });
+    this._t = setTimeout(function () { self.setState({ toastOn: false }); }, 2400);
+  }
+  toastVals(bottom) {
+    var on = this.state.toastOn;
+    return { toastText: this.state.toastText || '', toastStyle: 'position: absolute; left: 24px; right: 24px; bottom: ' + (bottom || 32) + 'px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (on ? 1 : 0) + '; transform: translateY(' + (on ? '0' : '8px') + ')' };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var P = {"hat": ["Halloumi Avocado Toast", 380, 18, "/_blob/a42d9f73ca328cb5079ac026a909b1b6"], "ghs": ["Grilled Halloumi Sandwich", 386, 19, "/_blob/c102bdd3d609545ded80638a5b4ba3d2"], "ces": ["Chicken And Egg Sandwich", 352, 28, "/_blob/77cc17584ad38fca87db449171cf7dca"], "csg": ["Caesar Salad With Grilled Shrimp", 234, 22, "/_blob/4e14a4c8513490ad151d859e6cafd948"], "scs": ["Shrimp Caesar Salad", 540, 44, "/_blob/8938f27d08030908b68c5e5ddd4ce49e"], "tgs": ["Teriyaki Glazed Salmon", 610, 42, "/_blob/7936bc9258e19385f3e3bf241ad1a18a"], "tbr": ["Teriyaki Beef With Egg Fried Rice", 498, 32, "/_blob/328629b6f048fcd2d7d095ba30f08edd"], "csp": ["Chickpea And Roasted Sweet Potato Salad", 312, 11, "/_blob/90265b84f18cc128051f22dcb66dd721"], "brm": ["Beef Ragout With Macaroni", 458, 34, "/_blob/0e2fce0a701333b90f1d51f93a1ee60c"], "cpb": ["Chickpea Power Bowl", 220, 9, "/_blob/7d71d5c269a2be83e106fb3c180344c3"]};
+    var SHOT = [['Lemon and Pepper Chicken with Roasted Vegetables', '/_blob/65b45a985a4c176f9dcdd0aab77e4f68'], ['Lemon and Pepper Chicken with Sweet Potato Wedges', '/_blob/f6243c71f0a87b65ee090a56665cf08b'], ['Chocolate Date Brownie with Almonds', '/_blob/93b868167d9788706be7b51d5266ed9a']];
+    var dd = function (keys) { return keys.map(function (k) { return { name: P[k][0], photo: P[k][3] }; }); };
+    var PL = [
+      { name: 'Dairy & Gluten Free', desc: 'Everyday meals without dairy or gluten', bg: '#EFEAFB', goal: true, icon: 'M7 17L17 7M9.5 6.5c1.5-1.5 4-1.5 5.5 0M6.5 9.5c-1.5 1.5-1.5 4 0 5.5M12 13l-4 4M13.5 10.5c1.5 1.5 4 1.5 5.5 0M4 4l16 16', dishes: SHOT.map(function (s) { return { name: s[0], photo: s[1] }; }).concat(dd(['csp', 'cpb'])) },
+      { name: 'Keto', desc: 'Very low-carb, higher-fat meals', bg: '#E9F3E5', icon: 'M12 3.5c-3 0-5.5 4-5.5 9a5.5 5.5 0 0 0 11 0c0-5-2.5-9-5.5-9zM12 11.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', dishes: dd(['tgs', 'csg', 'scs', 'ces']) },
+      { name: 'Lifestyle', desc: 'Everyday balanced meals', bg: '#E6F2F3', icon: 'M15.5 8.5L5 19l-1-1L14.5 7.5M14.5 7.5c1-2 3.5-3 5.5-2-0.5 2-2 4-4.5 4.5M16 5l2-2M19 8l2-1', dishes: dd(['tbr', 'hat', 'brm', 'scs']) },
+      { name: 'Diabetic', desc: 'Thoughtfully portioned meals with balanced carbs', bg: '#FBEEE6', icon: 'M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7', dishes: dd(['csp', 'csg', 'tgs', 'cpb']) },
+      { name: 'Fitness', desc: 'Protein-focused meals to fuel your day', bg: '#FBF6DE', icon: 'M6 19c-1.5-2-1.5-5 0-7l3-5c.6-1 2-1 2.5 0l.8 1.6c.3.6 0 1.3-.6 1.5L10 11c1.5 0 3 .5 4 1.5 1.5-1.5 4-1 5 1 .8 1.8 0 4-2 4.5-3 .8-7 1-11 1z', dishes: dd(['ces', 'tgs', 'scs', 'brm']) }
+    ];
+    var sel = st.sel;
+    self._rows = self._rows || {};
+    return Object.assign({
+      plans: PL.map(function (p, i) {
+        var on = i === sel;
+        return { name: p.name, desc: p.desc, icon: p.icon, price: '33.24 QAR', dishes: p.dishes, checked: on ? 'true' : 'false',
+          pick: function () { self.setState({ sel: i }); },
+          cardStyle: 'border-radius: 16px; background: #FFFFFF; padding: 26px 22px 22px 26px; transition: border-color 160ms ease; border: 1.5px solid ' + (on ? '#8F1440' : '#FFFFFF'),
+          iconBox: 'width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: ' + p.bg,
+          goalStyle: p.goal ? 'font-size: 12px; line-height: 16px; font-weight: 600; color: #3E9A6E; margin-bottom: 2px' : 'display: none',
+          pricePad: p.goal ? '18px' : '0',
+          moreStyle: on ? 'display: flex; flex-direction: column' : 'display: none',
+          setRow: function (el) { self._rows[i] = el; },
+          next: function () { var r = self._rows[i]; if (r) r.scrollBy({ left: 204, behavior: 'smooth' }); },
+          fullMenu: function () { self.toast('Full ' + p.name + ' menu isn\u2019t designed yet'); } };
+      }),
+      selectText: 'Select this Meal Plan',
+      select: function () { self.toast(PL[sel].name + ' selected. Starts from Tue, 15 Dec'); }
+    }, this.toastVals(100));
+  }
+}
+</script>
+</body>
+</html>

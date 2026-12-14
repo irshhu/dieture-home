@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F3F3">
+<title>Play and win · Dieture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F3F3F3; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.x-scroll { scrollbar-width: none; }
+.x-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { .x-anim { transition-duration: 1ms !important; } }
+</style>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="caption"><b>Dieture app</b><span>Homepage prototype. Tap around: every card, link and button works.</span></div>
+<div id="stage"><div id="phone"></div></div>
+<template id="dc-tpl"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F3F3F3; font-family: 'Poppins', system-ui, sans-serif; color: #0A0A0A; overflow: hidden">
+  <div style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+    <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+      <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#141414"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#141414"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#141414"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#141414"></rect></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.7a6.6 6.6 0 0 1 9.2 0M5.8 9.1a3.2 3.2 0 0 1 4.4 0" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"></path><circle cx="8" cy="11" r="1.1" fill="#141414"></circle></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#141414" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#141414"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#141414" fill-opacity="0.4"></rect></svg>
+    </div>
+  </div>
+  <div style="flex-shrink: 0; padding: 10px 24px 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 2px; min-width: 0">
+      <a href="Home.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; color: #0A0A0A"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; white-space: nowrap">Play &amp; Win</h1>
+    </div>
+  </div>
+
+  <div style="flex: 1; padding: 16px 24px 32px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="border-radius: 12px; background: #0B0B0B; color: #FFFFFF; padding: 20px; display: flex; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #A1A1A1">Your points</span><span style="font-size: 28px; line-height: 34px; font-weight: 600; color: #81FE9C">{{ points }}</span></span><img src="assets/9bde7ea64fd8912e333fd7e4c6b0c87b.png" alt="" width="72" height="54" style="width: 72px; height: 54px; object-fit: contain; filter: invert(1) brightness(1.4)"></div>
+    <div style="border-radius: 12px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+      <div><h2 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">Today’s gift box</h2><p style="margin: 2px 0 0 0; font-size: 12px; line-height: 18px; color: #6B6B6B">Pick one box to win points. One try a day.</p></div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ boxes }}" as="b" hint-placeholder-count="3">
+          <button type="button" aria-label="{{ b.aria }}" onClick="{{ b.open }}" class="x-anim" style="{{ b.style }}"><img src="assets/d656ee46e73e299d758eb355d194d91b.png" alt="" width="72" height="48" style="{{ b.imgStyle }}"><span style="{{ b.prizeStyle }}">{{ b.prize }}</span></button>
+        </sc-for>
+      </div>
+      <p aria-live="polite" style="margin: 0; text-align: center; font-size: 13px; color: #5E5E5E">{{ note }}</p>
+    </div>
+    <div style="border-radius: 12px; background: #FFFFFF; padding: 20px">
+      <h2 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600">More ways to earn</h2>
+      <sc-for list="{{ ways }}" as="w" hint-placeholder-count="3">
+        <div style="{{ w.style }}"><span style="font-size: 13px; color: #333333">{{ w.label }}</span><span style="font-size: 13px; font-weight: 600; color: #1E986B">{{ w.pts }}</span></div>
+      </sc-for>
+    </div>
+    <a href="Rewards.dc.html" style="width: 100%; height: 56px; border: none; border-radius: 28px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; line-height: 22px; display: flex; align-items: center; justify-content: center">Use my points</a>
+  </div>
+  <div role="status" aria-live="polite" class="x-anim" style="{{ toastStyle }}">
+    <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ toastText }}</span>
+  </div>
+</div></template>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ toastText: '', toastOn: false }, { points: 640, opened: null });
+  }
+  toast(t) {
+    var self = this;
+    if (this._t) clearTimeout(this._t);
+    this.setState({ toastText: t, toastOn: true });
+    this._t = setTimeout(function () { self.setState({ toastOn: false }); }, 2400);
+  }
+  toastVals(bottom) {
+    var on = this.state.toastOn;
+    return { toastText: this.state.toastText || '', toastStyle: 'position: absolute; left: 24px; right: 24px; bottom: ' + (bottom || 32) + 'px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (on ? 1 : 0) + '; transform: translateY(' + (on ? '0' : '8px') + ')' };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var PR = [20, 50, 10];
+    var o = st.opened;
+    return Object.assign({
+      points: st.points + ' pts',
+      boxes: [0, 1, 2].map(function (i) { var isO = o === i, other = o !== null && !isO;
+        return { aria: 'Gift box ' + (i + 1), prize: '+' + PR[i], open: function () { if (self.state.opened === null) { self.setState({ opened: i, points: self.state.points + PR[i] }); self.toast('You won ' + PR[i] + ' points!'); } },
+          style: 'height: 110px; border-radius: 12px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: background-color 200ms ease, opacity 200ms ease; border: 1.5px solid ' + (isO ? '#3E9A6E' : '#EFEFEF') + '; background: ' + (isO ? '#EEF5F1' : '#FAFAFA') + '; opacity: ' + (other ? 0.45 : 1) + (o !== null ? '; pointer-events: none' : ''),
+          imgStyle: isO ? 'display: none' : 'width: 72px; height: 48px; object-fit: contain', prizeStyle: isO ? 'font-size: 24px; font-weight: 600; color: #1E986B' : 'display: none' }; }),
+      note: o === null ? 'Tap a box to see what you win.' : 'Nice! Come back tomorrow for another try.',
+      ways: [['Rate today\u2019s meals', '+5'], ['Log your weight', '+5'], ['Renew your plan', '+100']].map(function (w, i) { return { label: w[0], pts: w[1] + ' pts', style: 'display: flex; justify-content: space-between; padding: 12px 0' + (i < 2 ? '; border-bottom: 1px solid #F1F1F1' : '') }; })
+    }, this.toastVals());
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>
