@@ -20,6 +20,7 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .x-anim { transition-duration: 1ms !important; } }
 </style>
 <link rel="stylesheet" href="shell.css">
+<script src="motion.js"></script>
 </head>
 <body>
 <nav id="sidenav" aria-label="Screens"></nav>
@@ -76,12 +77,15 @@ a { color: inherit; text-decoration: none; }
     <button type="button" onClick="{{ checkout }}" style="height: 40px; padding: 0 16px; border: none; border-radius: 20px; background: #FFFFFF; color: #0B0B0B; font-size: 13.5px; font-weight: 500; white-space: nowrap">Add to delivery</button>
   </div>
 
-  <nav aria-label="Main" style="position: relative; z-index: 6; flex-shrink: 0; height: 84px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #ECECEC; padding: 10px 8px 0 8px; display: flex; justify-content: space-around; align-items: flex-start">
-    <a href="Home.dc.html" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: #9A9A9A"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H14.5v-5.5h-5V20H4z"></path></svg>Dieture</a>
-    <span aria-current="page" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: #000000"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6.5" width="16" height="13.5" rx="2" fill="#000000"></rect><path d="M9 10.5a3 3 0 0 0 6 0" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"></path></svg>Shop</span>
-    <a href="TodayMeals.dc.html" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: #9A9A9A"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0zM6.5 12a5.5 5.5 0 0 1 11 0M12 12V8.5"></path></svg>My Menu</a>
-    <a href="Help.dc.html" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: #9A9A9A"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5h15v11h-8l-4 3.5V16h-3z"></path></svg>Support</a>
-    <button type="button" onClick="{{ profile }}" style="width: 64px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: #9A9A9A"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.5 18.2c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"></path></svg>Profile</button>
+  <nav aria-label="Main" class="tabbar" style="flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #D8DCE0; font-family: 'Poppins', system-ui, sans-serif">
+    <div style="height: 68px; box-sizing: border-box; padding: 11px 0 0 21px; display: flex; align-items: flex-start">
+      <a href="Home.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/home.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Dieture</span></a>
+      <a href="Shop.dc.html" aria-current="page" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #000000"><img src="assets/nav/shop-on.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 600">Shop</span></a>
+      <a href="TodayMeals.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/menu.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">My Menu</span></a>
+      <a href="Help.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/support.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Support</span></a>
+      <a href="Address.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/profile.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Profile</span></a>
+    </div>
+    <div aria-hidden="true" style="height: 21px; position: relative"><span style="position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: rgba(132, 132, 132, 0.25)"></span></div>
   </nav>
   <div role="status" aria-live="polite" class="x-anim" style="{{ toastStyle }}">
     <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
@@ -138,10 +142,10 @@ class Component extends DCLogic {
       items: items,
       emptyStyle: items.length ? 'display: none' : 'margin: 40px 0 0 0; text-align: center; font-size: 13px; color: #7A7A7A',
       cartTitle: count + (count === 1 ? ' item' : ' items') + ' \u00b7 ' + sum + ' QAR',
-      cartStyle: 'position: absolute; left: 16px; right: 16px; bottom: 96px; z-index: 5; border-radius: 16px; background: #0B0B0B; color: #FFFFFF; padding: 12px 12px 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); transition: transform 260ms ease, opacity 200ms ease; ' + (count ? 'opacity: 1; transform: translateY(0)' : 'opacity: 0; transform: translateY(16px); pointer-events: none'),
+      cartStyle: 'position: absolute; left: 16px; right: 16px; bottom: 101px; z-index: 5; border-radius: 16px; background: #0B0B0B; color: #FFFFFF; padding: 12px 12px 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); transition: transform 260ms ease, opacity 200ms ease; ' + (count ? 'opacity: 1; transform: translateY(0)' : 'opacity: 0; transform: translateY(16px); pointer-events: none'),
       checkout: function () { self.setState({ cart: {} }); self.toast(count + (count === 1 ? ' item' : ' items') + ' added to your Tue, 15 Dec delivery'); },
       profile: function () { self.toast('Profile isn\u2019t designed yet'); }
-    }, this.toastVals(100));
+    }, this.toastVals(105));
   }
 }
 </script>

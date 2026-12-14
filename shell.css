@@ -90,6 +90,17 @@ html:active-view-transition-type(back)::view-transition-new(screen) { animation-
   @keyframes ph-out-back { to   { transform: translateX(100%); } }
 }
 
+/* Switching between bottom-nav tabs: the navbar stays put and only the
+   screen above it crossfades (no slide). */
+html:active-view-transition-type(tab) .tabbar { view-transition-name: tabbar; }
+::view-transition-group(tabbar) { animation: none; z-index: 3; }
+::view-transition-old(tabbar) { display: none; }
+::view-transition-new(tabbar) { animation: none; }
+html:active-view-transition-type(tab)::view-transition-old(screen) { animation: tab-out 160ms var(--ease-io) both; }
+html:active-view-transition-type(tab)::view-transition-new(screen) { animation: tab-in 240ms var(--ease-out) both; box-shadow: none; }
+@keyframes tab-out { to { opacity: 0; } }
+@keyframes tab-in { from { opacity: 0; } }
+
 /* Browsers without cross-page transitions get a soft entrance instead. */
 html.no-vt #phone > div { animation: vt-in-fwd 420ms var(--ease-out) both; }
 

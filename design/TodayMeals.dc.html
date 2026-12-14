@@ -65,6 +65,16 @@ a { color: inherit; text-decoration: none; }
       </section>
     </sc-for>
   </div>
+  <nav aria-label="Main" class="tabbar" style="flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #D8DCE0; font-family: 'Poppins', system-ui, sans-serif">
+    <div style="height: 68px; box-sizing: border-box; padding: 11px 0 0 21px; display: flex; align-items: flex-start">
+      <a href="Home.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/home.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Dieture</span></a>
+      <a href="Shop.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/shop.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Shop</span></a>
+      <a href="TodayMeals.dc.html" aria-current="page" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #000000"><img src="assets/nav/menu-on.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 600">My Menu</span></a>
+      <a href="Help.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/support.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Support</span></a>
+      <a href="Address.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/profile.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Profile</span></a>
+    </div>
+    <div aria-hidden="true" style="height: 21px; position: relative"><span style="position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: rgba(132, 132, 132, 0.25)"></span></div>
+  </nav>
   <div role="dialog" aria-modal="true" aria-label="Dish details" class="x-anim" style="{{ dStyle }}">
     <div style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
       <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; font-weight: 500">12:30</span>
@@ -200,7 +210,7 @@ class Component extends DCLogic {
         headStyle: first ? 'margin: ' + (i ? '12px' : '4px') + ' 0 0 0; font-size: 18px; line-height: 24px; font-weight: 600; color: #0A0A0A' : 'display: none' };
     });
     var dv = this.detailVals(T, P, M);
-    return Object.assign(dv, { meals: meals, totals: [{ label: 'CALORIES', value: (k >= 1000 ? Math.floor(k / 1000) + ',' + ('00' + k % 1000).slice(-3) : k) }, { label: 'PROTEIN', value: pr + 'g' }, { label: 'MEALS', value: T.length }] }, this.toastVals());
+    return Object.assign(dv, { meals: meals, totals: [{ label: 'CALORIES', value: (k >= 1000 ? Math.floor(k / 1000) + ',' + ('00' + k % 1000).slice(-3) : k) }, { label: 'PROTEIN', value: pr + 'g' }, { label: 'MEALS', value: T.length }] }, this.toastVals(105));
   }
 }
 </script>

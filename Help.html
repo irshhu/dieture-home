@@ -18,6 +18,7 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .x-anim { transition-duration: 1ms !important; } }
 </style>
 <link rel="stylesheet" href="shell.css">
+<script src="motion.js"></script>
 </head>
 <body>
 <nav id="sidenav" aria-label="Screens"></nav>
@@ -63,6 +64,16 @@ a { color: inherit; text-decoration: none; }
       </sc-for>
     </div>
   </div>
+  <nav aria-label="Main" class="tabbar" style="flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #D8DCE0; font-family: 'Poppins', system-ui, sans-serif">
+    <div style="height: 68px; box-sizing: border-box; padding: 11px 0 0 21px; display: flex; align-items: flex-start">
+      <a href="Home.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/home.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Dieture</span></a>
+      <a href="Shop.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/shop.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Shop</span></a>
+      <a href="TodayMeals.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/menu.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">My Menu</span></a>
+      <a href="Help.dc.html" aria-current="page" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #000000"><img src="assets/nav/support-on.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 600">Support</span></a>
+      <a href="Address.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/profile.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Profile</span></a>
+    </div>
+    <div aria-hidden="true" style="height: 21px; position: relative"><span style="position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: rgba(132, 132, 132, 0.25)"></span></div>
+  </nav>
   <div role="status" aria-live="polite" class="x-anim" style="{{ toastStyle }}">
     <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1E986B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
     <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ toastText }}</span>
@@ -101,7 +112,7 @@ class Component extends DCLogic {
       faqs: F.map(function (f, i) { var on = st.open === i; return { q: f[0], a: f[1], expanded: on ? 'true' : 'false', toggle: function () { self.setState({ open: self.state.open === i ? null : i }); },
         chev: 'flex-shrink: 0; transition: transform 200ms ease; transform: rotate(' + (on ? 180 : 0) + 'deg)', aStyle: on ? 'margin: 0 0 14px 0; font-size: 13px; line-height: 20px; color: #5E5E5E' : 'display: none',
         wrap: i < F.length - 1 ? 'border-bottom: 1px solid #EFEFEF' : '' }; })
-    }, this.toastVals());
+    }, this.toastVals(105));
   }
 }
 </script>

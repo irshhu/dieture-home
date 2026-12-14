@@ -38,6 +38,7 @@ PAGE = """<!doctype html>
 <style>@view-transition {{ navigation: auto; }}</style>
 {helmet}
 <link rel="stylesheet" href="shell.css">
+<script src="motion.js"></script>
 </head>
 <body>
 <nav id="sidenav" aria-label="Screens"></nav>
