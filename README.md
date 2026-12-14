@@ -5,7 +5,7 @@ A clickable prototype of the Dieture app homepage, built from the
 no build step needed to host it.
 
 - `index.html`: Home. Every link goes to the matching screen (Search, Help,
-  Chat, Shop, Progress, Play & Win, Rewards, Renew, Address, Payment, Plan
+  Chat, Shop, Cart, Progress, Play & Win, Rewards, Renew, Address, Payment, Plan
   menu, Today's meals).
 - `design/`: the original design screens (`*.dc.html`), exported as-is.
 - `assets/`: the images those screens use.
