@@ -39,3 +39,70 @@ body { margin: 0; background: #E4E4E7; -webkit-font-smoothing: antialiased; }
 html.is-phone body { background: #F3F3F3; }
 html.is-phone #stage { padding: 0; min-height: 0; display: block; }
 html.is-phone #phone { border-radius: 0; box-shadow: none; }
+
+/* ===== Motion ========================================================= */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-io: cubic-bezier(0.65, 0, 0.35, 1); }
+
+/* 1. Screen-to-screen transitions (cross-document View Transitions). */
+@view-transition { navigation: auto; }
+#phone > div { view-transition-name: screen; }
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(screen) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+
+/* On a laptop the screen stays inside the frame: short slide + fade. */
+::view-transition-old(screen) { animation: vt-out-fwd 260ms var(--ease-io) both; }
+::view-transition-new(screen) { animation: vt-in-fwd 420ms var(--ease-out) both; }
+html:active-view-transition-type(back)::view-transition-old(screen) { animation-name: vt-out-back; }
+html:active-view-transition-type(back)::view-transition-new(screen) { animation-name: vt-in-back; }
+@keyframes vt-in-fwd   { from { opacity: 0; transform: translateX(28px); } }
+@keyframes vt-out-fwd  { to   { opacity: 0; transform: translateX(-18px); } }
+@keyframes vt-in-back  { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes vt-out-back { to   { opacity: 0; transform: translateX(18px); } }
+
+/* On a phone: a full native-style push. */
+@media (max-width: 600px) {
+  ::view-transition-old(screen) { animation: ph-out-fwd 420ms var(--ease-out) both; }
+  ::view-transition-new(screen) { animation: ph-in-fwd 420ms var(--ease-out) both; box-shadow: -12px 0 32px rgba(0,0,0,0.12); }
+  html:active-view-transition-type(back)::view-transition-old(screen) { animation-name: ph-out-back; z-index: 2; }
+  html:active-view-transition-type(back)::view-transition-new(screen) { animation-name: ph-in-back; }
+  @keyframes ph-in-fwd   { from { transform: translateX(100%); } }
+  @keyframes ph-out-fwd  { to   { transform: translateX(-28%); opacity: 0.6; } }
+  @keyframes ph-in-back  { from { transform: translateX(-28%); opacity: 0.6; } }
+  @keyframes ph-out-back { to   { transform: translateX(100%); } }
+}
+
+/* Browsers without cross-page transitions get a soft entrance instead. */
+html.no-vt #phone > div { animation: vt-in-fwd 420ms var(--ease-out) both; }
+
+/* 2. Content eases in when a screen opens (first moment only). */
+html.intro #phone > div > .sr-scroll > *,
+html.intro #phone > div > .x-scroll > * {
+  animation: rise 560ms var(--ease-out) both;
+}
+html.intro #phone > div > .sr-scroll > :nth-child(2), html.intro #phone > div > .x-scroll > :nth-child(2) { animation-delay: 50ms; }
+html.intro #phone > div > .sr-scroll > :nth-child(3), html.intro #phone > div > .x-scroll > :nth-child(3) { animation-delay: 100ms; }
+html.intro #phone > div > .sr-scroll > :nth-child(4), html.intro #phone > div > .x-scroll > :nth-child(4) { animation-delay: 150ms; }
+html.intro #phone > div > .sr-scroll > :nth-child(5), html.intro #phone > div > .x-scroll > :nth-child(5) { animation-delay: 200ms; }
+html.intro #phone > div > .sr-scroll > :nth-child(6), html.intro #phone > div > .x-scroll > :nth-child(6) { animation-delay: 250ms; }
+html.intro #phone > div > .sr-scroll > :nth-child(n+7), html.intro #phone > div > .x-scroll > :nth-child(n+7) { animation-delay: 300ms; }
+html.intro #phone > div > .sr-scroll > header { animation-name: fade; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* 3. Taps and state changes ease instead of snapping. */
+#phone a, #phone button, #phone [role="button"], #phone input {
+  transition: transform 180ms var(--ease-out), background-color 220ms ease, color 220ms ease,
+              border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#phone a:active, #phone button:active, #phone [role="button"]:active { transform: scale(0.96); }
+#phone nav a img { transition: transform 260ms var(--ease-out); }
+#phone nav a:active img { transform: translateY(-2px) scale(1.08); }
+#phone .sr-scroll, #phone .x-scroll { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  html.intro #phone * , html.no-vt #phone > div { animation: none !important; }
+  #phone a:active, #phone button:active { transform: none; }
+}

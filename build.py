@@ -53,6 +53,9 @@ for src in sorted(os.listdir(DESIGN)):
         continue
     text = open(os.path.join(DESIGN, src), encoding='utf-8').read()
     text = re.sub(r'/_blob/([0-9a-f]+)', blob, text)
+    # Sheets and toasts were pinned for an 844px-tall canvas; pin them to the
+    # bottom of whatever screen height the phone actually has.
+    text = text.replace('top: 844px;', 'top: 100%;').replace('top: 772px;', 'top: calc(100% - 72px);')
 
     title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
     body = re.search(r'<x-dc>(.*?)</x-dc>', text, re.S).group(1)

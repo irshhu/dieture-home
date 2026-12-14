@@ -1271,7 +1271,7 @@ class Component extends DCLogic {
       qsBackStyle: sheet === 'swap' && st.swapStep === 'alts' && !done ? 'width: 36px; height: 36px; margin-left: -8px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center' : 'display: none',
       swapBack: function () { self.setState({ swapStep: 'list' }); },
       qsBackdrop: 'position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); transition: opacity 260ms ease, visibility 0s linear ' + (open ? '0s' : '260ms') + '; opacity: ' + (open ? 1 : 0) + '; visibility: ' + (open ? 'visible' : 'hidden'),
-      qsSheet: 'position: absolute; left: 0; right: 0; top: 844px; z-index: 21; box-sizing: border-box; max-height: 760px; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px 24px 0 0; background: #FFFFFF; color: #0A0A0A; transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ' + (open ? '0s' : '340ms') + '; transform: translateY(' + (open ? '-100%' : '0') + '); visibility: ' + (open ? 'visible' : 'hidden'),
+      qsSheet: 'position: absolute; left: 0; right: 0; top: 100%; z-index: 21; box-sizing: border-box; max-height: 760px; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px 24px 0 0; background: #FFFFFF; color: #0A0A0A; transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ' + (open ? '0s' : '340ms') + '; transform: translateY(' + (open ? '-100%' : '0') + '); visibility: ' + (open ? 'visible' : 'hidden'),
       pnPause: show(sheet === 'pause'),
       pnSwapList: sheet === 'swap' && st.swapStep !== 'alts' && !done ? 'display: block; margin-top: 8px' : 'display: none',
       pnSwapAlts: show(sheet === 'swap' && st.swapStep === 'alts'),
@@ -1295,7 +1295,7 @@ class Component extends DCLogic {
       saveMeals: function () { if (!mealsChanged) return; self.setState({ mealCounts: Object.assign({}, draft), sheet: null }); self.hToast('Meals updated from Tue, 15 Dec'); },
       allActions: allActions,
       hToastText: st.hToast || '',
-      hToastStyle: 'position: absolute; left: 24px; right: 24px; top: 772px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (st.hToastOn ? 1 : 0) + '; transform: translateY(' + (st.hToastOn ? '0' : '8px') + ')'
+      hToastStyle: 'position: absolute; left: 24px; right: 24px; top: calc(100% - 72px); z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (st.hToastOn ? 1 : 0) + '; transform: translateY(' + (st.hToastOn ? '0' : '8px') + ')'
     }, mv, extra);
   }
   renderVals() {
@@ -1401,7 +1401,7 @@ class Component extends DCLogic {
       rnDoneText: 'Your ' + planNm + ' plan continues on Fri, 18 Dec for ' + selLabel.toLowerCase() + '. We\u2019ve sent the receipt to your email.',
       rnHidden: rnOpen ? 'false' : 'true',
       rnBackdrop: 'position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); transition: opacity 260ms ease, visibility 0s linear ' + (rnOpen ? '0s' : '260ms') + '; opacity: ' + (rnOpen ? 1 : 0) + '; visibility: ' + (rnOpen ? 'visible' : 'hidden'),
-      rnSheet: 'position: absolute; left: 0; right: 0; top: 844px; z-index: 21; box-sizing: border-box; max-height: 790px; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px 24px 0 0; background: #F3F3F3; color: #0A0A0A; transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ' + (rnOpen ? '0s' : '340ms') + '; transform: translateY(' + (rnOpen ? '-100%' : '0') + '); visibility: ' + (rnOpen ? 'visible' : 'hidden'),
+      rnSheet: 'position: absolute; left: 0; right: 0; top: 100%; z-index: 21; box-sizing: border-box; max-height: 790px; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px 24px 0 0; background: #F3F3F3; color: #0A0A0A; transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ' + (rnOpen ? '0s' : '340ms') + '; transform: translateY(' + (rnOpen ? '-100%' : '0') + '); visibility: ' + (rnOpen ? 'visible' : 'hidden'),
       rnChooseStyle: done ? 'display: none' : 'flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column',
       rnDoneStyle: done ? 'display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 24px 32px 24px; background: #FFFFFF' : 'display: none',
       renewBtnText: st.renewed ? 'Renewed' : 'Renew now',
