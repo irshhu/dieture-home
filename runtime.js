@@ -245,6 +245,7 @@
       root.style.height = '';
     }
     document.documentElement.classList.toggle('is-phone', small);
+    document.documentElement.style.setProperty('--phone-zoom', z);
   }
   window.addEventListener('resize', fit);
 

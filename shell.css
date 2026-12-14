@@ -23,6 +23,31 @@ body { margin: 0; background: #E4E4E7; -webkit-font-smoothing: antialiased; }
 /* Screens are drawn at 390 wide; the tall Home canvas scrolls inside the frame. */
 #phone > div { width: 390px !important; height: 100% !important; }
 
+/* Phones only: v1 | v2 switch for the home screen, just above the navbar. */
+#vtoggle { display: none; }
+html.is-phone #vtoggle {
+  position: fixed; z-index: 50; left: 50%; transform: translateX(-50%);
+  bottom: calc(90px * var(--phone-zoom, 1) + 14px);
+  display: flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: rgba(17, 17, 17, 0.86);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  font-family: 'Poppins', system-ui, sans-serif;
+  transition: opacity 200ms ease, transform 200ms ease;
+  view-transition-name: vtoggle;
+}
+#vtoggle a {
+  min-width: 44px; height: 28px; padding: 0 12px; box-sizing: border-box; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.3px; color: rgba(255, 255, 255, 0.7);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+#vtoggle a[aria-current] { background: #FFFFFF; color: #111111; }
+html.is-phone #vtoggle.is-covered { opacity: 0; transform: translate(-50%, 8px); pointer-events: none; }
+::view-transition-group(vtoggle) { animation: none; z-index: 4; }
+::view-transition-old(vtoggle) { display: none; }
+::view-transition-new(vtoggle) { animation: none; }
+
 /* Desktop sidebar: sections > flows > screens (built from sitemap.js). */
 #sidenav { display: none; }
 @media (min-width: 1000px) {

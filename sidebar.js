@@ -40,3 +40,35 @@
   });
   nav.innerHTML = html + '</ul>';
 })();
+
+/* Phones only: a v1 | v2 switch above the bottom navbar on the two home screens. */
+(function () {
+  'use strict';
+  var here = location.pathname.split('/').pop() || 'index.html';
+  if (here.indexOf('.') < 0) here += '.html';
+  var V = [['v1', 'index.html'], ['v2', 'HomeV2.html']];
+  if (!V.some(function (v) { return v[1] === here; })) return;
+
+  var bar = document.createElement('div');
+  bar.id = 'vtoggle';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Home version');
+  bar.innerHTML = V.map(function (v) {
+    var cur = v[1] === here;
+    return '<a href="' + v[1] + '"' + (cur ? ' aria-current="page"' : '') + '>' + v[0] + '</a>';
+  }).join('');
+  document.body.appendChild(bar);
+
+  // Step aside while a sheet or the search screen covers the home screen.
+  function sync() {
+    var covered = document.querySelector('#phone [role="dialog"][aria-hidden="false"], #phone section[aria-label="Search"][aria-hidden="false"]');
+    bar.classList.toggle('is-covered', !!covered);
+  }
+  function watch() {
+    var phone = document.getElementById('phone');
+    if (!phone) return;
+    new MutationObserver(sync).observe(phone, { subtree: true, attributes: true, attributeFilter: ['aria-hidden'] });
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
