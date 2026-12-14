@@ -155,9 +155,44 @@
       }
       if ('text' in v) { if (el.nodeValue !== v.text) el.nodeValue = v.text; continue; }
       setAttrs(el, v.attrs);
+      if (v.attrs['data-lottie'] != null) { mountLottie(el); continue; } // the player owns its children
       patch(el, v.children);
     }
     while (parent.childNodes.length > vlist.length) parent.removeChild(parent.lastChild);
+  }
+
+  // ---- Lottie animations: <div data-lottie="file.json" data-poster="img"> ----
+  var lottieLib = null, lottieWaiting = [];
+  function withLottie(fn) {
+    if (window.lottie) return fn(window.lottie);
+    lottieWaiting.push(fn);
+    if (lottieLib) return;
+    lottieLib = document.createElement('script');
+    lottieLib.src = 'vendor/lottie_light.min.js';
+    lottieLib.onload = function () { var w = lottieWaiting; lottieWaiting = []; w.forEach(function (f) { f(window.lottie); }); };
+    document.head.appendChild(lottieLib);
+  }
+  function mountLottie(el) {
+    if (el.__lottie) return;
+    el.__lottie = true;
+    var poster = el.getAttribute('data-poster');
+    if (poster) el.style.backgroundImage = 'url("' + poster + '")'; // shown until the first frame draws
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    withLottie(function (lottie) {
+      var anim = lottie.loadAnimation({
+        container: el, renderer: 'svg', loop: !still, autoplay: !still,
+        path: el.getAttribute('data-lottie'),
+        rendererSettings: { preserveAspectRatio: 'xMidYMid slice' }
+      });
+      anim.addEventListener('DOMLoaded', function () {
+        if (still) anim.goToAndStop(anim.totalFrames - 1, true);
+        el.style.backgroundImage = 'none';
+      });
+      // Pause while the header is scrolled out of view or the tab is hidden.
+      if ('IntersectionObserver' in window && !still) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) anim.play(); else anim.pause(); }); }).observe(el);
+      }
+    });
   }
 
   // ---- mount -----------------------------------------------------------
