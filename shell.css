@@ -23,17 +23,35 @@ body { margin: 0; background: #E4E4E7; -webkit-font-smoothing: antialiased; }
 /* Screens are drawn at 390 wide; the tall Home canvas scrolls inside the frame. */
 #phone > div { width: 390px !important; height: 100% !important; }
 
-.caption {
-  position: fixed;
-  left: 32px;
-  top: 32px;
-  max-width: 240px;
-  font-family: 'Poppins', system-ui, sans-serif;
-  color: #0A0A0A;
+/* Desktop sidebar: sections > flows > screens (built from sitemap.js). */
+#sidenav { display: none; }
+@media (min-width: 1000px) {
+  #stage { padding-left: 296px; }
+  #sidenav {
+    display: block;
+    position: fixed; left: 0; top: 0; bottom: 0; width: 272px; box-sizing: border-box;
+    padding: 36px 24px 40px 40px; overflow-y: auto;
+    background: #FFFFFF; border-right: 1px solid #E6E6E8;
+    font-family: 'Poppins', system-ui, sans-serif; color: #17221B;
+  }
 }
-.caption b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; }
-.caption span { display: block; margin-top: 6px; font-size: 12.5px; line-height: 18px; color: #6B6B6B; }
-@media (max-width: 1000px) { .caption { display: none; } }
+.sn-brand { margin-bottom: 32px; display: flex; flex-direction: column; }
+.sn-brand b { font-size: 18px; line-height: 24px; font-weight: 600; }
+.sn-brand span { font-size: 12px; line-height: 18px; color: #6B6B6B; }
+.sn-list, .sn-list ul { list-style: none; margin: 0; padding: 0; }
+.sn-list ul { padding-left: 20px; }
+.sn-sec, .sn-item, .sn-step {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 0; font-size: 15px; line-height: 25px; color: #17221B; text-decoration: none;
+}
+.sn-sec { font-weight: 400; }
+.sn-sec.is-open { font-weight: 600; }
+.sn-sec.is-locked { color: #17221B; cursor: default; }
+.sn-step { font-size: 14px; line-height: 22px; color: #4A5A4F; }
+.sn-item, .sn-step { transition: color 160ms ease; }
+.sn-item:hover, .sn-step:hover { color: #000000; text-decoration: underline; text-underline-offset: 3px; }
+.sn-item.is-in { font-weight: 500; }
+.is-current { font-weight: 600; color: #000000; }
 
 /* On a phone: no frame, fill the screen. */
 html.is-phone body { background: #F3F3F3; }

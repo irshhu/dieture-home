@@ -35,14 +35,17 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3F3F3">
 <title>{title} · Dieture</title>
+<style>@view-transition {{ navigation: auto; }}</style>
 {helmet}
 <link rel="stylesheet" href="shell.css">
 </head>
 <body>
-<div class="caption"><b>Dieture app</b><span>Homepage prototype. Tap around: every card, link and button works.</span></div>
+<nav id="sidenav" aria-label="Screens"></nav>
 <div id="stage"><div id="phone"></div></div>
 <template id="dc-tpl">{template}</template>
 <script type="text/x-dc" id="dc-logic" data-props='{props}'>{logic}</script>
+<script src="sitemap.js"></script>
+<script src="sidebar.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

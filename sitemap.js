@@ -1,0 +1,27 @@
+/*
+ * Desktop sidebar contents. To add a section (e.g. Onboarding), add an entry
+ * here; remove `locked` once its screens exist.
+ *
+ *   { title, items: [ { title, href } | { title, screens: [ [label, href], ... ] } ] }
+ *
+ * A flow with several screens opens on its first screen and lists its
+ * screens underneath while you're in it.
+ */
+window.SITEMAP = [
+  {
+    title: 'Homepage',
+    items: [
+      { title: 'Home', href: 'index.html' },
+      { title: 'Renew plan', screens: [['Plan duration', 'Renew.html']] },
+      { title: 'Today’s meals', screens: [['Today’s meals', 'TodayMeals.html'], ['Dish details', 'TodayMeals-detail.html']] },
+      { title: 'Shop', href: 'Shop.html' },
+      { title: 'Cart', screens: [['Your cart', 'Cart.html'], ['Added to delivery', 'Cart-done.html']] },
+      { title: 'Your progress', href: 'Progress.html' },
+      { title: 'Rewards', screens: [['Play & Win', 'PlayWin.html'], ['Get Rewards', 'Rewards.html']] },
+      { title: 'Help & support', screens: [['Help & support', 'Help.html'], ['Chat with Dieture Care', 'Chat.html']] },
+      { title: 'Account', screens: [['Delivery address', 'Address.html'], ['Payment & billing', 'Payment.html']] },
+      { title: 'Search', screens: [['Search', 'Search.html'], ['Plan menu', 'PlanMenu.html']] }
+    ]
+  },
+  { title: 'Onboarding', locked: true }
+];

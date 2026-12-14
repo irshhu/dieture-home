@@ -250,7 +250,7 @@
 
   // ---- motion: direction of screen transitions + entrance -------------
   // Depth of each screen in the app: going to a shallower one is "back".
-  var DEPTH = { 'index': 0, '': 0, 'Chat': 2, 'PlanMenu': 2, 'TodayMeals-detail': 2 };
+  var DEPTH = { 'index': 0, '': 0, 'Chat': 2, 'PlanMenu': 2, 'TodayMeals-detail': 2, 'Cart-done': 2 };
   function depthOf(url) {
     var name = (url || '').split('?')[0].split('#')[0].split('/').pop().replace(/\.html$/, '');
     return name in DEPTH ? DEPTH[name] : 1;
