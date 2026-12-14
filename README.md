@@ -25,3 +25,10 @@ python3 build.py
 Import this repository at vercel.com → Add New → Project. Use the
 "Other" framework preset, no build command, and leave the output directory
 empty (the repository root). Each push to `main` redeploys.
+
+## Password
+
+The whole site is behind a password gate (`middleware.js`, Vercel Routing
+Middleware — works on the free plan). Only hashes of the password are in the
+repo; the file explains how to change it. Visit `/__logout` to sign out.
+Local previews with `python3 -m http.server` are not gated.
