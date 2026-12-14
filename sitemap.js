@@ -12,6 +12,7 @@ window.SITEMAP = [
     title: 'Homepage',
     items: [
       { title: 'Home', href: 'index.html' },
+      { title: 'Home v2', href: 'HomeV2.html' },
       { title: 'Renew plan', screens: [['Plan duration', 'Renew.html']] },
       { title: 'Today’s meals', screens: [['Today’s meals', 'TodayMeals.html'], ['Dish details', 'TodayMeals-detail.html']] },
       { title: 'Shop', href: 'Shop.html' },

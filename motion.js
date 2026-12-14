@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   // Depth of each screen in the app: going to a shallower one is "back".
-  var DEPTH = { 'index': 0, '': 0, 'Chat': 2, 'PlanMenu': 2, 'TodayMeals-detail': 2, 'Cart-done': 2 };
+  var DEPTH = { 'index': 0, '': 0, 'HomeV2': 0, 'Chat': 2, 'PlanMenu': 2, 'TodayMeals-detail': 2, 'Cart-done': 2 };
   function nameOf(url) {
     return (url || '').split('?')[0].split('#')[0].split('/').pop().replace(/\.html$/, '');
   }
@@ -16,7 +16,7 @@
   html.classList.add('intro');
   setTimeout(function () { html.classList.remove('intro'); }, 1400);
   // Bottom-nav tabs: moving between these crossfades under a still navbar.
-  var TABS = { 'index': 1, '': 1, 'Shop': 1, 'TodayMeals': 1, 'Help': 1, 'Address': 1 };
+  var TABS = { 'index': 1, '': 1, 'HomeV2': 1, 'Shop': 1, 'TodayMeals': 1, 'Help': 1, 'Address': 1 };
   function isTab(url) { return !!TABS[nameOf(url)]; }
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !e.activation || !e.activation.entry) return;
