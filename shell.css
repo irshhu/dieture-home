@@ -83,6 +83,10 @@ html.is-phone #phone { border-radius: 0; box-shadow: none; }
 ::view-transition-group(root) { animation: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 ::view-transition-group(screen) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+/* Snapshots are drawn above the page, outside #phone's rounded clip: round them the same way. */
+::view-transition-group(screen) { border-radius: calc(48px * var(--phone-zoom, 1)); overflow: hidden; }
+::view-transition-group(tabbar) { border-radius: 0 0 calc(48px * var(--phone-zoom, 1)) calc(48px * var(--phone-zoom, 1)); overflow: hidden; }
+html.is-phone::view-transition-group(screen), html.is-phone::view-transition-group(tabbar) { border-radius: 0; }
 
 /* On a laptop the screen stays inside the frame: short slide + fade. */
 ::view-transition-old(screen) { animation: vt-out-fwd 260ms var(--ease-io) both; }
