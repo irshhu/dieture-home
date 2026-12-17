@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Menu</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="a43ae1bb-7ba5-48a7-b150-a608f1791b0b" data-page="MyMenu-ljxn.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F3F3F3; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.hs { scrollbar-width: none; }
+.hs::-webkit-scrollbar { display: none; }
+textarea::placeholder { color: #9A9A9A; }
+</style>
+</helmet>
+<div id="mm-root" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F3F3F3; font-family: 'Poppins', system-ui, sans-serif; color: #0A0A0A; overflow: hidden">
+  <div class="hs" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+
+  <header style="position: relative; flex-shrink: 0; background: linear-gradient(160deg, #2A2A2A 0%, #0B0B0B 55%); color: #FFFFFF; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; padding: 54px 24px 22px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="position: absolute; left: 34px; right: 33px; top: 20px; height: 15px; display: flex; align-items: center; justify-content: space-between">
+      <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+      <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+        <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#FFFFFF"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#FFFFFF"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#FFFFFF"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#FFFFFF"></rect></svg>
+        <svg width="15" height="11" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.7a6.6 6.6 0 0 1 9.2 0M5.8 9.1a3.2 3.2 0 0 1 4.4 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><circle cx="8" cy="11" r="1.1" fill="#FFFFFF"></circle></svg>
+        <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#FFFFFF"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#FFFFFF" fill-opacity="0.4"></rect></svg>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 10px; line-height: 14px; letter-spacing: 1.6px; color: #A9A9A9">LIFESTYLE PLAN</span>
+        <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">My Menu</h1>
+      </div>
+      <span style="{{ statusStyle }}"><span aria-hidden="true" style="{{ statusDot }}"></span>{{ statusText }}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; line-height: 16px; color: #C9C9C9">
+        <span><span style="font-size: 18px; font-weight: 600; color: #FFFFFF">{{ daysLeft }}</span> days left</span>
+        <span>1 Dec – 31 Dec 2026</span>
+      </div>
+      <div aria-hidden="true" style="height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); overflow: hidden; display: flex"><span style="display: block; width: 42%; height: 100%; border-radius: 2px; background: #FFFFFF"></span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); padding: 12px 14px">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px">
+        <sc-for list="{{ goals }}" as="g" hint-placeholder-count="4">
+          <div role="img" aria-label="{{ g.aria }}" style="display: flex; align-items: stretch; gap: 8px; min-width: 0">
+            <span aria-hidden="true" style="width: 5px; height: 36px; flex-shrink: 0; border-radius: 3px; background: rgba(255, 255, 255, 0.18); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden"><span style="{{ g.fillStyle }}"></span></span>
+            <span style="display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
+              <span style="font-size: 9.5px; line-height: 13px; letter-spacing: 0.4px; color: #B3B3B3">{{ g.label }}</span>
+              <span style="font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap">{{ g.value }}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </header>
+
+
+  <div style="flex-shrink: 0; padding: 20px 20px 0 20px; display: flex; align-items: baseline; justify-content: space-between">
+    <h2 style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 600">{{ stripMonth }}</h2>
+    <span style="font-size: 11.5px; line-height: 16px; color: #8A8A8A">{{ stripSub }}</span>
+  </div>
+  <div role="radiogroup" aria-label="Choose a day" class="hs" onScroll="{{ stripScroll }}" style="flex-shrink: 0; margin: 10px 0 12px 0; padding: 0 16px; overflow-x: auto; display: flex; align-items: stretch; gap: 8px">
+    <sc-for list="{{ strip.past }}" as="sp" hint-placeholder-count="1">
+      <button type="button" role="radio" aria-checked="{{ sp.on }}" aria-label="{{ sp.aria }}" onClick="{{ sp.pick }}" style="{{ sp.style }}"><span style="{{ sp.dowStyle }}">{{ sp.dow }}</span><span style="font-size: 17px; line-height: 22px; font-weight: 500">{{ sp.date }}</span><span aria-hidden="true" style="{{ sp.dotStyle }}"></span></button>
+    </sc-for>
+    <sc-for list="{{ strip.plan }}" as="sd" hint-placeholder-count="7">
+      <button type="button" role="radio" aria-checked="{{ sd.on }}" aria-label="{{ sd.aria }}" onClick="{{ sd.pick }}" style="{{ sd.style }}"><span style="{{ sd.dowStyle }}">{{ sd.dow }}</span><span style="font-size: 17px; line-height: 22px; font-weight: 500">{{ sd.date }}</span><span aria-hidden="true" style="{{ sd.dotStyle }}"></span></button>
+    </sc-for>
+  </div>
+
+  <div role="note" style="{{ hintStyle }}">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#1F5FA8" stroke-width="1.3"></circle><path d="M9 8.2v4.2" stroke="#1F5FA8" stroke-width="1.4" stroke-linecap="round"></path><circle cx="9" cy="5.6" r="0.9" fill="#1F5FA8"></circle></svg>
+    <span style="flex: 1; min-width: 0"><span style="font-weight: 600">How to change a meal:</span> open a day and tap <span style="font-weight: 600">Change</span>, then pick a dish. You can change a day until <span style="font-weight: 600">8 PM the day before</span> it's delivered.</span>
+    <button type="button" aria-label="Dismiss tip" onClick="{{ hideHint }}" style="width: 28px; height: 28px; margin: -4px -6px 0 0; flex-shrink: 0; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="#1F5FA8" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+  </div>
+
+  <div style="flex-shrink: 0; padding: 0 16px 24px 16px">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+      <div style="{{ r.wrapStyle }}">
+        <button type="button" aria-expanded="{{ r.expanded }}" aria-label="{{ r.aria }}" onClick="{{ r.toggle }}" style="position: relative; width: 100%; min-height: 66px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: none; background: none; text-align: left; color: inherit">
+          <span style="{{ r.pillStyle }}">
+            <span style="font-size: 9.5px; line-height: 12px; color: #8A8A8A; letter-spacing: 0.4px">{{ r.dow }}</span>
+            <span style="font-size: 18px; line-height: 22px; font-weight: 600">{{ r.date }}</span>
+          </span>
+          <span style="{{ r.thumbsStyle }}">
+            <sc-for list="{{ r.thumbs }}" as="t" hint-placeholder-count="4">
+              <span style="{{ t.style }}"><img src="{{ t.photo }}" alt="" width="38" height="38" style="{{ t.imgStyle }}"></span>
+            </sc-for>
+          </span>
+          <span style="{{ r.emptyStyle }}">{{ r.emptyText }}</span>
+          <span style="{{ r.titleStyle }}"><span style="display: flex; flex-direction: column"><span>{{ r.title }}</span><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: #8A8A8A">{{ r.dayName }}</span></span></span>
+          <span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0">
+            <span style="{{ r.countStyle }}">{{ r.countText }}</span>
+            <span style="{{ r.deadlineStyle }}">{{ r.deadline }}</span>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="{{ r.chevStyle }}"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="#9A9A9A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <div style="{{ r.panelStyle }}">
+          <div style="{{ r.noteStyle }}"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="{{ r.noteIcon }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ r.note }}</div>
+          <sc-for list="{{ r.slots }}" as="sl" hint-placeholder-count="4">
+            <div style="{{ sl.rowStyle }}">
+              <div style="position: relative; display: flex; align-items: center; gap: 10px; min-width: 0">
+                <sc-if value="{{ sl.has }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" aria-label="View details of {{ sl.name }}" onClick="{{ sl.open }}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border: none; background: none; padding: 0; text-align: left; color: inherit">
+                  <span id="{{ sl.phId }}" style="{{ sl.photoStyle }}"><img src="{{ sl.photo }}" alt="" width="96" height="96" style="width: 96px; height: 96px; object-fit: cover; display: block"></span>
+                  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                    <span style="display: flex; align-items: center; gap: 5px; font-size: 10.5px; line-height: 14px; white-space: nowrap; min-width: 0"><span style="font-size: 9.5px; letter-spacing: 0.5px; font-weight: 600; color: #1F8A5F; text-transform: uppercase">{{ sl.type }}</span><span aria-hidden="true" style="width: 1px; height: 10px; flex-shrink: 0; background: #D6D6D6"></span><span><span style="font-weight: 600">{{ sl.kcal }}</span><span style="color: #9A9A9A"> kcal</span></span><span aria-hidden="true" style="width: 1px; height: 10px; flex-shrink: 0; background: #D6D6D6"></span><span style="font-size: 9.5px; letter-spacing: 0.4px; color: #7A7470; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis">{{ sl.cuisine }}</span><span style="{{ sl.changedStyle }}">Changed</span></span>
+                    <span style="{{ sl.nameStyle }}">{{ sl.name }}</span>
+                    <span style="{{ sl.macroStyle }}"><span><span style="color: #9A9A9A">P </span><span style="font-weight: 600">{{ sl.p }}g</span></span><span><span style="color: #9A9A9A">C </span><span style="font-weight: 600">{{ sl.c }}g</span></span><span><span style="color: #9A9A9A">F </span><span style="font-weight: 600">{{ sl.f }}g</span></span></span>
+                  </div>
+                  </button>
+                  <button type="button" onClick="{{ sl.change }}" aria-expanded="{{ sl.chOpen }}" aria-label="{{ sl.changeAria }}" style="{{ sl.changeStyle }}">{{ sl.changeLabel }}</button>
+                  <button type="button" aria-label="Remove {{ sl.name }}" onClick="{{ sl.remove }}" style="{{ sl.removeStyle }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="#6B6B6B" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+                </sc-if>
+                <sc-if value="{{ sl.empty }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{ sl.change }}" aria-expanded="{{ sl.chOpen }}" style="flex: 1; height: 96px; border-radius: 16px; border: 1.2px dashed #C9C9C9; background: #FAFAFA; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: #141414">{{ sl.addLabel }}</button>
+                </sc-if>
+              </div>
+              <div role="group" aria-label="{{ sl.fbLabel }}" style="{{ sl.fbStyle }}">
+                <sc-for list="{{ sl.fb }}" as="f" hint-placeholder-count="3">
+                  <button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="{{ f.style }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="{{ f.fill }}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg>{{ f.label }}</button>
+                </sc-for>
+              </div>
+              <div class="hs" style="{{ sl.chooserStyle }}">
+                <sc-for list="{{ sl.options }}" as="o" hint-placeholder-count="6">
+                  <button type="button" aria-label="{{ o.label }}" onClick="{{ o.pick }}" style="flex-shrink: 0; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: none; background: none; padding: 0; text-align: center">
+                    <img src="{{ o.photo }}" alt="" width="64" height="64" style="{{ o.imgStyle }}">
+                    <span style="font-size: 9.5px; line-height: 12px; color: #3D3D3D; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ o.name }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <div style="height: 10px"></div>
+        </div>
+      </div>
+    </sc-for>
+    <section aria-labelledby="mm-next" style="flex-shrink: 0; margin: 8px 0 0 0; border-radius: 18px; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span aria-hidden="true" style="width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; background: #F4F4F4; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#151515" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h12.5v10.5H3.5z"></path><path d="M16 12h4.6l3.9 3.9V19H16"></path><circle cx="8" cy="20.5" r="2"></circle><circle cx="20" cy="20.5" r="2"></circle></svg></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <h2 id="mm-next" style="margin: 0; font-size: 11px; line-height: 15px; font-weight: 500; letter-spacing: 0.5px; color: #8A8A8A">NEXT DELIVERY</h2>
+          <span style="font-size: 14px; line-height: 20px; font-weight: 600">{{ nextLine }}</span>
+        </div>
+      </div>
+      <button type="button" onClick="{{ openInstr }}" style="width: 100%; border: 1px dashed #D6D6D6; border-radius: 12px; background: #FAFAFA; padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-align: left; color: #0A0A0A">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M13.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4M13.5 3.5L18.5 8.5V11M13.5 3.5v5h5M19.6 13.6l1.3 1.3-5.6 5.6H14v-1.3z"></path></svg>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <span style="font-size: 12.5px; line-height: 17px; font-weight: 500">Delivery instructions</span>
+          <span style="font-size: 11px; line-height: 15px; color: #6B6B6B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ instrText }}</span>
+        </span>
+        <span style="font-size: 11.5px; line-height: 16px; font-weight: 600; color: #8F1440">{{ instrCta }}</span>
+      </button>
+    </section>
+    <section aria-labelledby="mm-extra" style="margin-top: 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="padding: 0 4px; display: flex; align-items: center; justify-content: space-between">
+        <h2 id="mm-extra" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 1px">EXTRA BITES</h2>
+        <a href="Shop.dc.html" style="font-size: 13px; line-height: 18px; color: #8F1440">View More</a>
+      </div>
+      <div class="hs" style="display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 0 16px">
+        <sc-for list="{{ xb.items }}" as="x" hint-placeholder-count="4">
+          <article style="flex-shrink: 0; width: 160px; box-sizing: border-box; border-radius: 22px; background: #FFFFFF; padding: 7px 7px 14px 7px; display: flex; flex-direction: column">
+            <div style="position: relative; height: 150px; border-radius: 16px; background: #F1F1F1; display: flex; align-items: center; justify-content: center">
+              <img src="{{ x.photo }}" alt="" width="110" height="110" style="width: 110px; height: 110px; object-fit: contain; display: block">
+              <span aria-hidden="true" style="position: absolute; right: -7px; bottom: -7px; width: 52px; height: 52px; border-top-left-radius: 26px; background: #FFFFFF"></span>
+              <button type="button" aria-pressed="{{ x.on }}" aria-label="{{ x.aria }}" onClick="{{ x.toggle }}" style="{{ x.btnStyle }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ x.icon }}" fill="none" stroke="{{ x.iconColor }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <span style="margin: 12px 8px 0 8px; font-size: 14px; line-height: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ x.name }}</span>
+            <span style="margin: 0 8px; font-size: 13px; line-height: 18px">{{ x.price }}</span>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+  </div>
+
+  <nav aria-label="Main" class="tabbar" style="flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #D8DCE0; font-family: 'Poppins', system-ui, sans-serif">
+    <div style="height: 68px; box-sizing: border-box; padding: 11px 0 0 21px; display: flex; align-items: flex-start">
+      <a href="Home.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/home.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Dieture</span></a>
+      <a href="Shop.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/shop.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Shop</span></a>
+      <a href="MyMenu.dc.html" aria-current="page" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #000000"><img src="assets/nav/menu-on.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 600">My Menu</span></a>
+      <a href="Help.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/support.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Support</span></a>
+      <a href="Address.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/profile.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Profile</span></a>
+    </div>
+    <div aria-hidden="true" style="height: 21px; position: relative"><span style="position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: rgba(132, 132, 132, 0.25)"></span></div>
+  </nav>
+
+  <div aria-hidden="{{ sh.hidden }}" onClick="{{ sh.close }}" style="{{ sh.scrimStyle }}"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="mm-sh-title" aria-hidden="{{ sh.hidden }}" style="{{ sh.sheetStyle }}">
+    <div aria-hidden="true" style="width: 38px; height: 5px; border-radius: 3px; background: #DADADA; margin: 0 auto"></div>
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h2 id="mm-sh-title" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">{{ sh.title }}</h2>
+        <span style="font-size: 12px; line-height: 17px; color: #6B6B6B">{{ sh.sub }}</span>
+      </div>
+      <button type="button" aria-label="Close" onClick="{{ sh.close }}" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: none; background: #F2F2F2; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div style="{{ sh.pauseStyle }}">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600">Pause from</span>
+      <div role="radiogroup" aria-label="Pause from" style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{ sh.starts }}" as="ps" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{ ps.on }}" onClick="{{ ps.pick }}" style="{{ ps.style }}">{{ ps.label }}</button>
+        </sc-for>
+      </div>
+      <span style="margin-top: 6px; font-size: 12px; line-height: 16px; font-weight: 600">For</span>
+      <div role="radiogroup" aria-label="Pause length" style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{ sh.lens }}" as="pl" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{ pl.on }}" onClick="{{ pl.pick }}" style="{{ pl.style }}">{{ pl.label }}</button>
+        </sc-for>
+      </div>
+      <p style="margin: 6px 0 0 0; padding: 10px 12px; border-radius: 10px; background: #F1F1F1; font-size: 11.5px; line-height: 16px; color: #4A4A4A">{{ sh.pauseNote }}</p>
+    </div>
+    <div style="{{ sh.instrStyle }}">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{ sh.chips }}" as="ch" hint-placeholder-count="4">
+          <button type="button" aria-pressed="{{ ch.on }}" onClick="{{ ch.toggle }}" style="{{ ch.style }}">{{ ch.label }}</button>
+        </sc-for>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600">Note for the driver
+        <textarea rows="3" value="{{ sh.text }}" onChange="{{ sh.onText }}" placeholder="e.g. Building 12, 3rd floor, leave with reception" style="box-sizing: border-box; width: 100%; resize: none; border-radius: 12px; border: 1px solid #DADADA; background: #FFFFFF; padding: 10px 12px; font: inherit; font-size: 13px; line-height: 18px; font-weight: 400; color: #0A0A0A"></textarea>
+      </label>
+    </div>
+    <button type="button" onClick="{{ sh.confirm }}" style="width: 100%; height: 54px; flex-shrink: 0; border: none; border-radius: 27px; background: #0A0A0A; color: #FFFFFF; font-size: 15px; line-height: 20px; font-weight: 500">{{ sh.btn }}</button>
+  </div>
+
+  <div role="dialog" aria-modal="true" aria-label="{{ dv.aria }}" aria-hidden="{{ dv.hidden }}" style="{{ dv.wrapStyle }}">
+    <div aria-hidden="true" onClick="{{ dv.close }}" style="{{ dv.scrimStyle }}"></div>
+    <div style="{{ dv.headStyle }}">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 2.4px">{{ dv.meal }}<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 6 5-6z" fill="#FFFFFF"></path></svg></span>
+      <span style="display: flex; align-items: center; gap: 14px">
+        <span style="display: flex; gap: 6px">
+          <sc-for list="{{ dv.dots }}" as="dt" hint-placeholder-count="4">
+            <button type="button" aria-label="{{ dt.aria }}" aria-current="{{ dt.current }}" onClick="{{ dt.go }}" style="{{ dt.style }}"></button>
+          </sc-for>
+        </span>
+        <button type="button" aria-label="Close" onClick="{{ dv.close }}" style="width: 40px; height: 40px; border-radius: 50%; border: none; padding: 0; background: rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+      </span>
+    </div>
+    <button type="button" aria-label="Previous dish" onClick="{{ dv.prev }}" style="{{ dv.peekL }}"></button>
+    <button type="button" aria-label="Next dish" onClick="{{ dv.next }}" style="{{ dv.peekR }}"></button>
+    <article onPointerDown="{{ dv.down }}" onPointerMove="{{ dv.move }}" onPointerUp="{{ dv.up }}" onPointerCancel="{{ dv.up }}" style="{{ dv.cardStyle }}">
+      <span aria-hidden="true" style="{{ dv.handleStyle }}"></span>
+      <span aria-hidden="true" style="{{ dv.shadeStyle }}"></span>
+      <button type="button" aria-label="{{ dv.sizeLabel }}" onClick="{{ dv.toggleFull }}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0; border: 0"></button>
+      <div id="mm-dv-scroll" class="hs" style="{{ dv.scrollStyle }}">
+        <img src="{{ dv.photo }}" alt="" width="390" height="270" style="{{ dv.photoStyle }}">
+        <div style="{{ dv.bodyStyle }}">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <span style="font-size: 12px; line-height: 17px; font-weight: 600; letter-spacing: 0.3px">{{ dv.kcal }} KCAL</span>
+            <button type="button" aria-pressed="{{ dv.liked }}" aria-label="{{ dv.likeLabel }}" onClick="{{ dv.like }}" style="width: 36px; height: 36px; margin: -8px -8px -8px 0; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7C19.5 15.9 12 20.5 12 20.5z" fill="{{ dv.heartFill }}" stroke="{{ dv.heartStroke }}" stroke-width="1.4" stroke-linejoin="round"></path></svg></button>
+          </div>
+          <h2 style="margin: 10px 0 0 0; font-size: 18px; line-height: 25px; font-weight: 600; color: #0A0A0A">{{ dv.name }}</h2>
+          <p style="margin: 12px 0 0 0; font-size: 11.5px; line-height: 16px; font-weight: 300; color: #6B6B6B">{{ dv.desc }}</p>
+          <div style="margin-top: 20px; display: flex; gap: 36px">
+            <span style="display: flex; gap: 10px"><span aria-hidden="true" style="width: 4px; height: 24px; margin-top: 3px; border-radius: 2px; background: linear-gradient(#E8E8E8 0 30%, #F2C511 30%)"></span><span style="display: flex; flex-direction: column"><span style="font-size: 10px; line-height: 14px; color: #8A8A8A">PROTEIN</span><span style="font-size: 12px; line-height: 17px; font-weight: 600">{{ dv.p }}g</span></span></span>
+            <span style="display: flex; gap: 10px"><span aria-hidden="true" style="width: 4px; height: 24px; margin-top: 3px; border-radius: 2px; background: linear-gradient(#E8E8E8 0 25%, #2FB2D6 25%)"></span><span style="display: flex; flex-direction: column"><span style="font-size: 10px; line-height: 14px; color: #8A8A8A">CARBS</span><span style="font-size: 12px; line-height: 17px; font-weight: 600">{{ dv.c }}g</span></span></span>
+            <span style="display: flex; gap: 10px"><span aria-hidden="true" style="width: 4px; height: 24px; margin-top: 3px; border-radius: 2px; background: linear-gradient(#E8E8E8 0 25%, #C886F2 25%)"></span><span style="display: flex; flex-direction: column"><span style="font-size: 10px; line-height: 14px; color: #8A8A8A">FATS</span><span style="font-size: 12px; line-height: 17px; font-weight: 600">{{ dv.f }}g</span></span></span>
+          </div>
+          <div aria-hidden="true" style="margin: 22px 0; border-top: 1.5px dotted #D6D6D6"></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <h3 style="margin: 0; font-size: 11px; line-height: 15px; font-weight: 600; letter-spacing: 0.6px">INGREDIENTS</h3>
+              <p style="margin: 0; font-size: 11px; line-height: 15px; color: #1A1A1A">{{ dv.ing }}</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <h3 style="margin: 0; font-size: 11px; line-height: 15px; font-weight: 600; letter-spacing: 0.6px">MICROS</h3>
+              <p style="margin: 0; font-size: 11px; line-height: 15px; color: #1A1A1A">Sodium <b>{{ dv.na }} mg</b>, Calcium <b>{{ dv.ca }} mg</b>, Potassium <b>{{ dv.k }} mg</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div role="status" aria-live="polite" style="{{ toastStyle }}">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex-shrink: 0"><circle cx="9" cy="9" r="8" fill="#1E986B"></circle><path d="M5.4 9.2l2.3 2.3 4.6-4.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span style="flex: 1; min-width: 0">{{ toast }}</span>
+    <button type="button" onClick="{{ undo }}" style="{{ undoStyle }}">Undo</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { week: 0, open: 15, chooser: null, plan: {}, changed: {}, flash: null, extras: {}, fb: {}, hint: false,
+      paused: null, sheet: null, pStart: 16, pLen: 2, instr: '', instrChips: {}, instrDraft: '', chipDraft: {},
+      toast: '', toastOn: false, undoSnap: null, dv: 0, dIdx: 0, dFrom: null, dFull: false, dDrag: 0, dDragging: false, liked: {} };
+  }
+  dishes() {
+    var P = { cs: 'assets/4e14a4c8513490ad151d859e6cafd948.jpg', hl: 'assets/c102bdd3d609545ded80638a5b4ba3d2.jpg', ce: 'assets/77cc17584ad38fca87db449171cf7dca.jpg', tb: 'assets/328629b6f048fcd2d7d095ba30f08edd.jpg', cp: 'assets/90265b84f18cc128051f22dcb66dd721.jpg', br: 'assets/0e2fce0a701333b90f1d51f93a1ee60c.jpg' };
+    return {
+      hl: { name: 'Grilled Halloumi Sandwich with Wholewheat Bread', kcal: 386, p: 19, c: 36, f: 18, cuisine: 'Arabian', photo: P.hl },
+      ce: { name: 'Chicken And Egg Sandwich', kcal: 352, p: 28, c: 34, f: 11, cuisine: 'American', photo: P.ce },
+      cs: { name: 'Caesar Salad With Grilled Shrimp', kcal: 234, p: 22, c: 34, f: 10, cuisine: 'American', photo: P.cs },
+      tb: { name: 'Teriyaki Beef With Egg Fried Rice', kcal: 498, p: 32, c: 58, f: 15, cuisine: 'Asian', photo: P.tb },
+      br: { name: 'Beef Ragout With Macaroni', kcal: 458, p: 34, c: 48, f: 14, cuisine: 'Mediterranean', photo: P.br },
+      cp: { name: 'Chickpea And Roasted Sweet Potato Salad', kcal: 312, p: 11, c: 46, f: 9, cuisine: 'Mediterranean', photo: P.cp }
+    };
+  }
+  defaults(n) {
+    var R = [['hl', 'tb', 'cp', 'cs'], ['ce', 'br', 'hl', 'cp'], ['cs', 'ce', 'cp', 'tb']];
+    return R[n % 3];
+  }
+  showToast(t, snap) {
+    var self = this;
+    this.setState({ toast: t, toastOn: true, undoSnap: snap || null });
+    clearTimeout(this._t);
+    this._t = setTimeout(function () { self.setState({ toastOn: false }); }, 3200);
+  }
+  dayTotals(n) {
+    var w = ((n - 13) % 7 + 7) % 7, D = this.dishes();
+    var paused = this.state.paused && n >= this.state.paused.from && n < this.state.paused.from + this.state.paused.len;
+    var p = w === 5 || paused ? [] : (this.state.plan[n] || this.defaults(n));
+    var t = { kcal: 0, p: 0, c: 0, f: 0 };
+    p.forEach(function (id) { if (id) { t.kcal += D[id].kcal; t.p += D[id].p; t.c += D[id].c; t.f += D[id].f; } });
+    return t;
+  }
+  animMacros(from, to) {
+    var self = this, start = Date.now(), dur = 420;
+    clearTimeout(this._ma);
+    var step = function () {
+      var k = Math.min(1, (Date.now() - start) / dur), e = 1 - Math.pow(1 - k, 3), d = {};
+      ['kcal', 'p', 'c', 'f'].forEach(function (key) { d[key] = from[key] + (to[key] - from[key]) * e; });
+      if (k < 1) { self.setState({ mDisp: d }); self._ma = setTimeout(step, 30); }
+      else self.setState({ mDisp: null });
+    };
+    step();
+  }
+  snap() { return { plan: Object.assign({}, this.state.plan), changed: Object.assign({}, this.state.changed), extras: Object.assign({}, this.state.extras), paused: this.state.paused }; }
+  setSlot(n, t, id) {
+    var p = Object.assign({}, this.state.plan), arr = (p[n] || this.defaults(n)).slice();
+    var ch = Object.assign({}, this.state.changed);
+    arr[t] = id; p[n] = arr; ch[n + ':' + t] = true;
+    var self = this;
+    this.setState({ plan: p, changed: ch, flash: n + ':' + t });
+    setTimeout(function () { if (self.state.flash === n + ':' + t) self.setState({ flash: null }); }, 500);
+  }
+  measure(i) {
+    try {
+      var el = document.getElementById('mm-ph-' + i), root = document.getElementById('mm-root');
+      if (el && root) {
+        var r = el.getBoundingClientRect(), q = root.getBoundingClientRect(), z = q.width / 390 || 1;
+        if (r.width > 0) return { x: (r.left - q.left) / z, y: (r.top - q.top) / z, w: r.width / z, h: r.height / z };
+      }
+    } catch (err) {}
+    return { x: 28, y: 300, w: 52, h: 52 };
+  }
+  openDish(i) {
+    this.setState({ dv: 1, dIdx: i, dFrom: this.measure(i), dFull: false, dDrag: 0, dDragging: false });
+    this.later(function () { this.setState({ dv: 2 }); }, 30);
+  }
+  dragEnd() {
+    if (!this._dDown) return;
+    this._dDown = false;
+    if (!this._dCap) return;
+    var dy = this.state.dDrag || 0;
+    if (dy < -50 && !this.state.dFull) this.setState({ dFull: true, dDrag: 0, dDragging: false });
+    else if (dy > 90) this.closeDish();
+    else this.setState({ dDrag: 0, dDragging: false });
+  }
+  componentWillUnmount() {
+    try { if (this._dEnd) { window.removeEventListener('pointerup', this._dEnd, true); window.removeEventListener('pointercancel', this._dEnd, true); window.removeEventListener('blur', this._dEnd); } } catch (err) {}
+  }
+  closeDish() {
+    try { var sc = document.getElementById('mm-dv-scroll'); if (sc) sc.scrollTop = 0; } catch (err) {}
+    this.setState({ dv: 3, dFrom: this.measure(this.state.dIdx), dFull: false, dDrag: 0, dDragging: false });
+    this.later(function () { if (this.state.dv === 3) this.setState({ dv: 0 }); }, 440);
+  }
+  later(fn, ms) { var self = this; setTimeout(function () { fn.call(self); }, ms); }
+  renderVals() {
+    var self = this, st = this.state, D = this.dishes();
+    var E = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    var SLOTS = ['Breakfast', 'Lunch', 'Snack', 'Dinner'];
+    var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var GOAL = { kcal: 1800, p: 120, c: 200, f: 60 };
+    var start = 13 + Math.floor(((st.open || 15) - 13) / 7) * 7;
+    var ALL = ['hl', 'ce', 'cs', 'tb', 'br', 'cp'];
+    var EXTRAS = [['pb', 'Protein Bar', 12], ['dc', 'Desire Chocolate', 15], ['hm', 'Hummus Cup', 10], ['oj', 'Fresh Orange Juice', 14]];
+    var planOf = function (n) { return st.plan[n] || self.defaults(n); };
+    var dname = function (n) { var w = ((n - 13) % 7 + 7) % 7; return DOW[w] + ' ' + (n > 31 ? n - 31 : n) + (n > 31 ? ' Jan' : ' Dec'); };
+    var isPaused = function (n) { return st.paused && n >= st.paused.from && n < st.paused.from + st.paused.len; };
+    var chip = function (on) { return 'height: 34px; padding: 0 14px; border-radius: 17px; font-size: 12.5px; line-height: 16px; white-space: nowrap; border: 1.3px solid ' + (on ? '#0A0A0A' : '#DADADA') + '; background: ' + (on ? '#0A0A0A' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0A0A0A'); };
+
+    var rows = DOW.map(function (w, i) {
+      var n = start + i, jan = n > 31, date = jan ? n - 31 : n, mon = jan ? 'January' : 'December';
+      var past = n < 14, today = n === 14, tomorrow = n === 15, off = i === 5, paused = !off && isPaused(n);
+      var locked = past || today;
+      var p = off || paused ? [null, null, null, null] : planOf(n);
+      var cnt = p.filter(function (x) { return x; }).length;
+      var sum = function (k) { return p.reduce(function (a, id) { return a + (id ? D[id][k] : 0); }, 0); };
+      var exp = st.open === n && !off && !paused;
+      var thumbs = [0, 1, 2, 3].map(function (t) {
+        var id = p[t];
+        return { photo: id ? D[id].photo : '', style: 'width: 38px; height: 38px; border-radius: 10px; overflow: hidden; display: block; box-sizing: border-box; flex-shrink: 0; ' + (id ? 'background: #EEE' : 'border: 1.2px dashed #CFCFCF'), imgStyle: id ? 'width: 38px; height: 38px; object-fit: cover; display: block' : 'display: none' };
+      });
+      var slots = [0, 1, 2, 3].map(function (t) {
+        var id = p[t], x = id ? D[id] : null, key = n + ':' + t, chOpen = st.chooser === key && !locked;
+        var fbv = st.fb[key];
+        return {
+          phId: 'mm-ph-' + p.slice(0, t).filter(function (z) { return z; }).length,
+          open: function () { if (!x) return; self.openDish(p.slice(0, t).filter(function (z) { return z; }).length); },
+          type: SLOTS[t], has: !!x, empty: !x, photo: x ? x.photo : '', name: x ? x.name : '',
+          meta: x ? x.kcal + ' kcal · P ' + x.p + 'g · C ' + x.c + 'g · F ' + x.f + 'g' : '', kcal: x ? x.kcal : '', p: x ? x.p : '', c: x ? x.c : '', f: x ? x.f : '', cuisine: x ? x.cuisine : '',
+          addLabel: locked ? 'No ' + SLOTS[t].toLowerCase() : '+ Add ' + SLOTS[t].toLowerCase(),
+          chOpen: chOpen ? 'true' : 'false',
+          change: function () { if (!locked) self.setState({ chooser: chOpen ? null : key }); },
+          changeLabel: chOpen ? 'Close' : 'Swap',
+          changeAria: (chOpen ? 'Close options for ' : 'Swap ') + SLOTS[t].toLowerCase(),
+          swapIconStyle: chOpen ? 'display: none' : 'display: block',
+          changeStyle: locked ? 'display: none' : 'position: absolute; right: 0; top: 50%; margin-top: -9px; height: 34px; padding: 0 16px; border-radius: 17px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; font-weight: 600; cursor: pointer; border: 1.3px solid ' + (chOpen ? '#0A0A0A' : '#CFCFCF') + '; background: ' + (chOpen ? '#F2F2F2' : '#FFFFFF') + '; color: #0A0A0A',
+          nameStyle: 'font-size: 13.5px; line-height: 18px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-right: ' + (locked ? 0 : 76) + 'px',
+          macroStyle: 'display: flex; gap: 10px; font-size: 10.5px; line-height: 14px; white-space: nowrap; padding-right: ' + (locked ? 0 : 76) + 'px',
+          changeIcon: chOpen ? 'M6 6l12 12M18 6L6 18' : 'M7 7h11l-3-3M17 17H6l3 3', changeIconColor: '#0A0A0A',
+          changedStyle: st.changed[key] && !locked ? 'padding: 0 6px; border-radius: 4px; background: #EAF7EF; color: #14663A; font-size: 9px; line-height: 14px; font-weight: 600' : 'display: none',
+          removeStyle: 'display: none',
+          remove: function () { if (locked) return; var s0 = self.snap(); self.setSlot(n, t, null); self.showToast(SLOTS[t] + ' removed from ' + dname(n), s0); },
+          photoStyle: 'width: 96px; height: 96px; border-radius: 16px; overflow: hidden; display: block; flex-shrink: 0; background: #EEE; transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1); transform: scale(' + (st.flash === key ? 0.82 : 1) + '); opacity: ' + ((st.dv === 1 || st.dv === 2) && st.open === n && st.dIdx === p.slice(0, t).filter(function (z) { return z; }).length ? 0 : 1),
+          options: ALL.map(function (cid) {
+            var on = cid === id;
+            return { photo: D[cid].photo, name: D[cid].name, label: (on ? 'Current: ' : 'Choose ') + D[cid].name,
+              pick: function () { if (locked) return; if (on) { self.setState({ chooser: null }); return; } var s0 = self.snap(); self.setSlot(n, t, cid); self.setState({ chooser: null }); self.showToast(SLOTS[t] + ' on ' + dname(n) + ' changed to ' + D[cid].name, s0); },
+              imgStyle: 'width: 64px; height: 64px; border-radius: 14px; object-fit: cover; display: block; box-sizing: border-box; background: #EFE7E1; border: 2px solid ' + (on ? '#8F1440' : 'transparent') };
+          }),
+          chooserStyle: 'display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; transition: max-height 420ms ' + E + ', opacity 260ms ease, padding 300ms ease; max-height: ' + (chOpen ? 110 : 0) + 'px; opacity: ' + (chOpen ? 1 : 0) + '; padding: ' + (chOpen ? '8px 0 4px 0' : '0'),
+          fbLabel: 'Rate ' + (x ? x.name : ''),
+          fbStyle: past && x ? 'display: flex; gap: 6px; padding: 8px 0 0 62px' : 'display: none',
+          fb: [['nope', 'Nope', 'M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z'], ['feedback', 'Feedback', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'], ['love', 'Love it', 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z']].map(function (f) {
+            var on = fbv === f[0];
+            return { label: f[1], icon: f[2], fill: on && f[0] === 'love' ? 'currentColor' : 'none', on: on ? 'true' : 'false',
+              pick: function () { var m = Object.assign({}, self.state.fb); m[key] = on ? null : f[0]; self.setState({ fb: m }); if (!on) self.showToast(f[0] === 'love' ? 'Glad you loved it!' : (f[0] === 'nope' ? 'Got it, we\u2019ll show it less often' : 'Thanks, our chefs will read your feedback')); },
+              style: 'height: 30px; padding: 0 12px 0 10px; border-radius: 15px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 15px; white-space: nowrap; border: 1px solid ' + (on ? (f[0] === 'nope' ? '#A32828' : (f[0] === 'love' ? '#8F1440' : '#0A0A0A')) : '#DADADA') + '; background: ' + (on ? (f[0] === 'nope' ? '#FDECEC' : (f[0] === 'love' ? '#FBEFF3' : '#F2F2F2')) : '#FFFFFF') + '; color: ' + (on ? (f[0] === 'nope' ? '#A32828' : (f[0] === 'love' ? '#8F1440' : '#0A0A0A')) : '#3D3D3D') };
+          }),
+          rowStyle: 'display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid rgba(0, 0, 0, 0.05); transition: opacity 320ms ease ' + (exp ? 100 + t * 60 : 0) + 'ms, transform 460ms ' + E + ' ' + (exp ? 100 + t * 60 : 0) + 'ms; opacity: ' + (exp ? 1 : 0) + '; transform: translateY(' + (exp ? 0 : 8) + 'px)'
+        };
+      });
+      var ex = st.extras[n] || {};
+      var exCount = Object.keys(ex).filter(function (k) { return ex[k]; }).length;
+      var tag = off ? 'Day off' : (paused ? 'Paused' : (past ? 'Delivered' : (today ? 'Today' : cnt + ' meals' + (exCount ? ' + ' + exCount : ''))));
+      var deadline = off ? 'No delivery' : (paused ? 'Plan days saved' : (past ? 'Rate your meals' : (today ? 'Being prepared' : (tomorrow ? 'Edit until 8 PM today' : 'Edit until ' + DOW[(i + 6) % 7] + ' 8 PM'))));
+      var note = past ? 'Delivered at 12:48 PM. How were your meals?' : (today ? 'Being prepared, changes are closed for today.' : (tomorrow ? 'Last chance: changes close at 8 PM today.' : 'You can change this day until ' + LONG[(i + 6) % 7] + ', 8 PM.'));
+      var tone = past ? ['#F1F1F1', '#555555'] : (today ? ['#FFF4E0', '#8A5A00'] : (tomorrow ? ['#FFF4E0', '#8A5A00'] : ['#EAF7EF', '#14663A']));
+      return {
+        _n: n, dow: today ? 'TODAY' : w.toUpperCase(), date: date,
+        expanded: exp ? 'true' : 'false',
+        aria: LONG[i] + ' ' + date + ' ' + mon + ', ' + tag + ', ' + deadline,
+        toggle: function () {},
+        thumbs: thumbs, slots: slots,
+        title: exp ? mon + ' ' + date : '', dayName: exp ? LONG[i] : '',
+        countText: tag,
+        countStyle: 'font-size: 11px; line-height: 15px; font-weight: 600; white-space: nowrap; color: ' + (off || past || paused ? '#8A8A8A' : (today ? '#8F1440' : (cnt === 4 ? '#1F8A5F' : '#B06A00'))),
+        deadline: deadline,
+        deadlineStyle: 'font-size: 9.5px; line-height: 13px; white-space: nowrap; color: ' + (tomorrow && !paused ? '#B06A00' : '#8A8A8A') + '; font-weight: ' + (tomorrow && !paused ? 600 : 400),
+        thumbsStyle: off || paused ? 'display: none' : 'display: flex; gap: 5px; flex: 1; min-width: 0; transition: opacity 240ms ease, transform 360ms ' + E + '; opacity: ' + (exp ? 0 : (past ? 0.55 : 1)) + '; transform: translateY(' + (exp ? -6 : 0) + 'px)',
+        emptyStyle: off || paused ? 'flex: 1; font-size: 12.5px; line-height: 17px; color: #8A8A8A' : 'display: none',
+        emptyText: paused ? 'Paused, no delivery' : 'Enjoy your day off',
+        pillStyle: 'width: 38px; display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; transition: opacity 200ms ease; opacity: ' + (exp ? 0 : 1) + '; color: ' + (past ? '#A3A3A3' : '#0A0A0A'),
+        titleStyle: 'position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; transition: opacity 260ms ease 80ms; opacity: ' + (exp ? 1 : 0) + '; pointer-events: none',
+        chevStyle: true ? 'display: none' : 'flex-shrink: 0; transition: transform 360ms ' + E + '; transform: rotate(' + (exp ? 90 : 0) + 'deg)',
+        note: note,
+        noteIcon: locked && !past ? 'M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z' : 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
+        noteStyle: 'display: none',
+        macros: [['KCAL', sum('kcal'), GOAL.kcal, '', '#8F1440'], ['PROTEIN', sum('p'), GOAL.p, 'g', '#E8B400'], ['CARBS', sum('c'), GOAL.c, 'g', '#3BAFDA'], ['FATS', sum('f'), GOAL.f, 'g', '#B98AE6']].map(function (m) {
+          return { label: m[0], value: m[1] + m[3], goal: ' / ' + m[2] + m[3], barStyle: 'display: block; height: 3px; border-radius: 2px; background: ' + m[4] + '; width: ' + Math.min(100, Math.round(m[1] / m[2] * 100)) + '%' };
+        }),
+        panelStyle: 'overflow: hidden; padding: 0 12px; transition: max-height 520ms ' + E + '; max-height: ' + (exp ? 4 * 150 + 360 : 0) + 'px',
+        wrapStyle: 'position: relative; background: ' + (off || paused ? '#F7F7F7' : '#FFFFFF') + '; border-radius: 18px; margin-bottom: 8px; transition: box-shadow 300ms ease; box-shadow: ' + (exp ? '0 8px 24px rgba(0, 0, 0, 0.08)' : 'none')
+      };
+    });
+
+    var INFO = {
+      hl: ['Golden grilled halloumi on toasted wholewheat bread with fresh tomato, cucumber and rocket, finished with a light herb yoghurt spread.', 'Halloumi, Wholewheat Bread, Tomato, Cucumber, Rocket, Low Fat Yogurt, Fresh Mint, Lemon Juice, Olive Oil', 610, 420, 310],
+      ce: ['Tender sliced chicken and soft herbed egg on wholemeal bread with crisp lettuce and cucumber. A simple, protein-packed meal.', 'Chicken Breast, Eggs, Wholemeal Bread, Lettuce, Cucumber, Fresh Herbs, Low Fat Mayonnaise', 540, 90, 380],
+      cs: ['Crisp romaine with garlic-grilled shrimp, cherry tomatoes and shaved parmesan, tossed in a light lemon-anchovy Caesar dressing.', 'Romaine Lettuce, Shrimp, Cherry Tomatoes, Parmesan, Croutons, Garlic, Lemon Juice, Anchovy, Low Fat Yogurt', 480, 180, 390],
+      tb: ['Tender beef strips glazed in a sticky homemade teriyaki sauce, served over egg fried rice with shredded cabbage and spring onion.', 'Beef Strips, Basmati Rice, Eggs, Teriyaki Sauce, Cabbage, Spring Onion, Garlic, Ginger, Sesame Seeds', 720, 60, 540],
+      br: ['Slow-cooked beef in a rich tomato and pepper sauce with macaroni and courgette. Comfort food, portioned to fit your daily goal.', 'Beef, Macaroni, Tomato Sauce, Red Pepper, Courgette, Onion, Garlic, Oregano, Olive Oil', 650, 70, 710],
+      cp: ['Warm chickpeas and roasted sweet potato tossed with cumin, parsley and a squeeze of lemon. A bright, plant-based bowl.', 'Chickpeas, Sweet Potato, Parsley, Cumin Powder, Lemon Juice, Olive Oil, Red Onion, Sea Salt', 290, 80, 620]
+    };
+    var oday = st.open || 15, oplan = (oday === 18 || oday === 25 || oday === 32 || oday === 39) ? [] : planOf(oday);
+    var list = [];
+    oplan.forEach(function (id, t) { if (id) { var x = D[id], inf = INFO[id]; list.push({ id: oday + ':' + t, meal: SLOTS[t], name: x.name, photo: x.photo, kcal: x.kcal, p: x.p, c: x.c, f: x.f, desc: inf[0], ing: inf[1], na: inf[2], ca: inf[3], k: inf[4] }); } });
+    var dv = st.dv, n = list.length, di = Math.min(st.dIdx, Math.max(0, n - 1)), d = list[di] || {};
+    var F = st.dFrom || { x: 28, y: 300, w: 96, h: 96 };
+    var open = dv === 2, shown = dv !== 0, full = open && st.dFull;
+    var CX = full ? 0 : 18, CY = full ? 0 : 104, CW = full ? 390 : 354, CH = full ? 844 : 724;
+    var drag = open ? (st.dDrag || 0) : 0, dragging = open && st.dDragging;
+    var k = F.w / CW;
+    var closedT = 'translate(' + (F.x - CX).toFixed(1) + 'px, ' + (F.y - CY).toFixed(1) + 'px) scale(' + k.toFixed(3) + ')';
+    var ease = 'cubic-bezier(0.2, 0.9, 0.25, 1)';
+    var dLiked = !!(d.id && st.liked[d.id]);
+    var go = function (to) { if (to >= 0 && to < n) self.setState({ dIdx: to }); };
+    var peek = function (side, has) { return 'position: absolute; top: 140px; bottom: 60px; ' + side + ': 0; width: 12px; z-index: 41; border: none; padding: 0; background: rgba(255, 255, 255, 0.92); border-radius: ' + (side === 'left' ? '0 24px 24px 0' : '24px 0 0 24px') + '; transition: opacity 250ms ease; opacity: ' + (open && has ? 1 : 0) + '; pointer-events: ' + (open && has ? 'auto' : 'none'); };
+    var dvVals = {
+      aria: (d.name || 'Dish') + ' details', hidden: shown ? 'false' : 'true',
+      wrapStyle: 'position: absolute; inset: 0; z-index: 40; visibility: ' + (shown ? 'visible' : 'hidden') + '; pointer-events: ' + (open ? 'auto' : 'none'),
+      scrimStyle: 'position: absolute; inset: 0; background: rgba(10, 10, 10, 0.86); transition: ' + (dragging ? 'none' : 'opacity ' + (dv === 3 ? '380ms' : '320ms') + ' ease') + '; opacity: ' + (open ? Math.max(0.35, 1 - Math.max(0, drag) / 400) : 0),
+      headStyle: 'position: absolute; left: 24px; right: 20px; top: 50px; z-index: 42; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); transition: opacity 260ms ease ' + (open ? '120ms' : '0ms') + '; opacity: ' + (open ? (drag > 0 ? Math.max(0, 1 - drag / 160) : 1) : 0),
+      meal: (d.meal || '').toUpperCase(),
+      dots: list.map(function (x, j) { return { aria: 'Dish ' + (j + 1) + ' of ' + n, current: j === di ? 'true' : 'false', go: function () { go(j); }, style: 'width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0; background: ' + (j === di ? '#FFFFFF' : 'rgba(255, 255, 255, 0.4)') }; }),
+      close: function () { self.closeDish(); },
+      prev: function () { go(di - 1); }, next: function () { go(di + 1); },
+      peekL: peek('left', di > 0 && !full), peekR: peek('right', di < n - 1 && !full),
+      handleStyle: 'position: absolute; left: 50%; top: ' + (full ? 106 : 8) + 'px; z-index: 2; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: rgba(255, 255, 255, 0.85); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); transition: top 380ms ' + ease,
+      shadeStyle: 'position: absolute; left: 0; right: 0; top: 0; height: 140px; z-index: 1; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); transition: opacity 300ms ease; opacity: ' + (full ? 1 : 0),
+      scrollStyle: 'height: 100%; overflow-x: hidden; overflow-y: ' + (full ? 'auto' : 'hidden'),
+      photoStyle: 'width: 100%; height: ' + (full ? 380 : 270) + 'px; object-fit: cover; display: block; background: #E9E1DA; transition: height 380ms ' + ease,
+      sizeLabel: full ? 'Exit full screen' : 'Expand to full screen',
+      toggleFull: function () { self.setState({ dFull: !self.state.dFull }); },
+      down: function (e) {
+        if (self.state.dv !== 2) return;
+        var sc = document.getElementById('mm-dv-scroll');
+        self._dy0 = e.clientY; self._dDown = true; self._dTop = sc ? sc.scrollTop : 0; self._dCap = false;
+        if (!self._dEnd) {
+          self._dEnd = function () { self.dragEnd(); };
+          try { window.addEventListener('pointerup', self._dEnd, true); window.addEventListener('pointercancel', self._dEnd, true); window.addEventListener('blur', self._dEnd); } catch (err) {}
+        }
+      },
+      move: function (e) {
+        if (!self._dDown) return;
+        var root = document.getElementById('mm-root'), z = 1;
+        try { z = root.getBoundingClientRect().width / 390 || 1; } catch (err) {}
+        var dy = (e.clientY - self._dy0) / z;
+        if (!self._dCap) {
+          if (Math.abs(dy) < 8) return;
+          if (self.state.dFull && (dy < 0 || self._dTop > 2)) { self._dDown = false; return; }
+          self._dCap = true;
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        self.setState({ dDrag: dy, dDragging: true });
+      },
+      up: function () { self.dragEnd(); },
+      cardStyle: (function () {
+        var clipB = Math.max(0, CH - (F.h || 52) / k);
+        var clip = open ? 'inset(0px 0px 0px 0px round ' + (full ? 0 : 28) + 'px)' : 'inset(0px 0px ' + clipB.toFixed(1) + 'px 0px round ' + (12 / k).toFixed(1) + 'px)';
+        var sz = ', left 380ms ' + ease + ', top 380ms ' + ease + ', width 380ms ' + ease + ', height 380ms ' + ease;
+        var tr = dv === 1 || dv === 0 || dragging ? 'none' : 'transform 420ms ' + ease + ', clip-path 420ms ' + ease + ', opacity ' + (dv === 3 ? '200ms linear 220ms' : '120ms ease') + sz;
+        var dragT = 'translateY(' + (drag > 0 ? drag : drag * 0.35).toFixed(1) + 'px)';
+        return 'position: absolute; left: ' + CX + 'px; top: ' + CY + 'px; width: ' + CW + 'px; height: ' + CH + 'px; z-index: 41; overflow: hidden; background: #FFFFFF; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; transform-origin: 0 0; transition: ' + tr + '; transform: ' + (open ? (drag ? dragT : 'none') : closedT) + '; clip-path: ' + clip + '; -webkit-clip-path: ' + clip + '; opacity: ' + (dv === 3 || dv === 0 ? 0 : 1);
+      })(),
+      bodyStyle: 'padding: 24px 18px 28px 18px; display: flex; flex-direction: column; transition: opacity ' + (open ? '220ms ease 200ms' : (dv === 3 ? '120ms ease' : '0ms')) + '; opacity: ' + (open ? 1 : 0),
+      photo: d.photo || '', kcal: d.kcal || '', name: d.name || '', desc: d.desc || '', p: d.p, c: d.c, f: d.f, ing: d.ing || '', na: d.na, ca: d.ca, k: d.k,
+      liked: dLiked ? 'true' : 'false', likeLabel: (dLiked ? 'Remove from' : 'Save to') + ' favourites',
+      heartFill: dLiked ? '#E53935' : 'none', heartStroke: dLiked ? '#E53935' : '#9A9A9A',
+      like: function () { if (!d.id) return; var m = Object.assign({}, self.state.liked); if (m[d.id]) delete m[d.id]; else m[d.id] = true; self.setState({ liked: m }); }
+    };
+    var lab = function (x) { return (x > 31 ? x - 31 : x) + (x > 31 ? ' Jan' : ' Dec'); };
+    var sheet = st.sheet;
+    var shOpen = !!sheet;
+    var pauseEnd = st.pStart + st.pLen;
+    var CHIPS = ['Leave at the door', 'Call when outside', 'Hand to reception', 'Don\u2019t ring the bell'];
+    var chipDraft = st.chipDraft || {};
+    var pz = st.paused;
+    var nextN = 15; while (isPaused(nextN) || nextN === 18) nextN++;
+    var instrSummary = Object.keys(st.instrChips).filter(function (k) { return st.instrChips[k]; }).concat(st.instr ? [st.instr] : []).join(' · ');
+    return {
+      statusText: pz ? 'Paused' : 'Active',
+      statusStyle: 'height: 24px; padding: 0 10px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 15px; font-weight: 500; background: rgba(255, 255, 255, 0.1); border: 1px solid ' + (pz ? '#9A9A9A' : '#1E986B'),
+      statusDot: 'width: 6px; height: 6px; border-radius: 50%; background: ' + (pz ? '#9A9A9A' : '#3DDB91'),
+      daysLeft: 18,
+      goals: (function () {
+        var tgt = self.dayTotals(st.open || 15), disp = st.mDisp || tgt;
+        return [['KCAL', 'kcal', '', GOAL.kcal, '#F06292'], ['PROTEIN', 'p', 'g', GOAL.p, '#F2C511'], ['CARBS', 'c', 'g', GOAL.c, '#3BAFDA'], ['FATS', 'f', 'g', GOAL.f, '#C886F2']].map(function (g) {
+          var v = Math.round(disp[g[1]]), pct = Math.min(100, Math.round(tgt[g[1]] / g[3] * 100));
+          return { label: g[0], value: v + g[2], aria: g[0].toLowerCase() + ' ' + v + g[2] + ' of ' + g[3] + g[2] + ' goal',
+            fillStyle: 'display: block; width: 100%; border-radius: 3px; background: ' + g[4] + '; transition: height 480ms cubic-bezier(0.22, 1, 0.36, 1); height: ' + pct + '%' };
+        });
+      })(),
+      nextLine: dname(nextN).replace(/^(\w+)/, function (m) { return LONG[DOW.indexOf(m)]; }) + ' · 12:30 – 1:00 PM',
+      instrText: instrSummary || 'Add a note for the driver',
+      instrCta: instrSummary ? 'Edit' : 'Add',
+      openInstr: function () { self.setState({ sheet: 'instr', instrDraft: self.state.instr, chipDraft: Object.assign({}, self.state.instrChips) }); },
+      pauseLabel: pz ? 'Resume' : 'Pause',
+      pauseIcon: pz ? 'M9 7v10l8-5z' : 'M9 6v12M15 6v12',
+      pauseAction: function () {
+        if (self.state.paused) { var s0 = self.snap(); self.setState({ paused: null }); self.showToast('Plan resumed. Deliveries restart ' + dname(15), s0); }
+        else self.setState({ sheet: 'pause' });
+      },
+      strip: (function () {
+        var mk = function (n) {
+          var w = ((n - 13) % 7 + 7) % 7, on = st.open === n, past = n < 14, off = w === 5, pz = isPaused(n);
+          return {
+            date: n > 31 ? n - 31 : n, dow: DOW[w].slice(0, 1) + DOW[w].slice(1, 3).toLowerCase(), on: on ? 'true' : 'false',
+            aria: LONG[w] + ' ' + (n > 31 ? n - 31 : n) + (off ? ', day off' : (pz ? ', paused' : (past ? ', delivered' : ', 4 meals'))),
+            pick: function () { var from = self.state.mDisp || self.dayTotals(self.state.open || 15); self.setState({ week: Math.floor((n - 13) / 7), open: n, chooser: null, viewMonth: n > 31 ? 'January 2027' : 'December 2026' }); self.animMacros(from, self.dayTotals(n)); },
+            style: 'flex-shrink: 0; width: 46px; height: 68px; box-sizing: border-box; border: none; border-radius: 12px; padding: 8px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: background-color 160ms ease, color 160ms ease; background: ' + (on ? '#1A1A1A' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : (past ? '#9A9A9A' : '#1A1A1A')),
+            dowStyle: 'font-size: 9.5px; line-height: 12px; color: ' + (on ? 'rgba(255, 255, 255, 0.7)' : '#7A7470'),
+            dotStyle: 'width: 6px; height: 6px; box-sizing: border-box; border-radius: 50%; ' + (past || off ? 'visibility: hidden' : (pz ? 'border: 1.2px solid ' + (on ? '#FFFFFF' : '#1A1A1A') : 'background: ' + (on ? '#FFFFFF' : '#1A1A1A')))
+          };
+        };
+        var past = [], plan = [];
+        for (var n = 13; n <= 40; n++) (n < 14 ? past : plan).push(mk(n));
+        return { past: past, plan: plan };
+      })(),
+      stripMonth: st.viewMonth || (st.open && st.open > 31 ? 'January 2027' : 'December 2026'),
+      stripScroll: function (e) {
+        var el = e && (e.currentTarget || e.target); if (!el) return;
+        var mid = el.scrollLeft + el.clientWidth / 2 - 16;
+        var n = 13 + Math.max(0, Math.floor(mid / 54));
+        var m = n > 31 ? 'January 2027' : 'December 2026';
+        if (m !== self.state.viewMonth) self.setState({ viewMonth: m });
+      },
+      stripSub: st.open ? 'Selected: ' + dname(st.open) : '',
+      monthLabel: start + 6 > 31 ? 'December 2026 – January 2027' : 'December 2026',
+      weekLabel: lab(start) + ' – ' + lab(start + 6),
+      prevWeek: function () { self.setState({ week: 0, open: 15, chooser: null }); },
+      nextWeek: function () { self.setState({ week: 1, open: 20, chooser: null }); },
+      prevOff: st.week === 0, nextOff: st.week === 1,
+      prevStyle: 'width: 32px; height: 32px; border-radius: 50%; border: 1px solid #DADADA; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center; opacity: ' + (st.week === 0 ? 0.35 : 1),
+      nextStyle: 'width: 32px; height: 32px; border-radius: 50%; border: 1px solid #DADADA; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center; opacity: ' + (st.week === 1 ? 0.35 : 1),
+      hintStyle: st.hint ? 'flex-shrink: 0; margin: 0 16px 10px 16px; border-radius: 12px; background: #EAF3FE; color: #1F3F66; padding: 10px 12px; display: flex; align-items: flex-start; gap: 10px; font-size: 11.5px; line-height: 16px' : 'display: none',
+      hideHint: function () { self.setState({ hint: false }); },
+      dv: dvVals,
+      rows: rows.filter(function (r) { return r._n === st.open; }),
+      xb: (function () {
+        var tgt = 15; while (isPaused(tgt) || tgt === 18) tgt++;
+        var ex = st.extras[tgt] || {};
+        var ITEMS = [['dc', 'Desire Chocolate', 30, 'assets/4a4a7b6e8e77632d155ae85d8fe3d7e8.png'], ['hs', 'Healthy Snacks', 25, 'assets/4e5ed0713889615b842dc229452d1054.png'], ['db', 'Dieture Bread', 20, 'assets/f912510925862a8a66b8700092bf1b94.png'], ['km', 'Kids Meals', 35, 'assets/78a6869411a59f7716b44a4a3292a121.png']];
+        return {
+          items: ITEMS.map(function (e) {
+            var on = !!ex[e[0]];
+            return { name: e[1], price: e[2] + ' QAR', photo: e[3], on: on ? 'true' : 'false',
+              aria: (on ? 'Remove ' : 'Add ') + e[1] + ', ' + e[2] + ' QAR, to ' + dname(tgt),
+              icon: on ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14', iconColor: on ? '#FFFFFF' : '#0A0A0A',
+              toggle: function () { var s0 = self.snap(); var all = Object.assign({}, self.state.extras), d = Object.assign({}, all[tgt] || {}); d[e[0]] = !on; all[tgt] = d; self.setState({ extras: all }); self.showToast((on ? e[1] + ' removed from ' : e[1] + ' added to ') + dname(tgt) + ' delivery', s0); },
+              btnStyle: 'position: absolute; right: -2px; bottom: -2px; width: 42px; height: 42px; border-radius: 50%; border: none; padding: 0; display: flex; align-items: center; justify-content: center; transition: background-color 160ms ease; background: ' + (on ? '#1E986B' : 'transparent') };
+          })
+        };
+      })(),
+      sh: {
+        hidden: shOpen ? 'false' : 'true',
+        title: sheet === 'pause' ? 'Pause your plan' : 'Delivery instructions',
+        sub: sheet === 'pause' ? 'Paused days are added to the end of your plan.' : 'Your driver sees this on every delivery.',
+        pauseStyle: sheet === 'pause' ? 'display: flex; flex-direction: column; gap: 8px' : 'display: none',
+        instrStyle: sheet === 'instr' ? 'display: flex; flex-direction: column; gap: 14px' : 'display: none',
+        starts: [16, 17, 19, 20].map(function (d) { var on = st.pStart === d; return { label: dname(d), on: on ? 'true' : 'false', pick: function () { self.setState({ pStart: d }); }, style: chip(on) }; }),
+        lens: [[1, '1 day'], [2, '2 days'], [5, '5 days'], [7, '1 week']].map(function (l) { var on = st.pLen === l[0]; return { label: l[1], on: on ? 'true' : 'false', pick: function () { self.setState({ pLen: l[0] }); }, style: chip(on) }; }),
+        pauseNote: 'No deliveries ' + dname(st.pStart) + (st.pLen > 1 ? ' – ' + dname(pauseEnd - 1) : '') + '. Your plan will now end on ' + (31 + st.pLen > 31 ? lab(31 + st.pLen) : '31 Dec') + '. You can resume any time.',
+        chips: CHIPS.map(function (c) { var on = !!chipDraft[c]; return { label: c, on: on ? 'true' : 'false', toggle: function () { var m = Object.assign({}, self.state.chipDraft); m[c] = !on; self.setState({ chipDraft: m }); }, style: 'height: 32px; padding: 0 12px; border-radius: 16px; font-size: 12px; line-height: 16px; white-space: nowrap; border: 1.3px solid ' + (on ? '#0A0A0A' : '#DADADA') + '; background: ' + (on ? '#0A0A0A' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0A0A0A') }; }),
+        text: st.instrDraft,
+        onText: function (e) { self.setState({ instrDraft: e.target.value }); },
+        btn: sheet === 'pause' ? 'Pause ' + st.pLen + (st.pLen === 1 ? ' day' : ' days') : 'Save instructions',
+        confirm: function () {
+          var s0 = self.snap();
+          if (self.state.sheet === 'pause') { self.setState({ sheet: null, paused: { from: self.state.pStart, len: self.state.pLen } }); self.showToast('Paused from ' + dname(self.state.pStart) + '. Your plan days are saved.', s0); }
+          else { self.setState({ sheet: null, instr: (self.state.instrDraft || '').trim(), instrChips: Object.assign({}, self.state.chipDraft) }); self.showToast('Delivery instructions saved'); }
+        },
+        close: function () { self.setState({ sheet: null }); },
+        scrimStyle: 'position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.5); transition: opacity 240ms ease, visibility 0s linear ' + (shOpen ? '0s' : '240ms') + '; opacity: ' + (shOpen ? 1 : 0) + '; visibility: ' + (shOpen ? 'visible' : 'hidden'),
+        sheetStyle: 'position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; box-sizing: border-box; border-radius: 24px 24px 0 0; background: #F7F7F7; padding: 10px 20px 28px 20px; display: flex; flex-direction: column; gap: 16px; transition: transform 320ms ' + E + ', visibility 0s linear ' + (shOpen ? '0s' : '320ms') + '; transform: translateY(' + (shOpen ? '0' : '100%') + '); visibility: ' + (shOpen ? 'visible' : 'hidden')
+      },
+      toast: st.toast,
+      undo: function () { var u = self.state.undoSnap; if (!u) return; self.setState({ plan: u.plan, changed: u.changed, extras: u.extras, paused: u.paused, undoSnap: null, toastOn: false }); },
+      undoStyle: st.undoSnap ? 'flex-shrink: 0; height: 30px; padding: 0 10px; margin: -4px -6px -4px 0; border: none; background: none; font-size: 13px; line-height: 18px; font-weight: 600; color: #7FD8AE' : 'display: none',
+      toastStyle: 'position: absolute; left: 16px; right: 16px; bottom: 98px; z-index: 30; padding: 12px 14px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; display: flex; align-items: center; gap: 10px; font-size: 12.5px; line-height: 17px; font-weight: 500; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear ' + (st.toastOn ? '0s' : '200ms') + '; opacity: ' + (st.toastOn ? 1 : 0) + '; visibility: ' + (st.toastOn ? 'visible' : 'hidden') + '; transform: translateY(' + (st.toastOn ? '0' : '8px') + ')'
+    };
+  }
+}
+</script>
+</body>
+</html>

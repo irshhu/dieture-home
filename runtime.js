@@ -8,7 +8,8 @@
   'use strict';
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
-  var EVENTS = { onclick: 'click', onchange: 'input', onscroll: 'scroll', onkeydown: 'keydown', oninput: 'input' };
+  var EVENTS = { onclick: 'click', onchange: 'input', onscroll: 'scroll', onkeydown: 'keydown', oninput: 'input',
+    onpointerdown: 'pointerdown', onpointermove: 'pointermove', onpointerup: 'pointerup', onpointercancel: 'pointercancel' };
   var EXPR = /^\{\{\s*([\w$.]+)\s*\}\}$/;
   var INTERP = /\{\{\s*([\w$.]+)\s*\}\}/g;
 
