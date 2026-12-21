@@ -27,6 +27,13 @@ body { margin: 0; background: #E4E4E7; -webkit-font-smoothing: antialiased; }
    and pull up headers that had room for it. */
 html.is-phone .fake-sbar { display: none !important; }
 html.is-phone .sb-pull { margin-top: -40px !important; }
+/* Installed on iPhone the page runs under the clock: start the app below it,
+   on a band of the screen's top colour (or dark, so the white clock shows). */
+html.is-phone #phone {
+  box-sizing: border-box;
+  padding-top: calc(env(safe-area-inset-top, 0px) / var(--phone-zoom, 1));
+  background: var(--sb, #0B0B0B);
+}
 
 /* Desktop sidebar: sections > flows > screens (built from sitemap.js). */
 #sidenav { display: none; }

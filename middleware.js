@@ -52,12 +52,12 @@ function loginPage(next, failed) {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dieture">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { display: grid; place-items: center; background: #F3F3F3; font-family: Poppins, system-ui, sans-serif; color: #17221B; padding: 24px; }
+  body { display: grid; place-items: center; background: #F3F3F3; box-shadow: inset 0 env(safe-area-inset-top, 0px) 0 #0B0B0B; font-family: Poppins, system-ui, sans-serif; color: #17221B; padding: 24px; }
   form { width: 100%; max-width: 360px; background: #fff; border-radius: 24px; padding: 32px 28px; box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
   h1 { margin: 0; font-size: 22px; font-weight: 600; }
   p { margin: 4px 0 24px; font-size: 14px; color: #6B746E; }

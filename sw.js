@@ -2,7 +2,7 @@
 // sw.template.js: edit the template, not sw.js.
 // Pages: network first, so a new deploy shows up right away; saved copy offline.
 // Everything else: saved copy first. The cache name changes whenever a file does.
-var VERSION = '496da73b3ee1';
+var VERSION = '4b183e01ce09';
 var CACHE = 'dieture-' + VERSION;
 var PRECACHE = [
   '/',

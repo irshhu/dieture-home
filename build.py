@@ -29,7 +29,7 @@ def out_name(src):
 
 
 PAGE = """<!doctype html>
-<html lang="en">
+<html lang="en" style="--sb: {sb}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,7 +45,7 @@ PAGE = """<!doctype html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dieture">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <nav id="sidenav" aria-label="Screens"></nav>
@@ -122,7 +122,9 @@ for src in sorted(os.listdir(DESIGN)):
 
     template = mark_status_bar(template)
     html = PAGE.format(title=title, helmet=helmet, template=template.strip(), props=props, logic=logic,
-                       theme=THEME.get(out_name(src), '#F3F3F3'))
+                       theme=THEME.get(out_name(src), '#F3F3F3'),
+                       # band behind the iPhone's white clock: the screen's own dark top, else dark
+                       sb=THEME.get(out_name(src), '#0B0B0B'))
     with open(os.path.join(ROOT, out_name(src)), 'w', encoding='utf-8') as f:
         f.write(html)
     print('built', out_name(src))
