@@ -33,7 +33,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3F3F3">
+<meta name="theme-color" content="{theme}">
 <title>{title} · Dieture</title>
 <style>@view-transition {{ navigation: auto; }}</style>
 {helmet}
@@ -60,6 +60,49 @@ PAGE = """<!doctype html>
 </html>
 """
 
+
+# Colour at the top of each screen: the phone's real status bar takes it, so it
+# blends with the screen once the drawn status bar is hidden (see mark_status_bar).
+THEME = {'index.html': '#0B040A', 'HomeV2.html': '#030910', 'MyMenu.html': '#1E1E1E', 'Shop.html': '#010101',
+         'PlanMenu.html': '#3D3D3D', 'TodayMeals-detail.html': '#0B0B0B'}
+
+
+def add_class(tag, cls):
+    if 'class="' in tag:
+        return tag.replace('class="', 'class="' + cls + ' ', 1)
+    return tag.replace('<' + re.match(r'<(\w+)', tag).group(1), '<' + re.match(r'<(\w+)', tag).group(1) + ' class="' + cls + '"', 1)
+
+
+def mark_status_bar(tpl):
+    """Tag every drawn 12:30 status bar so phones can hide it (shell.css)."""
+    pos = 0
+    while True:
+        m = re.compile(r'<span[^>]*>12:30</span>').search(tpl, pos)
+        if not m:
+            return tpl
+        before = tpl[:m.start()]
+        opener = re.search(r'<div style="[^"]*">\s*$', before)
+        if opener:  # a row/box wrapping the clock and icons
+            tag = opener.group(0).rstrip()
+            absolute = 'position: absolute' in tag
+            tpl = tpl[:opener.start()] + add_class(tag, 'fake-sbar') + tpl[opener.start() + len(tag):]
+        else:      # clock and icons placed separately
+            span = m.group(0)
+            absolute = 'position: absolute' in span
+            tpl = tpl[:m.start()] + add_class(span, 'fake-sbar') + tpl[m.end():]
+            icons = re.compile(r'<img src="assets/v2/status.svg"[^>]*>').search(tpl, m.start())
+            if icons:
+                tpl = tpl[:icons.start()] + add_class(icons.group(0), 'fake-sbar') + tpl[icons.end():]
+        clock = tpl.index('12:30</span>', m.start())
+        if absolute:  # it sat inside a header: pull that header up into the freed space
+            h = tpl.rfind('<header', 0, clock)
+            if h >= 0 and 'sb-pull' not in tpl[h:tpl.index('>', h)]:
+                end = tpl.index('>', h) + 1
+                tpl = tpl[:h] + add_class(tpl[h:end], 'sb-pull') + tpl[end:]
+                clock = tpl.index('12:30</span>', h)
+        pos = clock + len('12:30</span>')
+
+
 for src in sorted(os.listdir(DESIGN)):
     if not src.endswith('.dc.html'):
         continue
@@ -77,7 +120,9 @@ for src in sorted(os.listdir(DESIGN)):
     script_m = re.search(r'<script type="text/x-dc" data-dc-script data-props=\'(.*?)\'>(.*?)</script>', text, re.S)
     props, logic = script_m.group(1), script_m.group(2)
 
-    html = PAGE.format(title=title, helmet=helmet, template=template.strip(), props=props, logic=logic)
+    template = mark_status_bar(template)
+    html = PAGE.format(title=title, helmet=helmet, template=template.strip(), props=props, logic=logic,
+                       theme=THEME.get(out_name(src), '#F3F3F3'))
     with open(os.path.join(ROOT, out_name(src)), 'w', encoding='utf-8') as f:
         f.write(html)
     print('built', out_name(src))

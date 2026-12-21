@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3F3F3">
+<meta name="theme-color" content="#030910">
 <title>Dieture home v2 · Dieture</title>
 <style>@view-transition { navigation: auto; }</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,12 +35,12 @@ a { color: inherit; text-decoration: none; }
 <template id="dc-tpl"><div style="width: 390px; height: 3320px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F3F3F3; font-family: 'Poppins', system-ui, sans-serif; color: #0A0A0A; overflow: hidden">
   <div class="sr-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 32px; display: flex; flex-direction: column">
 
-  <header style="position: relative; height: 283px; flex-shrink: 0; overflow: hidden; background: #121212; color: #FFFFFF">
+  <header class="sb-pull" style="position: relative; height: 283px; flex-shrink: 0; overflow: hidden; background: #121212; color: #FFFFFF">
     <img src="assets/v2/header-sea.jpg" alt="" aria-hidden="true" style="position: absolute; left: -428px; top: 0; width: 874px; height: 291px; max-width: none; object-fit: cover; display: block">
     <img src="assets/v2/header-dhow.png" alt="" aria-hidden="true" style="position: absolute; left: -9px; top: 0; width: 518px; height: 292px; max-width: none; object-fit: cover; display: block">
 
-    <span style="position: absolute; left: 33.8px; top: 23.94px; font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; font-weight: 500; line-height: normal">12:30</span>
-    <img src="assets/v2/status.svg" alt="" aria-hidden="true" width="66.0371" height="11.3217" style="position: absolute; right: 30.7px; top: 25.83px; display: block">
+    <span class="fake-sbar" style="position: absolute; left: 33.8px; top: 23.94px; font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; font-weight: 500; line-height: normal">12:30</span>
+    <img class="fake-sbar" src="assets/v2/status.svg" alt="" aria-hidden="true" width="66.0371" height="11.3217" style="position: absolute; right: 30.7px; top: 25.83px; display: block">
 
     <div style="position: absolute; left: 24px; right: 24px; top: 67px; display: flex; align-items: center; justify-content: space-between">
       <div style="display: flex; align-items: center; gap: 12px">
@@ -822,7 +822,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 
   <section aria-label="Search" aria-hidden="{{ searchHidden }}" class="sr-anim" style="{{ searchStyle }}">
-    <div style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
+    <div class="fake-sbar" style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
       <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
       <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
         <svg width="17" height="11" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#141414"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#141414"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#141414"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#141414"></rect></svg>

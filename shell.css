@@ -23,21 +23,10 @@ body { margin: 0; background: #E4E4E7; -webkit-font-smoothing: antialiased; }
 /* Screens are drawn at 390 wide; the tall Home canvas scrolls inside the frame. */
 #phone > div { width: 390px !important; height: 100% !important; }
 
-/* Phones only: v1 | v2 switch for the home screen, in a strip under the app. */
-#vtoggle { display: none; }
-html.is-phone #vtoggle {
-  height: 48px; box-sizing: border-box; padding: 0 0 6px 0;
-  display: flex; align-items: center; justify-content: center;
-  background: #FFFFFF; font-family: 'Poppins', system-ui, sans-serif;
-}
-#vtoggle span { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #F1F1F1; }
-#vtoggle a {
-  min-width: 52px; height: 28px; padding: 0 12px; box-sizing: border-box; border-radius: 999px;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.3px; color: #8A8A8A;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-#vtoggle a[aria-current] { background: #111111; color: #FFFFFF; }
+/* On a real phone its own status bar shows: hide the drawn one (marked by build.py)
+   and pull up headers that had room for it. */
+html.is-phone .fake-sbar { display: none !important; }
+html.is-phone .sb-pull { margin-top: -40px !important; }
 
 /* Desktop sidebar: sections > flows > screens (built from sitemap.js). */
 #sidenav { display: none; }

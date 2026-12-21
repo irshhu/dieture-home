@@ -40,24 +40,3 @@
   });
   nav.innerHTML = html + '</ul>';
 })();
-
-/* Phones only: a v1 | v2 switch in a strip under the app, on the two home screens. */
-(function () {
-  'use strict';
-  var here = location.pathname.split('/').pop() || 'index.html';
-  if (here.indexOf('.') < 0) here += '.html';
-  var V = [['v1', 'index.html'], ['v2', 'HomeV2.html']];
-  if (!V.some(function (v) { return v[1] === here; })) return;
-
-  var bar = document.createElement('div');
-  bar.id = 'vtoggle';
-  bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', 'Home version');
-  bar.innerHTML = V.map(function (v) {
-    var cur = v[1] === here;
-    return '<a href="' + v[1] + '"' + (cur ? ' aria-current="page"' : '') + '>' + v[0] + '</a>';
-  }).join('');
-  bar.innerHTML = '<span>' + bar.innerHTML + '</span>';
-  document.body.appendChild(bar);
-
-})();
