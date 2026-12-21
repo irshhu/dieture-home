@@ -32,3 +32,10 @@ The whole site is behind a password gate (`middleware.js`, Vercel Routing
 Middleware — works on the free plan). Only hashes of the password are in the
 repo; the file explains how to change it. Visit `/__logout` to sign out.
 Local previews with `python3 -m http.server` are not gated.
+
+## Install as an app (PWA)
+
+The site is installable: `manifest.webmanifest`, `icons/`, and a service
+worker. `build.py` writes `sw.js` from `sw.template.js` with the list of every
+file, so after the first visit the prototype opens offline; pages are fetched
+fresh when online, so new deploys show up on the next open.

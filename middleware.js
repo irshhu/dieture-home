@@ -45,6 +45,14 @@ function loginPage(next, failed) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Dieture · Prototype</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#F3F3F3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dieture">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
@@ -81,6 +89,10 @@ function loginPage(next, failed) {
 
 export default async function middleware(request) {
   const url = new URL(request.url);
+
+  // Install files (app name, icons, service worker) hold nothing private, and
+  // browsers fetch the manifest without cookies, so they skip the gate.
+  if (url.pathname === '/manifest.webmanifest' || url.pathname === '/sw.js' || url.pathname.startsWith('/icons/')) return;
 
   if (url.pathname === '/__logout') {
     return new Response(null, {

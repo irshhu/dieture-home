@@ -39,6 +39,13 @@ PAGE = """<!doctype html>
 {helmet}
 <link rel="stylesheet" href="shell.css">
 <script src="motion.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dieture">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <nav id="sidenav" aria-label="Screens"></nav>
@@ -48,6 +55,7 @@ PAGE = """<!doctype html>
 <script src="sitemap.js"></script>
 <script src="sidebar.js"></script>
 <script src="runtime.js"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', function () {{ navigator.serviceWorker.register('/sw.js'); }});</script>
 </body>
 </html>
 """
@@ -73,3 +81,28 @@ for src in sorted(os.listdir(DESIGN)):
     with open(os.path.join(ROOT, out_name(src)), 'w', encoding='utf-8') as f:
         f.write(html)
     print('built', out_name(src))
+
+
+# ---- service worker: precache every file the prototype needs -----------------
+import hashlib
+SKIP_DIRS = {'design', '.git', 'node_modules'}
+files = []
+for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and not d.startswith('.'))
+    for name in sorted(filenames):
+        rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, '/')
+        if rel in ('sw.js', 'sw.template.js', 'build.py', 'middleware.js', 'README.md') or rel.startswith('.') or rel.endswith('.md'):
+            continue
+        files.append(rel)
+digest = hashlib.sha256()
+for rel in files:
+    digest.update(rel.encode())
+    digest.update(open(os.path.join(ROOT, rel), 'rb').read())
+version = digest.hexdigest()[:12]
+precache = ['/'] + ['/' + f for f in files]
+sw = open(os.path.join(ROOT, 'sw.template.js'), encoding='utf-8').read()
+sw = sw.replace('__VERSION__', version).replace('__PRECACHE__', ',\n  '.join("'" + u + "'" for u in precache))
+with open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8') as f:
+    f.write(sw)
+print('built sw.js', version, len(precache), 'files')
+
