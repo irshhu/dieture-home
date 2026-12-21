@@ -239,7 +239,15 @@
   probe.setAttribute('aria-hidden', 'true');
   probe.style.cssText = 'position: fixed; top: 0; bottom: 0; left: 0; width: 0; visibility: hidden; pointer-events: none';
   document.body.appendChild(probe);
-  function viewHeight() { return Math.max(window.innerHeight, probe.getBoundingClientRect().height || 0); }
+  function viewHeight() {
+    var h = Math.max(window.innerHeight, probe.getBoundingClientRect().height || 0);
+    // Installed on iPhone the app always fills the whole screen.
+    if (window.navigator.standalone && window.screen) {
+      var portrait = window.matchMedia('(orientation: portrait)').matches;
+      h = Math.max(h, portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height));
+    }
+    return h;
+  }
 
   function fit() {
     var small = window.innerWidth <= 600;
