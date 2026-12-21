@@ -29,6 +29,11 @@ html.is-phone .fake-sbar { display: none !important; }
 html.is-phone .sb-pull { margin-top: -40px !important; }
 /* Installed on iPhone the page runs under the clock: start the app below it,
    on a band of the screen's top colour (or dark, so the white clock shows). */
+/* The navbar's drawn home-indicator strip becomes the real one's safe area:
+   white under the iPhone's own bar, nothing where there is none. */
+html.is-phone nav.tabbar > div[aria-hidden="true"] { height: calc(env(safe-area-inset-bottom, 0px) / var(--phone-zoom, 1)) !important; }
+html.is-phone nav.tabbar > div[aria-hidden="true"] > span { display: none; }
+html.is-phone body { background: #FFFFFF; }
 html.is-phone #phone {
   box-sizing: border-box;
   padding-top: calc(env(safe-area-inset-top, 0px) / var(--phone-zoom, 1));

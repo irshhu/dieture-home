@@ -233,13 +233,21 @@
   window.addEventListener('pagehide', function () { if (comp.componentWillUnmount) comp.componentWillUnmount(); });
 
   // ---- fit the 390 x 844 phone to the window ---------------------------
+  // The real visible height. An app installed on iPhone can report a short
+  // innerHeight (missing the home-indicator area), so measure a full-screen box.
+  var probe = document.createElement('div');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position: fixed; top: 0; bottom: 0; left: 0; width: 0; visibility: hidden; pointer-events: none';
+  document.body.appendChild(probe);
+  function viewHeight() { return Math.max(window.innerHeight, probe.getBoundingClientRect().height || 0); }
+
   function fit() {
     var small = window.innerWidth <= 600;
     var z;
     if (small) {
       z = window.innerWidth / 390;
       root.style.zoom = z;
-      root.style.height = (window.innerHeight / z) + 'px';
+      root.style.height = (viewHeight() / z) + 'px';
     } else {
       z = Math.min(1, (window.innerHeight - 48) / 844);
       root.style.zoom = z;
@@ -249,6 +257,9 @@
     document.documentElement.style.setProperty('--phone-zoom', z); // keeps transition snapshots rounded like the frame
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+  window.addEventListener('pageshow', fit);
+  setTimeout(fit, 250); // iOS settles the viewport a moment after launch
 
   fit();
   render();
