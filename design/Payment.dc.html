@@ -29,14 +29,14 @@ a { color: inherit; text-decoration: none; }
       <svg width="23" height="11" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#141414" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#141414"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#141414" fill-opacity="0.4"></rect></svg>
     </div>
   </div>
-  <div style="flex-shrink: 0; padding: 10px 24px 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+  <div style="flex-shrink: 0; padding: 10px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px">
     <div style="display: flex; align-items: center; gap: 2px; min-width: 0">
       <a href="Home.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; color: #0A0A0A"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
       <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; white-space: nowrap">Payment &amp; billing</h1>
     </div>
   </div>
 
-  <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 24px 32px 24px; display: flex; flex-direction: column; gap: 12px">
+  <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 12px">
     <h2 style="margin: 0 4px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: #666666">Payment method</h2>
     <div role="radiogroup" aria-label="Payment method" style="display: flex; flex-direction: column; gap: 12px">
       <sc-for list="{{ rows }}" as="X" hint-placeholder-count="2">
@@ -71,7 +71,7 @@ class Component extends DCLogic {
   }
   toastVals(bottom) {
     var on = this.state.toastOn;
-    return { toastText: this.state.toastText || '', toastStyle: 'position: absolute; left: 24px; right: 24px; bottom: ' + (bottom || 32) + 'px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (on ? 1 : 0) + '; transform: translateY(' + (on ? '0' : '8px') + ')' };
+    return { toastText: this.state.toastText || '', toastStyle: 'position: absolute; left: 16px; right: 16px; bottom: ' + (bottom || 32) + 'px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; opacity: ' + (on ? 1 : 0) + '; transform: translateY(' + (on ? '0' : '8px') + ')' };
   }
   renderVals() {
     var self = this;

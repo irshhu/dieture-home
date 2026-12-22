@@ -50,7 +50,7 @@ a { color: inherit; text-decoration: none; }
   <div id="sh-scroll" class="x-scroll" onScroll="{{ onSc }}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding-bottom: 96px">
 
     <section aria-label="Exclusive offers" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 6px">
-      <div class="x-scroll" onScroll="{{ ofScroll }}" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 24px; scroll-padding: 0 24px">
+      <div class="x-scroll" onScroll="{{ ofScroll }}" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px; scroll-padding: 0 16px">
         <sc-for list="{{ offers }}" as="of" hint-placeholder-count="3">
           <article style="{{ of.cardS }}">
             <img src="{{ of.photo }}" alt="{{ of.name }}" width="342" height="380" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
@@ -73,7 +73,7 @@ a { color: inherit; text-decoration: none; }
     </section>
 
     <nav aria-label="Categories" style="flex-shrink: 0; margin-top: 26px">
-      <div class="x-scroll" style="display: flex; gap: 14px; overflow-x: auto; padding: 0 24px">
+      <div class="x-scroll" style="display: flex; gap: 14px; overflow-x: auto; padding: 0 16px">
         <sc-for list="{{ cats }}" as="ct" hint-placeholder-count="7">
           <button type="button" onClick="{{ ct.go }}" style="flex-shrink: 0; width: 66px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
             <span style="width: 66px; height: 66px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(0, 0, 0, 0.05); display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="{{ ct.photo }}" alt="" width="66" height="66" style="{{ ct.imgS }}"></span>
@@ -84,11 +84,11 @@ a { color: inherit; text-decoration: none; }
     </nav>
 
     <section id="sh-best" aria-labelledby="sh-best-t" style="flex-shrink: 0; margin-top: 36px; display: flex; flex-direction: column; gap: 16px">
-      <div style="padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="padding: 0 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
         <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 10.5px; line-height: 14px; letter-spacing: 1.2px; font-weight: 600; color: #8F1440">MOST LOVED THIS WEEK</span><h2 id="sh-best-t" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.3px; color: #111111">Bestsellers</h2></div>
         <button type="button" onClick="{{ viewAll }}" style="flex-shrink: 0; border: none; background: none; padding: 0 0 4px; font-size: 12.5px; font-weight: 500; color: #111111; text-decoration: underline; text-underline-offset: 3px">View all</button>
       </div>
-      <div class="x-scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 24px; scroll-snap-type: x mandatory; scroll-padding: 0 24px">
+      <div class="x-scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 16px; scroll-snap-type: x mandatory; scroll-padding: 0 16px">
         <sc-for list="{{ best }}" as="bs" hint-placeholder-count="5">
           <article style="flex-shrink: 0; width: 248px; scroll-snap-align: start; border-radius: 22px; background: #FFFFFF; padding: 10px; display: flex; gap: 12px; align-items: center; box-sizing: border-box">
             <div style="position: relative; width: 92px; height: 92px; flex-shrink: 0; border-radius: 16px; overflow: hidden; background: #EFEBE6"><img src="{{ bs.photo }}" alt="{{ bs.name }}" width="92" height="92" style="{{ bs.imgS }}"><span style="position: absolute; left: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #0B0B0B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{ bs.rank }}</span></div>
@@ -106,13 +106,13 @@ a { color: inherit; text-decoration: none; }
       <div style="position: relative; height: 300px; overflow: hidden; background: #2B1A14">
         <img src="assets/46fbec24dffd8b3113ca9a3de61290bd.jpg" alt="" width="390" height="300" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
         <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 12, 8, 0.85) 0%, rgba(20, 12, 8, 0.45) 55%, rgba(20, 12, 8, 0) 100%)"></span>
-        <div style="position: absolute; left: 24px; top: 0; bottom: 0; width: 200px; display: flex; flex-direction: column; justify-content: center; gap: 10px; color: #FFFFFF">
+        <div style="position: absolute; left: 16px; top: 0; bottom: 0; width: 200px; display: flex; flex-direction: column; justify-content: center; gap: 10px; color: #FFFFFF">
           <span style="font-size: 10.5px; letter-spacing: 1.4px; font-weight: 600; color: #F2D3A8">THE DESSERT EDIT</span>
           <h2 id="sh-edit-t" style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.5px">Sweet,<br>but smarter.</h2>
           <span style="font-size: 12.5px; line-height: 18px; color: rgba(255, 255, 255, 0.78)">Every dessert under 330 kcal. Baked fresh, less sugar.</span>
         </div>
       </div>
-      <div style="padding: 24px 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px">
+      <div style="padding: 24px 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px">
         <sc-for list="{{ sweets }}" as="pd" hint-placeholder-count="6">
           <article style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
             <div style="position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #EFEBE6"><img src="{{ pd.photo }}" alt="{{ pd.name }}" width="163" height="163" loading="lazy" style="{{ pd.imgS }}"><span style="{{ pd.tagS }}">{{ pd.tag }}</span><span style="position: absolute; right: 8px; bottom: 8px"><button type="button" aria-label="{{ pd.aria }}" onClick="{{ pd.add }}" class="sh-tap" style="{{ pd.btn }}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" style="{{ pd.plusS }}"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span style="{{ pd.qtyS }}">{{ pd.qty }}</span></button></span></div>
@@ -127,11 +127,11 @@ a { color: inherit; text-decoration: none; }
     </section>
 
     <section id="sh-drinks" aria-labelledby="sh-drinks-t" style="flex-shrink: 0; margin-top: 44px; display: flex; flex-direction: column; gap: 16px">
-      <div style="padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="padding: 0 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
         <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 10.5px; line-height: 14px; letter-spacing: 1.2px; font-weight: 600; color: #8F1440">COLD-PRESSED DAILY</span><h2 id="sh-drinks-t" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.3px; color: #111111">Drinks &amp; shakes</h2></div>
         <button type="button" onClick="{{ viewAll }}" style="flex-shrink: 0; border: none; background: none; padding: 0 0 4px; font-size: 12.5px; font-weight: 500; color: #111111; text-decoration: underline; text-underline-offset: 3px">View all</button>
       </div>
-      <div class="x-scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 24px; scroll-snap-type: x mandatory; scroll-padding: 0 24px">
+      <div class="x-scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 16px; scroll-snap-type: x mandatory; scroll-padding: 0 16px">
         <sc-for list="{{ drinks }}" as="dk" hint-placeholder-count="5">
           <article style="{{ dk.card }}">
             <img src="{{ dk.photo }}" alt="{{ dk.name }}" width="150" height="150" style="{{ dk.imgS }}">
@@ -144,7 +144,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </section>
 
-    <section aria-labelledby="sh-bundle-t" style="flex-shrink: 0; margin: 44px 24px 0; border-radius: 26px; background: #0B0B0B; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden">
+    <section aria-labelledby="sh-bundle-t" style="flex-shrink: 0; margin: 44px 16px 0; border-radius: 26px; background: #0B0B0B; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden">
       <span aria-hidden="true" style="position: absolute; right: -70px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(246, 196, 83, 0.28) 0%, rgba(246, 196, 83, 0) 70%)"></span>
       <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px">
         <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 10.5px; letter-spacing: 1.2px; font-weight: 600; color: #F6C453">BUNDLE &amp; SAVE</span><h2 id="sh-bundle-t" style="margin: 0; font-size: 20px; line-height: 25px; font-weight: 600">Weekend snack box</h2><span style="font-size: 12px; line-height: 17px; color: rgba(255, 255, 255, 0.6)">Cinnamon roll, fruit &amp; nuts, detox juice</span></div>
@@ -162,11 +162,11 @@ a { color: inherit; text-decoration: none; }
     </section>
 
     <section id="sh-fresh" aria-labelledby="sh-fresh-t" style="flex-shrink: 0; margin-top: 44px; display: flex; flex-direction: column; gap: 18px">
-      <div style="padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="padding: 0 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
         <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 10.5px; line-height: 14px; letter-spacing: 1.2px; font-weight: 600; color: #8F1440">LIGHT &amp; FRESH</span><h2 id="sh-fresh-t" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.3px; color: #111111">Salads, soups &amp; bowls</h2><span style="font-size: 12px; line-height: 17px; color: #8A8A8A">Made to order, delivered with your meals</span></div>
         <button type="button" onClick="{{ viewAll }}" style="flex-shrink: 0; border: none; background: none; padding: 0 0 4px; font-size: 12.5px; font-weight: 500; color: #111111; text-decoration: underline; text-underline-offset: 3px">View all</button>
       </div>
-      <div style="padding: 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px">
+      <div style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px">
         <sc-for list="{{ fresh }}" as="fr" hint-placeholder-count="6">
           <article style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
             <div style="position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #EFEBE6"><img src="{{ fr.photo }}" alt="{{ fr.name }}" width="163" height="163" loading="lazy" style="{{ fr.imgS }}"><span style="{{ fr.tagS }}">{{ fr.tag }}</span><span style="position: absolute; right: 8px; bottom: 8px"><button type="button" aria-label="{{ fr.aria }}" onClick="{{ fr.add }}" class="sh-tap" style="{{ fr.btn }}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" style="{{ fr.plusS }}"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span style="{{ fr.qtyS }}">{{ fr.qty }}</span></button></span></div>
@@ -181,11 +181,11 @@ a { color: inherit; text-decoration: none; }
     </section>
 
     <section id="sh-bakery" aria-labelledby="sh-bakery-t" style="flex-shrink: 0; margin-top: 44px; display: flex; flex-direction: column; gap: 16px">
-      <div style="padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="padding: 0 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
         <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 10.5px; line-height: 14px; letter-spacing: 1.2px; font-weight: 600; color: #8F1440">FROM OUR OVEN</span><h2 id="sh-bakery-t" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.3px; color: #111111">Bakery &amp; breakfast</h2></div>
         <button type="button" onClick="{{ viewAll }}" style="flex-shrink: 0; border: none; background: none; padding: 0 0 4px; font-size: 12.5px; font-weight: 500; color: #111111; text-decoration: underline; text-underline-offset: 3px">View all</button>
       </div>
-      <div class="x-scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 24px; scroll-snap-type: x mandatory; scroll-padding: 0 24px">
+      <div class="x-scroll" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 16px; scroll-snap-type: x mandatory; scroll-padding: 0 16px">
         <sc-for list="{{ bakery }}" as="bk" hint-placeholder-count="4">
           <article style="flex-shrink: 0; width: 200px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px">
             <div style="position: relative; height: 230px; border-radius: 22px; overflow: hidden; background: #EFEBE6"><img src="{{ bk.photo }}" alt="{{ bk.name }}" width="200" height="230" style="{{ bk.imgS }}"><span style="position: absolute; right: 10px; bottom: 10px"><button type="button" aria-label="{{ bk.aria }}" onClick="{{ bk.add }}" class="sh-tap" style="{{ bk.btn }}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" style="{{ bk.plusS }}"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span style="{{ bk.qtyS }}">{{ bk.qty }}</span></button></span></div>
@@ -195,7 +195,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </section>
 
-    <div style="flex-shrink: 0; margin: 48px 24px 8px; padding: 22px; border-radius: 22px; border: 1px dashed #DAD4CD; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+    <div style="flex-shrink: 0; margin: 48px 16px 8px; padding: 22px; border-radius: 22px; border: 1px dashed #DAD4CD; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
       <span style="font-size: 15px; font-weight: 600">You’ve seen it all</span>
       <span style="font-size: 12px; line-height: 17px; color: #8A8A8A">New treats drop every Sunday. Free delivery with your daily meals.</span>
       <button type="button" onClick="{{ toTop }}" style="margin-top: 6px; height: 36px; padding: 0 16px; border-radius: 18px; border: 1.3px solid #111111; background: none; font-size: 12.5px; font-weight: 500">Back to top</button>
@@ -274,7 +274,7 @@ class Component extends DCLogic {
     var OF = [['kunafa', 'MEMBERS ONLY', '-30%', 'Layers of kunafa, dark chocolate and crunch. Only 307 kcal.', 'Ends in 2d 14h', '#3A1E12'], ['berry', 'DRINK OF THE MONTH', '-22%', '20 g protein, real berries, no added sugar.', 'This month only', '#5B1630'], ['tgold', 'NEW THIS WEEK', 'BUY 2 GET 1', 'Mango, passion fruit and a buttery crust.', 'While stocks last', '#5A3A06']];
     return {
       onSc: function (e) { var t = (e.currentTarget || e.target).scrollTop, p = Math.max(0, Math.min(1, t / 90)); p = Math.round(p * 20) / 20; if (p !== (self.state.hp || 0)) self.setState({ hp: p }); },
-      hdS: 'flex-shrink: 0; position: relative; z-index: 6; padding: ' + (4 - 2 * hp) + 'px 24px ' + (12 - 4 * hp) + 'px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #F3F3F3; box-shadow: 0 8px 14px -12px rgba(0, 0, 0, ' + (0.25 * hp).toFixed(2) + ')',
+      hdS: 'flex-shrink: 0; position: relative; z-index: 6; padding: ' + (4 - 2 * hp) + 'px 16px ' + (12 - 4 * hp) + 'px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #F3F3F3; box-shadow: 0 8px 14px -12px rgba(0, 0, 0, ' + (0.25 * hp).toFixed(2) + ')',
       kickS: 'display: block; overflow: hidden; font-size: 11px; line-height: 15px; letter-spacing: 1px; font-weight: 600; color: #8A8A8A; height: ' + (15 * (1 - hp)).toFixed(1) + 'px; opacity: ' + (1 - hp * 1.4).toFixed(2) + '; transform: translateY(' + (-6 * hp).toFixed(1) + 'px)',
       h1S: 'margin: 0; font-weight: 600; letter-spacing: -0.5px; white-space: ' + (hp > 0.5 ? 'nowrap' : 'normal') + '; font-size: ' + (26 - 7 * hp).toFixed(1) + 'px; line-height: ' + (32 - 8 * hp).toFixed(1) + 'px',
       srchS: 'width: ' + (42 - 6 * hp) + 'px; height: ' + (42 - 6 * hp) + 'px; border-radius: 50%; border: none; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); display: flex; align-items: center; justify-content: center',

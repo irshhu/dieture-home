@@ -119,7 +119,7 @@ a { color: inherit; text-decoration: none; }
         <svg width="23" height="11" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#FFFFFF"></rect><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="#FFFFFF" fill-opacity="0.5"></rect></svg>
       </span>
     </div>
-    <div class="{{ fx.down }}" style="position: absolute; left: 0; right: 0; top: calc(66px + var(--p) * 240px); opacity: calc(1 - var(--p) * 2.4); padding: 0 20px; display: flex; align-items: flex-start; justify-content: space-between; animation-delay: 60ms">
+    <div class="{{ fx.down }}" style="position: absolute; left: 0; right: 0; top: calc(66px + var(--p) * 240px); opacity: calc(1 - var(--p) * 2.4); padding: 0 16px; display: flex; align-items: flex-start; justify-content: space-between; animation-delay: 60ms">
       <div style="display: flex; flex-direction: column; gap: 2px">
         <span style="font-size: 10.5px; line-height: 14px; letter-spacing: 2px; color: #BDBDBD">YOUR PLAN</span>
         <h1 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.4px">Lifestyle</h1>
@@ -129,7 +129,7 @@ a { color: inherit; text-decoration: none; }
         <span style="font-size: 12px; line-height: 16px; color: #BDBDBD">1 Dec – 31 Dec 2026</span>
       </div>
     </div>
-    <div aria-hidden="true" style="position: absolute; left: 20px; right: 20px; top: 66px; z-index: 2; height: 24px; display: none; align-items: center; justify-content: space-between; gap: 10px; opacity: calc(var(--p) * 2.6 - 1.6); transform: translateY(calc((1 - var(--p)) * 8px)); font-size: 12.5px; line-height: 17px; white-space: nowrap">
+    <div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 66px; z-index: 2; height: 24px; display: none; align-items: center; justify-content: space-between; gap: 10px; opacity: calc(var(--p) * 2.6 - 1.6); transform: translateY(calc((1 - var(--p)) * 8px)); font-size: 12.5px; line-height: 17px; white-space: nowrap">
       <span><b style="font-weight: 600">{{ cmp.day }}</b><span style="color: #9A9A9A"> · {{ cmp.kcal }} kcal</span></span>
       <span style="{{ cmp.countStyle }}">{{ cmp.count }}<span style="color: #9A9A9A; font-weight: 400"> · {{ cmp.deadline }}</span></span>
     </div>
@@ -142,7 +142,7 @@ a { color: inherit; text-decoration: none; }
         </button>
       </sc-for>
     </div></div>
-    <section aria-label="{{ sum.aria }}" class="{{ fx.up }}" style="animation-delay: 220ms; position: absolute; left: 20px; right: 20px; top: calc(288px + var(--p) * 84px); opacity: calc(1 - var(--p) * 1.8); transform: scale(calc(1 - var(--p) * 0.08)); transform-origin: top center; padding: 12px 16px 16px 16px; border-radius: 18px; background: #141414; display: flex; flex-direction: column; gap: 12px">
+    <section aria-label="{{ sum.aria }}" class="{{ fx.up }}" style="animation-delay: 220ms; position: absolute; left: 16px; right: 16px; top: calc(288px + var(--p) * 84px); opacity: calc(1 - var(--p) * 1.8); transform: scale(calc(1 - var(--p) * 0.08)); transform-origin: top center; padding: 12px 16px 16px 16px; border-radius: 18px; background: #141414; display: flex; flex-direction: column; gap: 12px">
       <div class="{{ animClass }}" style="display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="{{ sum.icon }}" fill="none" stroke="{{ sum.icoColor }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14.5px; line-height: 20px; font-weight: 500; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ sum.title }}</span><span style="font-size: 11.5px; line-height: 15px; color: #8A8A8A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis" data-om-label="8 ins only">{{ sum.sub2 }}</span></span>
@@ -162,13 +162,13 @@ a { color: inherit; text-decoration: none; }
         </sc-for>
       </div>
     </section>
-    <div aria-hidden="true" style="position: absolute; left: 20px; right: 20px; top: calc(380px + var(--p) * 10px); z-index: 2; height: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; line-height: 16px; color: #8A8A8A; white-space: nowrap; opacity: calc(var(--p) * 2.6 - 1.6)">
+    <div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: calc(380px + var(--p) * 10px); z-index: 2; height: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; line-height: 16px; color: #8A8A8A; white-space: nowrap; opacity: calc(var(--p) * 2.6 - 1.6)">
       <sc-for list="{{ cmpMac }}" as="cq" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="{{ cq.dot }}"></span><span style="color: #E8E8E8">{{ cq.v }}</span>{{ cq.l }}</span></sc-for>
     </div>
     <button type="button" aria-label="Open the month menu" onClick="{{ mg.open }}" style="position: absolute; left: 50%; top: 392px; margin-left: -18px; width: 36px; height: 26px; z-index: 5; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center; opacity: calc(1 - var(--p) * 3)"><svg class="mg-bob" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="rgba(255, 255, 255, 0.8)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
   </header>
 
-  <div class="{{ fx.up }}" style="animation-delay: 300ms; flex-shrink: 0; padding: calc(28px - 8px * var(--p)) 20px 14px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+  <div class="{{ fx.up }}" style="animation-delay: 300ms; flex-shrink: 0; padding: calc(28px - 8px * var(--p)) 16px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
     <div style="display: flex; flex-direction: column; gap: 4px">
       <h2 style="margin: 0; font-size: calc(23px + 3px * var(--p)); line-height: 32px; font-weight: 300; letter-spacing: -0.4px; white-space: nowrap">Your <b style="font-weight: 600">{{ mealsWord }}</b> Meals</h2>
       <span class="{{ animClass }}" style="font-size: 12px; line-height: 16px; color: #9A9A9A">{{ mealsSub }}</span>
@@ -226,11 +226,11 @@ a { color: inherit; text-decoration: none; }
   </div>
   <sc-for list="{{ secsB }}" as="sec" hint-placeholder-count="4">
     <section aria-label="{{ sec.title }}" style="flex-shrink: 0; padding-top: 18px">
-      <div style="padding: 0 20px 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+      <div style="padding: 0 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
         <span style="display: flex; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600; letter-spacing: -0.2px">{{ sec.title }}</h3><span style="font-size: 11.5px; line-height: 16px; color: #8A8A8A">{{ sec.meta }}</span></span>
         <span aria-label="{{ sec.dotsAria }}" style="display: flex; align-items: center; gap: 5px"><sc-for list="{{ sec.dots }}" as="dt" hint-placeholder-count="6"><span style="{{ dt.style }}"><svg width="7" height="6" viewBox="0 0 10 8" aria-hidden="true" style="{{ dt.tick }}"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></sc-for></span>
       </div>
-      <div id="{{ sec.cid }}" class="hs" onScroll="{{ sec.onScroll }}" style="display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding: 2px 20px 12px 20px; scroll-snap-type: x mandatory; scroll-padding: 0 20px">
+      <div id="{{ sec.cid }}" class="hs" onScroll="{{ sec.onScroll }}" style="display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding: 2px 16px 12px; scroll-snap-type: x mandatory; scroll-padding: 0 16px">
         <sc-for list="{{ sec.cards }}" as="cd" hint-placeholder-count="3">
           <article aria-label="{{ cd.aria }}" onClick="{{ cd.tap }}" style="{{ cd.style }}">
             <div style="{{ cd.topRow }}">
@@ -452,7 +452,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </section>
   </sc-for>
-  <div style="flex-shrink: 0; padding: 0 20px">
+  <div style="flex-shrink: 0; padding: 0 16px">
     <div class="{{ animClass }}" style="{{ emptyStyle }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B5B5B5" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="{{ emptyIcon }}"></path></svg><span style="font-size: 13px; line-height: 18px; color: #6B6B6B; text-align: center">{{ emptyText }}</span></div>
   </div>
 
@@ -578,7 +578,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
     <div style="flex: 0 0 auto; margin-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column">
-      <div style="flex-shrink: 0; padding: 10px 20px 8px 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+      <div style="flex-shrink: 0; padding: 10px 16px 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
         <span style="font-size: 14px; line-height: 19px; font-weight: 600; color: #FFFFFF">{{ mg.pTitle }}</span>
         <span style="font-size: 11.5px; line-height: 16px; color: rgba(255, 255, 255, 0.5)">{{ mg.pSub }}</span>
       </div>
@@ -617,7 +617,7 @@ a { color: inherit; text-decoration: none; }
   <div aria-hidden="{{ sheet.hidden }}" onClick="{{ sheet.close }}" style="{{ sheet.scrim }}"></div>
   <section role="dialog" aria-modal="true" aria-label="{{ sheet.title }}" style="{{ sheet.style }}">
     <div aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D4D4D4; margin: 8px 0 4px"></div>
-    <div style="display: flex; align-items: flex-start; gap: 10px; padding: 6px 20px 12px">
+    <div style="display: flex; align-items: flex-start; gap: 10px; padding: 6px 16px 12px">
       <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 600">{{ sheet.title }}</h2><span style="font-size: 11.5px; line-height: 16px; color: #6B6B6B">{{ sheet.sub }}</span></div>
       <button type="button" class="pr" aria-label="Close" onClick="{{ sheet.close }}" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
     </div>
@@ -717,7 +717,7 @@ a { color: inherit; text-decoration: none; }
         <button type="button" aria-label="Close video" onClick="{{ vid.close }}" style="width: 36px; height: 36px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.18); padding: 0; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
       </div>
     </div>
-    <div style="position: absolute; left: 20px; right: 20px; bottom: 44px; display: flex; flex-direction: column; gap: 10px; color: #FFFFFF">
+    <div style="position: absolute; left: 16px; right: 16px; bottom: 44px; display: flex; flex-direction: column; gap: 10px; color: #FFFFFF">
       <span style="align-self: flex-start; height: 24px; padding: 0 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.18); display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: 0.6px">{{ vid.step }}</span>
       <span class="{{ vid.capCls }}" style="font-size: 20px; line-height: 27px; font-weight: 500">{{ vid.cap }}</span>
       <span style="font-size: 12px; line-height: 17px; color: rgba(255, 255, 255, 0.75)">{{ vid.tip }}</span>
@@ -726,11 +726,11 @@ a { color: inherit; text-decoration: none; }
   <div aria-hidden="true" onClick="{{ ins.close }}" style="{{ ins.scrim }}"></div>
   <section role="dialog" aria-modal="true" aria-label="Instruction for the chef" style="{{ ins.sheet }}">
     <div style="display: flex; justify-content: center; padding: 10px 0 4px 0"><span style="width: 40px; height: 4px; border-radius: 2px; background: #DADADA"></span></div>
-    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 24px 16px 24px">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 16px 16px">
       <div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 19px; line-height: 25px; font-weight: 600; color: #0A0A0A">Instruction for the chef</span><span style="font-size: 12px; line-height: 17px; color: #8A8A8A">{{ ins.meal }} · goes straight to the kitchen</span></div>
       <button type="button" aria-label="Close" onClick="{{ ins.close }}" style="width: 36px; height: 36px; flex-shrink: 0; border: none; border-radius: 50%; background: #F3F3F3; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
     </div>
-    <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 8px 24px; display: flex; flex-direction: column; gap: 20px">
+    <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 8px; display: flex; flex-direction: column; gap: 20px">
       <div style="padding: 14px; border-radius: 18px; background: #F3F3F3; display: flex; gap: 14px; align-items: flex-start">
         <img src="{{ ins.photo }}" alt="" width="88" height="88" style="width: 88px; height: 88px; flex-shrink: 0; border-radius: 14px; object-fit: cover; display: block">
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-top: 2px">
@@ -751,7 +751,7 @@ a { color: inherit; text-decoration: none; }
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <span style="font-size: 10.5px; letter-spacing: 0.7px; font-weight: 600; color: #8A8A8A">QUICK ADD</span>
-        <div class="hs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -24px; padding: 0 24px 2px 24px">
+        <div class="hs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px">
           <sc-for list="{{ ins.chips }}" as="ic" hint-placeholder-count="6"><button type="button" onClick="{{ ic.add }}" aria-pressed="{{ ic.on }}" class="pr" style="{{ ic.style }}">{{ ic.label }}</button></sc-for>
         </div>
       </div>
@@ -776,7 +776,7 @@ a { color: inherit; text-decoration: none; }
         </div>
       </div>
     </div>
-    <div style="padding: 12px 24px 26px 24px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
+    <div style="padding: 12px 16px 26px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
       <button type="button" onClick="{{ ins.send }}" disabled="{{ ins.sendOff }}" class="pr" style="{{ ins.sendS }}">Send to chef<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></button>
       <span style="font-size: 10.5px; line-height: 14px; color: #9A9A9A; text-align: center">Your voice note goes to the chef with a short transcript.</span>
     </div>
@@ -1353,7 +1353,7 @@ class Component extends DCLogic {
       faqStyle: kind === 'faq' ? 'padding: 0 16px 4px; display: flex; flex-direction: column; gap: 8px' : 'display: none',
       faq: [['When are my meals cooked?', 'Our chefs cook your meals fresh on the morning of delivery and pack them chilled.'], ['When does my delivery arrive?', 'Every day between 12:30 and 1:00 PM. You’ll see the van’s ETA on this screen.'], ['Until when can I swap a meal?', 'You can swap or customise any dish until 8 PM the day before it’s delivered.'], ['What if I’m not home?', 'Add delivery instructions, like leaving it with security. The cool bag keeps meals fresh for 4 hours.']].map(function (f, i) { var on = (st.faqOpen || 0) === i;
         return { q: f[0], a: f[1], toggle: function () { self.setState({ faqOpen: on ? -1 : i }); }, aStyle: on ? 'font-size: 12px; line-height: 17px; color: #5E5E5E' : 'display: none', chev: 'flex-shrink: 0; transition: transform 200ms ease; transform: rotate(' + (on ? 180 : 0) + 'deg)' }; }),
-      whyStyle: kind === 'why' ? 'padding: 0 20px 4px; display: flex; flex-direction: column; gap: 8px' : 'display: none',
+      whyStyle: kind === 'why' ? 'padding: 0 16px 4px; display: flex; flex-direction: column; gap: 8px' : 'display: none',
       whyHead: WHY[0], whyNote: 'You can still swap or customise any dish until ' + LONG[wd(n - 1)] + ', 8 PM.',
       whyItems: WHY[1].map(function (t) { return { text: t }; }),
       confirm: function () {
@@ -1425,7 +1425,7 @@ class Component extends DCLogic {
     var fbBanner = (function () {
       var on = n < today && !off(n) && !isP(n), F = st.fb || {}, pts = 0, done = 0, N = on ? planOf(n).length : 0;
       for (var t2 = 0; t2 < N; t2++) { var f = F[n + ':' + t2] || {}, any = false; if (f.like) { pts += 5; any = true; } if (f.act === 'again' || f.act === 'never') { pts += 5; any = true; } if (any) done++; }
-      return { style: on ? 'margin: 16px 20px 0 20px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EDE3E8; box-shadow: 0 1px 2px rgba(20, 16, 12, 0.04), 0 10px 26px rgba(143, 20, 64, 0.08)' : 'display: none',
+      return { style: on ? 'margin: 16px 16px 0 16px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EDE3E8; box-shadow: 0 1px 2px rgba(20, 16, 12, 0.04), 0 10px 26px rgba(143, 20, 64, 0.08)' : 'display: none',
         sub: done >= N && N ? 'All ' + N + ' meals rated · points go to Extra Bites' : done + ' of ' + N + ' meals rated · 5 points each, spend on Extra Bites',
         pts: pts, cls: (st.ptTick || 0) % 2 ? 'pt-pop-a' : 'pt-pop-b' };
     })();
@@ -1499,7 +1499,7 @@ class Component extends DCLogic {
         rows: ['Breakfast', 'Lunch', 'Dinner', 'Snack'], cols: cols, opts: opts, pTitle: pTitle, pSub: pSub,
         fbStyle: gPast ? 'flex-shrink: 0; margin: 0 20px 14px 20px; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; gap: 10px' : 'display: none',
         optWrap: g && !gPast ? 'flex-shrink: 0; display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 12px 20px; scroll-snap-type: x mandatory; scroll-padding: 0 20px' : 'display: none',
-        hintStyle: g ? 'display: none' : 'display: flex; justify-content: space-between; align-items: flex-start; padding: 4px 20px 14px 20px',
+        hintStyle: g ? 'display: none' : 'display: flex; justify-content: space-between; align-items: flex-start; padding: 4px 16px 14px 16px',
         sum: [['KCAL', T2.kcal.toLocaleString('en-US')], ['PROTEIN', T2.p + 'g'], ['CARBS', T2.c + 'g'], ['FATS', T2.f + 'g']].map(function (r) { return { k: r[0], v: r[1] }; }) };
       return Object.assign(R0, fbV);
     })();
