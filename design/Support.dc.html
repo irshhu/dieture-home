@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Care</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="d0178fb3-0c71-475f-88eb-2831522100eb" data-page="Support.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F7F4F0; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+input { font: inherit; }
+input::placeholder { color: #9A9A9A; }
+.x-scroll { scrollbar-width: none; }
+.x-scroll::-webkit-scrollbar { display: none; }
+.x-scroll > * { flex-shrink: 0; }
+.c-tap { transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
+.c-tap:active { transform: scale(0.97); }
+@keyframes c-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.c-in { animation: c-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes c-back { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+.c-back { animation: c-back 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes c-msg { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.c-msg { animation: c-msg 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes c-dot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.c-dot { animation: c-dot 1s ease-in-out infinite; }
+@keyframes c-sheet { from { transform: translateY(100%); } to { transform: none; } }
+.c-sheet { animation: c-sheet 380ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes c-spin { to { transform: rotate(360deg); } }
+.c-spin { animation: c-spin 900ms linear infinite; transform-origin: 50% 50%; }
+@keyframes c-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); color: #1E7A4C; } 100% { transform: scale(1); } }
+.c-pop-a, .c-pop-b { display: inline-block; animation: c-pop 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes mp-pulse { 0% { box-shadow: 0 0 0 0 rgba(30, 122, 76, 0.45); } 70% { box-shadow: 0 0 0 8px rgba(30, 122, 76, 0); } 100% { box-shadow: 0 0 0 0 rgba(30, 122, 76, 0); } }
+.mp-pulse { animation: mp-pulse 1.6s ease-out infinite; }
+@keyframes c-reveal { from { clip-path: circle(26px at calc(100% - 46px) 32px); } to { clip-path: circle(140% at calc(100% - 46px) 32px); } }
+.c-reveal { animation: c-reveal 520ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes c-fab-in { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.c-fab { animation: c-fab-in 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes c-fade { from { opacity: 0; } to { opacity: 1; } }
+.c-fade { animation: c-fade 240ms ease both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F7F4F0; font-family: 'Poppins', system-ui, sans-serif; color: #111111; overflow: hidden">
+  <div style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
+    <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
+      <svg width="17" height="11" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#141414"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#141414"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="#141414"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#141414"></rect></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#141414" stroke-opacity="0.4"></rect><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#141414"></rect></svg>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="{{ vCls }}" style="{{ vHome }}">
+    <button type="button" aria-label="Message Mariam" onClick="{{ toChat }}" class="c-tap c-fab" style="position: absolute; right: 20px; top: 6px; z-index: 12; width: 52px; height: 52px; border: none; border-radius: 50%; background: #0B0B0B; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15v10h-9l-4 3.5v-3.5h-2z"></path></svg><span aria-hidden="true" style="position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: #8F1440; border: 2px solid #F7F4F0"></span></button>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+      <div style="padding: 0 76px 6px 4px; display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.5px">Hi Nuwaid,</h1>
+        <span style="font-size: 16px; line-height: 22px; color: #5E5E5E">How can we help you today?</span>
+      </div>
+      <section aria-label="Your personal host" style="position: relative; height: 196px; border-radius: 22px; overflow: hidden; background: #0B0B0B; color: #FFFFFF">
+        <img src="assets/83f7c12a02eacf027096a6453afa8219.jpg" alt="Mariam, your personal host" width="150" height="196" style="position: absolute; right: 0; top: 0; width: 152px; height: 100%; object-fit: cover; object-position: center top; display: block">
+        <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; right: 120px; background: linear-gradient(90deg, #0B0B0B 70%, rgba(11, 11, 11, 0) 100%)"></span>
+        <div style="position: relative; height: 100%; box-sizing: border-box; padding: 22px 20px 18px; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; line-height: 31px; font-weight: 600; letter-spacing: -0.4px">Mariam</span><span style="font-size: 14.5px; line-height: 20px; color: rgba(255, 255, 255, 0.82)">Your personal host</span><span style="margin-top: 6px; display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: #4ADE80"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2DBE6C"></span>Online</span></span>
+          <span style="display: flex; align-items: center; gap: 10px">
+            <button type="button" onClick="{{ toChat }}" class="c-tap" style="height: 42px; padding: 0 18px; border: none; border-radius: 21px; background: #FFFFFF; color: #111111; display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15v10h-9l-4 3.5v-3.5h-2z"></path></svg>Message</button>
+            <button type="button" aria-label="Call Mariam" onClick="{{ callHost }}" class="c-tap" style="width: 42px; height: 42px; border-radius: 50%; border: 1.3px solid rgba(255, 255, 255, 0.85); background: rgba(11, 11, 11, 0.4); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"></path></svg></button>
+          </span>
+        </div>
+      </section>
+      <section aria-labelledby="c-qh" style="display: flex; flex-direction: column; gap: 16px; padding: 6px 4px 4px">
+        <h2 id="c-qh" style="margin: 0; font-size: 14px; line-height: 21px; font-weight: 500; letter-spacing: -0.3px; color: #595959">Quick Actions</h2>
+        <div style="display: flex; align-items: flex-start; justify-content: space-between">
+          <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+            <button type="button" onClick="{{ q.go }}" class="c-tap" style="width: 62px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #000000"><span aria-hidden="true" style="width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.87); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ q.icon }}"></path></svg></span><span style="width: 66px; font-size: 12px; line-height: 1.2; text-align: center">{{ q.label }}</span></button>
+          </sc-for>
+        </div>
+      </section>
+      <section aria-labelledby="c-note" style="border-radius: 20px; background: #FFFFFF; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px">
+        <h2 id="c-note" style="margin: 0; padding: 0 4px; font-size: 18px; line-height: 24px; font-weight: 600; color: #111111">How was your milder lunch?</h2>
+        <div style="display: flex; gap: 10px">
+          <sc-for list="{{ noteOpts }}" as="no" hint-placeholder-count="2">
+            <button type="button" aria-pressed="{{ no.on }}" onClick="{{ no.pick }}" class="c-tap" style="{{ no.style }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ no.flip }}"><path d="M7.5 10.5v9h-3v-9zM7.5 10.5l3.6-6.3c1.2 0 2.1 1 1.9 2.2l-.6 3.1h5.3a2 2 0 0 1 2 2.3l-1.1 6.2a2 2 0 0 1-2 1.7H7.5"></path></svg>{{ no.label }}</button>
+          </sc-for>
+        </div>
+        <span class="c-fade" style="{{ noteReplyS }}">{{ noteReply }}</span>
+      </section>
+      <section aria-label="Shortcuts" style="border-radius: 20px; background: #FFFFFF; padding: 2px 18px">
+        <button type="button" onClick="{{ toProg }}" class="c-tap" style="width: 100%; height: 58px; border: none; background: none; padding: 0; display: flex; align-items: center; gap: 16px; text-align: left; color: #111111; border-bottom: 1px solid #EFEAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19v-6M9.5 19V9M14 19v-8M18.5 19V5"></path></svg><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 21px">My progress</span><span style="font-size: 12px; line-height: 16px; color: #8A8A8A">{{ wNow }} kg · {{ wDelta }} · {{ chActiveN }} challenges</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button type="button" onClick="{{ toBook }}" class="c-tap" style="width: 100%; height: 58px; border: none; background: none; padding: 0; display: flex; align-items: center; gap: 16px; text-align: left; color: #111111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4"></path></svg><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 21px">Book a dietitian</span><span style="font-size: 12px; line-height: 16px; color: #8A8A8A">Sara Hassan · next slot Wed 9 Dec</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </section>
+      <section aria-labelledby="c-explore" style="display: flex; flex-direction: column; gap: 14px; padding-top: 6px">
+        <h2 id="c-explore" style="margin: 0; padding: 0 4px; font-size: 20px; line-height: 26px; font-weight: 600; color: #111111">Explore care</h2>
+        <div style="display: flex; flex-direction: column">
+
+        <button type="button" onClick="{{ toChal }}" class="c-tap" style="width: 100%; border: none; background: none; padding: 0; display: flex; align-items: center; gap: 16px; text-align: left; color: #111111">
+          <img src="assets/55e73c923d7e0a319cf66f43fe102c72.jpg" alt="" width="112" height="64" style="width: 112px; height: 64px; flex-shrink: 0; border-radius: 8px; object-fit: cover; display: block">
+          <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; align-self: stretch; padding: 10px 0;">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 21px; font-weight: 500; letter-spacing: -0.2px">My challenges</span><span style="font-size: 12.5px; line-height: 17px; color: #5E5E5E">2 of 3 walks complete</span></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M4.5 12h15M13.5 6l6 6-6 6" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </button>
+          <span aria-hidden="true" style="height: 1px; margin: 12px 0 12px 128px; background: #E7E1DA"></span>
+        <button type="button" onClick="{{ toEvent }}" class="c-tap" style="width: 100%; border: none; background: none; padding: 0; display: flex; align-items: center; gap: 16px; text-align: left; color: #111111">
+          <img src="assets/3f68e453b39c03fa1f2af73225eab584.jpg" alt="" width="112" height="64" style="width: 112px; height: 64px; flex-shrink: 0; border-radius: 8px; object-fit: cover; display: block">
+          <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; align-self: stretch; padding: 10px 0;">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 21px; font-weight: 500; letter-spacing: -0.2px">Plan an event</span><span style="font-size: 12.5px; line-height: 17px; color: #5E5E5E">Bulk meals, sized per guest</span></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M4.5 12h15M13.5 6l6 6-6 6" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </button>
+        </div>
+      </section>
+      <section aria-labelledby="c-reach" style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+        <h2 id="c-reach" style="margin: 0; padding: 0 4px; font-size: 20px; line-height: 26px; font-weight: 600; color: #111111">Other ways to reach us</h2>
+        <div style="border-radius: 20px; background: #FFFFFF; padding: 2px 16px">
+          <button type="button" onClick="{{ contactTap }}" class="c-tap" style="width: 100%; border: none; background: none; padding: 12px 0; display: flex; align-items: center; gap: 12px; text-align: left; color: #111111"><span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #F4F1EC; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5l1.2-3.6A7.5 7.5 0 1 1 9 18.6zM9.5 8.5c.3 2.5 2.4 5 5 5.5l1.2-1.2-1.8-1-.9.8c-1-.4-1.9-1.3-2.3-2.3l.8-.9-1-1.8z"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; line-height: 20px; font-weight: 400">WhatsApp</span><span style="font-size: 12.5px; line-height: 17px; color: #6B6B6B">+974 5550 1234</span></span><span style="font-size: 11.5px; color: #8A8A8A">Replies in 5 min</span></button>
+          <button type="button" onClick="{{ contactTap }}" class="c-tap" style="width: 100%; border: none; background: none; padding: 12px 0; display: flex; align-items: center; gap: 12px; text-align: left; color: #111111; border-top: 1px solid #F0ECE7"><span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #F4F1EC; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4zM4.5 7l7.5 6 7.5-6"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; line-height: 20px; font-weight: 400">Email</span><span style="font-size: 12.5px; line-height: 17px; color: #6B6B6B">care@dieture.com</span></span><span style="font-size: 11.5px; color: #8A8A8A">Within 24 hours</span></button>
+          <button type="button" onClick="{{ contactTap }}" class="c-tap" style="width: 100%; border: none; background: none; padding: 12px 0; display: flex; align-items: center; gap: 12px; text-align: left; color: #111111; border-top: 1px solid #F0ECE7"><span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #F4F1EC; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; line-height: 20px; font-weight: 400">Call centre</span><span style="font-size: 12.5px; line-height: 17px; color: #6B6B6B">800 343 8873</span></span><span style="font-size: 11.5px; color: #8A8A8A">8 AM – 10 PM daily</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="{{ chatCls }}" style="{{ vChat }}">
+    <span aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: #F7F4F0"></span>
+    <div style="flex-shrink: 0; padding: 6px 20px 12px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #EEE9E3">
+      <button type="button" aria-label="Back" onClick="{{ toHome }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <span style="position: relative; width: 52px; height: 52px; flex-shrink: 0"><img src="assets/24343bbed41ccafe41c8905349c72b88.jpg" alt="" width="52" height="52" style="width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; right: 0; bottom: 1px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: #2DBE6C; border: 2px solid #F7F4F0"></span></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; line-height: 23px; font-weight: 500">Mariam</span><span style="{{ chatSubS }}">{{ chatSub }}</span></span>
+      <button type="button" aria-label="Call Mariam" onClick="{{ callHost }}" class="c-tap" style="width: 48px; height: 48px; flex-shrink: 0; border: none; border-radius: 50%; background: #0B0B0B; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"></path></svg></button>
+    </div>
+    <div id="c-thread" class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
+        <div class="c-msg" style="{{ m.row }}">
+          <div style="{{ m.bubble }}">{{ m.text }}</div>
+          <span style="{{ m.timeS }}">{{ m.time }}</span>
+          <div style="{{ m.cardS }}">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; line-height: 23px; font-weight: 500">Tomorrow’s breakfast</span><span style="font-size: 11px; line-height: 15px; letter-spacing: 1.2px; font-weight: 500; color: #8A8A8A">DAIRY &amp; GLUTEN FREE</span></div>
+            <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid #F0ECE7"><img src="assets/6dc0e8b10df535a350f39e37691c72ac.jpg" alt="Egg muffins" width="148" height="86" style="width: 148px; height: 86px; border-radius: 12px; object-fit: cover; display: block; flex-shrink: 0"><span style="display: flex; flex-direction: column"><span style="font-size: 12.5px; line-height: 17px; color: #6B6B6B">{{ m.curLbl }}</span><span style="font-size: 15px; line-height: 21px; font-weight: 500">{{ m.curName }}</span></span></div>
+            <div style="display: flex; align-items: center; gap: 16px"><img src="assets/25a5485aec8059348e5f1d86fdfc2ff3.jpg" alt="Berry chia bowl" width="148" height="86" style="width: 148px; height: 86px; border-radius: 12px; object-fit: cover; display: block; flex-shrink: 0"><span style="display: flex; flex-direction: column"><span style="font-size: 12.5px; line-height: 17px; color: #1E7A4C">{{ m.sugLbl }}</span><span style="font-size: 15px; line-height: 21px; font-weight: 500">Berry chia bowl</span></span></div>
+            <div style="{{ m.actS }}">
+              <button type="button" onClick="{{ swap }}" class="c-tap" style="height: 44px; border: none; border-radius: 22px; background: #0B0B0B; color: #FFFFFF; font-size: 14.5px; font-weight: 500">Swap for tomorrow</button>
+              <button type="button" onClick="{{ keep }}" class="c-tap" style="height: 44px; border-radius: 22px; border: 1.3px solid #CFCFCF; background: #FFFFFF; color: #111111; font-size: 14.5px; font-weight: 500">Keep my breakfast</button>
+            </div>
+            <div style="{{ m.doneS }}"><span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; background: #1E7A4C; display: flex; align-items: center; justify-content: center"><svg width="12" height="10" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{ m.doneText }}</div>
+          </div>
+          <button type="button" onClick="{{ toBook }}" style="{{ m.linkS }}">Talk to a dietitian →</button>
+        </div>
+      </sc-for>
+      <div style="{{ typingS }}"><span class="c-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #8A8A8A"></span><span class="c-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #8A8A8A; animation-delay: 150ms"></span><span class="c-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #8A8A8A; animation-delay: 300ms"></span></div>
+    </div>
+    <div style="flex-shrink: 0; padding: 10px 16px 12px; display: flex; align-items: center; gap: 10px; border-top: 1px solid #EEE9E3; background: #F7F4F0">
+      <input type="text" value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="Message Mariam…" aria-label="Message Mariam" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; border-radius: 23px; border: 1px solid #DCD6CF; background: #FFFFFF; padding: 0 18px; font-size: 14.5px; color: #111111; outline: none">
+      <button type="button" aria-label="{{ sendAria }}" onClick="{{ send }}" class="c-tap" style="width: 46px; height: 46px; flex-shrink: 0; border: 1px solid #DCD6CF; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ micS }}"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3zM6 11.5a6 6 0 0 0 12 0M12 17.5v3"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ sendS }}"><path d="M4.5 12l15-7-5 15-3-6z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="{{ vCls }}" style="{{ vProg }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 10px 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ toHome }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="flex: 1; margin: 0; font-size: 25px; line-height: 32px; font-weight: 600; letter-spacing: -0.4px">My progress</h1>
+      <button type="button" onClick="{{ openLog }}" class="c-tap" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1.3px solid #CFCFCF; background: #FFFFFF; font-size: 13px; font-weight: 500; color: #111111">+ Log</button>
+    </div>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+      <section aria-label="Weight" style="border-radius: 16px; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6B6B6B">Weight · goal weight gain</span><span style="display: flex; align-items: baseline; gap: 5px"><span class="{{ wPop }}" style="font-size: 36px; line-height: 42px; font-weight: 600; letter-spacing: -0.8px">{{ wNow }}</span><span style="font-size: 15px; color: #6B6B6B">kg</span></span><span style="font-size: 12.5px; color: #1E7A4C; font-weight: 500">{{ wDelta }} since 1 Nov</span></span>
+          <div role="tablist" aria-label="Range" style="display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: #F4F0EB">
+            <sc-for list="{{ ranges }}" as="rg" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ rg.on }}" onClick="{{ rg.pick }}" style="{{ rg.style }}">{{ rg.label }}</button></sc-for>
+          </div>
+        </div>
+        <svg width="310" height="150" viewBox="0 0 310 150" role="img" aria-label="{{ chartAria }}" style="display: block; width: 100%; height: auto">
+          <path d="M0 30H310M0 75H310M0 120H310" stroke="#F0ECE7" stroke-width="1"></path>
+          <path d="{{ goalPath }}" stroke="#C9C2BA" stroke-width="1.2" stroke-dasharray="4 4"></path>
+          <text x="306" y="{{ goalTy }}" text-anchor="end" font-size="10" fill="#8A8A8A" font-family="Poppins, sans-serif">Goal 68.0</text>
+          <path d="{{ chartArea }}" fill="#E7F3EC"></path>
+          <path d="{{ chartLine }}" fill="none" stroke="#1E7A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="{{ chartX }}" cy="{{ chartY }}" r="5" fill="#1E7A4C" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        </svg>
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #8A8A8A"><sc-for list="{{ chartLbls }}" as="cl" hint-placeholder-count="4"><span>{{ cl }}</span></sc-for></div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid #F0ECE7">
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px"><span style="color: #6B6B6B">Start 62.0 kg</span><span style="font-weight: 500">{{ goalLeft }}</span></div>
+          <div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #F0ECE7; overflow: hidden"><span style="{{ goalBar }}"></span></div>
+        </div>
+      </section>
+
+      <section aria-label="Smart scale" style="border-radius: 16px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <span aria-hidden="true" style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; background: #F4F0EB; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5zM8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.5-1.8"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 21px; font-weight: 500">Dieture Smart Scale</span><span style="{{ scaleSubS }}">{{ scaleSub }}</span></span>
+          <button type="button" onClick="{{ syncNow }}" class="c-tap" style="{{ syncBtn }}"><svg class="{{ syncSpin }}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L19.5 9M19.5 4.5V9H15M19.5 12a7.5 7.5 0 0 1-13 5.1L4.5 15M4.5 19.5V15H9"></path></svg>{{ syncLbl }}</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ body }}" as="bd" hint-placeholder-count="4">
+            <span style="border-radius: 12px; background: #F7F4F0; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ bd.v }}</span><span style="font-size: 10.5px; line-height: 14px; color: #6B6B6B">{{ bd.k }}</span><span style="{{ bd.dS }}">{{ bd.d }}</span></span>
+          </sc-for>
+        </div>
+      </section>
+
+      <h2 style="margin: 8px 4px 0; font-size: 18px; line-height: 24px; font-weight: 500">Today’s health</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ health }}" as="hl" hint-placeholder-count="4">
+          <div style="border-radius: 16px; background: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <span style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 12.5px; color: #6B6B6B">{{ hl.k }}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ hl.c }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ hl.icon }}"></path></svg></span>
+            <span style="display: flex; align-items: baseline; gap: 4px"><span style="font-size: 22px; line-height: 26px; font-weight: 600">{{ hl.v }}</span><span style="font-size: 12px; color: #6B6B6B">{{ hl.u }}</span></span>
+            <span aria-hidden="true" style="height: 5px; border-radius: 3px; background: #F0ECE7; overflow: hidden"><span style="{{ hl.bar }}"></span></span>
+            <span style="font-size: 11px; color: #8A8A8A">{{ hl.goal }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="margin: 8px 4px 0; display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 500">Devices &amp; apps</h2><button type="button" onClick="{{ devOpen }}" class="c-tap" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #0B0B0B; color: #FFFFFF; font-size: 12.5px; font-weight: 500">+ Add device</button></div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 2px 16px">
+        <sc-for list="{{ sources }}" as="so" hint-placeholder-count="4">
+          <div style="{{ so.row }}">
+            <span aria-hidden="true" style="{{ so.badge }}">{{ so.ini }}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14.5px; line-height: 20px; font-weight: 500">{{ so.name }}</span><span style="font-size: 12px; line-height: 17px; color: #8A8A8A">{{ so.sub }}</span></span>
+            <button type="button" role="switch" aria-checked="{{ so.on }}" aria-label="{{ so.aria }}" onClick="{{ so.toggle }}" style="{{ so.sw }}"><span style="{{ so.knob }}"></span></button>
+          </div>
+        </sc-for>
+      </div>
+      <button type="button" onClick="{{ toBook }}" class="c-tap" style="border-radius: 16px; background: #FFFFFF; border: none; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left; color: #111111"><img src="assets/be0576a78a682044e74a4ade81a03e01.jpg" alt="" width="44" height="44" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: block"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 500">Review progress with Sara</span><span style="font-size: 12px; color: #6B6B6B">Book a 30 min video consultation</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    </div>
+  </div>
+
+  <!-- CHALLENGES -->
+  <div class="{{ vCls }}" style="{{ vChal }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 0 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ toHome }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="flex: 1; margin: 0; font-size: 25px; line-height: 32px; font-weight: 500; letter-spacing: -0.4px">My challenges</h1>
+      <button type="button" aria-label="Create a challenge" onClick="{{ chNew }}" class="c-tap" style="width: 44px; height: 44px; border: none; border-radius: 50%; background: #0B0B0B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div role="tablist" aria-label="Challenges" style="flex-shrink: 0; margin: 8px 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #E4DED7">
+      <sc-for list="{{ chTabs }}" as="tb" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="{{ tb.style }}">{{ tb.label }}<span style="{{ tb.countS }}">{{ tb.count }}</span></button>
+      </sc-for>
+    </div>
+    <div id="c-chal" class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+
+      <!-- discover -->
+      <div class="c-fade" style="{{ dDisc }}">
+        <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 4px"><h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500">Take on a challenge</h2><span style="font-size: 13px; line-height: 19px; color: #6B6B6B">The harder it is, the bigger the reward. Synced from Apple Health.</span></div>
+        <div style="position: sticky; top: -18px; z-index: 4; margin: -4px -20px 0; padding: 10px 0; background: #F7F4F0; box-shadow: 0 8px 12px -10px rgba(0, 0, 0, 0.18)">
+          <div class="x-scroll" role="group" aria-label="Explore by goal" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px">
+            <sc-for list="{{ goals }}" as="gl" hint-placeholder-count="7">
+              <button type="button" aria-pressed="{{ gl.on }}" onClick="{{ gl.pick }}" class="c-tap" style="{{ gl.style }}">{{ gl.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-for list="{{ disc }}" as="dc" hint-placeholder-count="6">
+          <article class="c-msg" style="position: relative; min-height: 272px; border-radius: 20px; overflow: hidden; background: #14110E; color: #FFFFFF; display: flex">
+            <img src="{{ dc.photo }}" alt="" width="200" height="272" style="position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; object-position: center top; display: block">
+            <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #14110E 0%, #14110E 36%, rgba(20, 17, 14, 0.72) 52%, rgba(20, 17, 14, 0.05) 78%), linear-gradient(0deg, rgba(20, 17, 14, 0.7) 0%, rgba(20, 17, 14, 0) 40%)"></span>
+            <button type="button" aria-label="Share challenge" onClick="{{ dc.share }}" style="position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; border: none; border-radius: 50%; background: rgba(0, 0, 0, 0.3); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.5"></circle><circle cx="6.5" cy="12" r="2.5"></circle><circle cx="17.5" cy="18.5" r="2.5"></circle><path d="M8.7 10.8l6.6-3.9M8.7 13.2l6.6 3.9"></path></svg></button>
+            <span style="{{ dc.lvlS }}">{{ dc.lvl }}</span>
+            <div style="position: relative; z-index: 1; flex: 1; padding: 52px 18px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px">
+              <span style="max-width: 72%; font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: -0.4px">{{ dc.t }}</span>
+              <span style="max-width: 64%; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.92)">{{ dc.desc }}</span>
+              <span style="font-size: 12.5px; line-height: 18px; color: rgba(255, 255, 255, 0.72)">{{ dc.meta }}</span>
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px"><span style="font-size: 18px; line-height: 24px; font-weight: 500; color: #F6C453">{{ dc.reward }}</span><button type="button" onClick="{{ dc.join }}" class="c-tap" style="{{ dc.btn }}">{{ dc.btnLbl }}</button></span>
+            </div>
+          </article>
+        </sc-for>
+        <div style="{{ discEmpty }}">No challenges for this goal yet. Try another, or create your own with +.</div>
+        <p style="margin: 4px 4px 0; font-size: 12px; line-height: 18px; color: #9A9A9A; text-align: center">Rewards are credited to your plan once a challenge is verified. One free-month reward per quarter.</p>
+      </div>
+
+      <!-- active -->
+      <div class="c-fade" style="{{ dActive }}">
+        <div style="border-radius: 22px; background: #0B0B0B; color: #FFFFFF; padding: 18px; display: flex; align-items: center; gap: 18px">
+          <span role="img" aria-label="{{ hrAria }}" style="position: relative; width: 124px; height: 124px; flex-shrink: 0">
+            <svg width="124" height="124" viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="52" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="10"></circle><circle cx="62" cy="62" r="52" fill="none" stroke="#4ADE80" stroke-width="10" stroke-linecap="round" stroke-dasharray="{{ hrDash }}" transform="rotate(-90 62 62)" style="transition: stroke-dasharray 600ms cubic-bezier(0.22, 1, 0.36, 1)"></circle></svg>
+            <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 26px; line-height: 30px; font-weight: 500">{{ hrNow }}</span><span style="font-size: 12px; color: rgba(255, 255, 255, 0.7)">of {{ hrGoal }}</span></span>
+          </span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, 0.16)">
+            <span style="font-size: 15px; line-height: 20px; font-weight: 500">{{ hrTitle }}</span>
+            <span style="font-size: 12.5px; color: rgba(255, 255, 255, 0.7)">{{ hrRound }}</span>
+            <span style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #4ADE80"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: #4ADE80; display: flex; align-items: center; justify-content: center"><svg width="8" height="7" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#0B0B0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Watch synced</span>
+            <button type="button" onClick="{{ hrSync }}" class="c-tap" style="align-self: flex-start; height: 32px; padding: 0 14px; border-radius: 16px; border: 1.3px solid rgba(255, 255, 255, 0.7); background: transparent; color: #FFFFFF; font-size: 12.5px">Sync now</button>
+          </span>
+        </div>
+
+        <div style="border-radius: 20px; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-size: 18px; line-height: 24px; font-weight: 500">Your balance this week</span>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; background: #EDF6F0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5a1.8 1.8 0 1 0 0 .1M9 21l2.5-6 3 2.5V21M7 11.5l3-3.5 3.5 1.5 2 3 3 .5M10 8l-2 7"></path></svg></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 7px"><span style="display: flex; justify-content: space-between; font-size: 14.5px"><span style="font-weight: 500">Movement</span><span style="color: #3D3D3D">4/5 days</span></span><span aria-hidden="true" style="height: 7px; border-radius: 4px; background: #ECE8E3; overflow: hidden"><span style="display: block; height: 100%; width: 80%; border-radius: 4px; background: #1E7A4C"></span></span></span>
+          </div>          <div style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; background: #EDF6F0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"></path></svg></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 7px"><span style="display: flex; justify-content: space-between; font-size: 14.5px"><span style="font-weight: 500">Wind-down</span><span style="color: #3D3D3D">5/6 nights</span></span><span aria-hidden="true" style="height: 7px; border-radius: 4px; background: #ECE8E3; overflow: hidden"><span style="display: block; height: 100%; width: 83%; border-radius: 4px; background: #1E7A4C"></span></span></span>
+          </div>          <div style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; background: #EDF6F0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5c-3.5 0-7-1.5-8.5-4 3 0 6 1 8.5 4zM12 19.5c3.5 0 7-1.5 8.5-4-3 0-6 1-8.5 4zM12 19.5c-2.5-2-3.5-5-3.5-7.5 0-2.5 1.5-5 3.5-7 2 2 3.5 4.5 3.5 7 0 2.5-1 5.5-3.5 7.5z"></path></svg></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 7px"><span style="display: flex; justify-content: space-between; font-size: 14.5px"><span style="font-weight: 500">Focus</span><span style="color: #3D3D3D">3/3 sessions</span></span><span aria-hidden="true" style="height: 7px; border-radius: 4px; background: #ECE8E3; overflow: hidden"><span style="display: block; height: 100%; width: 100%; border-radius: 4px; background: #1E7A4C"></span></span></span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 0"><span style="font-size: 18px; line-height: 24px; font-weight: 500">Your challenges</span><span style="font-size: 12.5px; color: #8A8A8A">Synced from Apple Watch</span></div>
+        <sc-for list="{{ joined }}" as="jn" hint-placeholder-count="3">
+          <button type="button" onClick="{{ jn.open }}" class="c-tap" style="border: none; border-radius: 18px; background: #FFFFFF; padding: 10px; display: flex; align-items: center; gap: 14px; text-align: left; color: #111111">
+            <img src="{{ jn.photo }}" alt="" width="72" height="72" style="width: 72px; height: 72px; flex-shrink: 0; border-radius: 12px; object-fit: cover; display: block">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding-right: 6px">
+              <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 15px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ jn.t }}</span><span style="flex-shrink: 0; font-size: 13px; font-weight: 500">{{ jn.pct }}</span></span>
+              <span aria-hidden="true" style="height: 6px; border-radius: 3px; background: #F0EBE5; overflow: hidden"><span style="{{ jn.bar }}"></span></span>
+              <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px"><span style="color: #6B6B6B">{{ jn.s }}</span><span style="color: #8F1440; white-space: nowrap">{{ jn.reward }}</span></span>
+            </span>
+          </button>
+        </sc-for>
+
+        <span style="padding: 6px 4px 0; font-size: 18px; line-height: 24px; font-weight: 500">More to explore</span>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+          <button type="button" onClick="{{ toDisc }}" class="c-tap" style="border: none; padding: 0; border-radius: 18px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; text-align: left; color: #111111">
+            <span style="position: relative; display: block; height: 112px"><img src="assets/15da1cd53390d1289cf64fe5b6442273.jpg" alt="" width="163" height="112" style="width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.6) 100%)"></span><span style="position: absolute; left: 12px; bottom: 8px; font-size: 16px; font-weight: 500; color: #FFFFFF">Sleep rhythm</span></span>
+            <span style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13px"><span style="color: #3D3D3D">6 nights · in bed by 11</span><span style="font-weight: 500; color: #8F1440">+100 points</span></span>
+          </button>
+          <button type="button" onClick="{{ toDisc }}" class="c-tap" style="border: none; padding: 0; border-radius: 18px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; text-align: left; color: #111111">
+            <span style="position: relative; display: block; height: 112px"><img src="assets/7ffbeaf0d4b1af08416401533a573aa6.jpg" alt="" width="163" height="112" style="width: 100%; height: 100%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.6) 100%)"></span><span style="position: absolute; left: 12px; bottom: 8px; font-size: 16px; font-weight: 500; color: #FFFFFF">Mindful minutes</span></span>
+            <span style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13px"><span style="color: #3D3D3D">3 sessions · 10 min each</span><span style="font-weight: 500; color: #8F1440">+100 points</span></span>
+          </button>
+        </div>
+        <button type="button" onClick="{{ toDisc }}" class="c-tap" style="height: 50px; border-radius: 25px; border: 1.3px solid #111111; background: none; font-size: 14px; font-weight: 500; color: #111111">Find more challenges</button>
+      </div>
+
+      <!-- earned -->
+      <div class="c-fade" style="{{ dEarned }}">
+        <div style="border-radius: 20px; background: #0B0B0B; color: #FFFFFF; padding: 18px; display: flex; align-items: center; gap: 16px">
+          <span aria-hidden="true" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: rgba(246, 196, 83, 0.14); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F6C453" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5h9v5a4.5 4.5 0 0 1-9 0zM7.5 6.5H4.5a3 3 0 0 0 3 3.5M16.5 6.5h3a3 3 0 0 1-3 3.5M12 14v3.5M8.5 20h7M9.5 17.5h5"></path></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 1px; color: rgba(255, 255, 255, 0.6)">YOU’VE EARNED</span><span style="font-size: 24px; line-height: 30px; font-weight: 500; color: #F6C453">{{ earnTotal }} saved</span><span style="font-size: 12.5px; color: rgba(255, 255, 255, 0.7)">{{ earnPts }} from 4 challenges</span></span>
+        </div>
+        <div style="border-radius: 18px; background: #FFFFFF; padding: 2px 16px">
+          <sc-for list="{{ earned }}" as="er" hint-placeholder-count="4">
+            <div style="{{ er.row }}">
+              <span aria-hidden="true" style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #F7F2EA; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A6A00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"></path></svg></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14.5px; line-height: 20px; font-weight: 400">{{ er.t }}</span><span style="font-size: 12.5px; line-height: 17px; color: #8F1440">{{ er.r }}</span><span style="font-size: 11.5px; line-height: 16px; color: #8A8A8A">{{ er.d }}</span></span>
+              <button type="button" onClick="{{ er.use }}" class="c-tap" style="{{ er.stS }}">{{ er.st }}</button>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 0 4px; font-size: 12px; line-height: 18px; color: #8A8A8A; text-align: center">Finish an active challenge to unlock its reward here.</p>
+      </div>
+
+      <!-- in progress (detail) -->
+      <div class="c-fade" style="{{ dProg }}">
+        <button type="button" onClick="{{ backActive }}" style="align-self: flex-start; margin-bottom: -6px; border: none; background: none; padding: 0 4px; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: #6B6B6B"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" fill="none" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>All active</button>
+        <div style="padding: 0 4px; display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: -0.5px">{{ cd.t }}</h2><span style="font-size: 13.5px; color: #6B6B6B">{{ cd.by }}</span></div>
+        <div style="position: relative; height: 200px; border-radius: 20px; overflow: hidden; background: #2A2A2A; color: #FFFFFF">
+          <img src="{{ cd.photo }}" alt="" width="350" height="250" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+          <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.78) 100%)"></span>
+          <button type="button" aria-label="Share progress" onClick="{{ cd.share }}" style="position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(0, 0, 0, 0.28); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.5"></circle><circle cx="6.5" cy="12" r="2.5"></circle><circle cx="17.5" cy="18.5" r="2.5"></circle><path d="M8.7 10.8l6.6-3.9M8.7 13.2l6.6 3.9"></path></svg></button>
+          <div style="position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; flex-direction: column; gap: 8px">
+            <span class="{{ cd.popCls }}" style="font-size: 30px; line-height: 34px; font-weight: 500; letter-spacing: -0.5px">{{ cd.pct }} complete</span>
+            <span aria-hidden="true" style="height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.3); overflow: hidden"><span style="{{ cd.bar }}"></span></span>
+            <span style="font-size: 13px; color: rgba(255, 255, 255, 0.9)">{{ cd.count }}</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; padding: 0 4px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 14px; border-bottom: 1px solid #E4DED7">
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; line-height: 24px; font-weight: 500">{{ cd.todayT }}</span><span style="{{ cd.doneRow }}"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #1E7A4C; display: flex; align-items: center; justify-content: center"><svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{ cd.doneTxt }}</span><span style="{{ cd.todoRow }}">{{ cd.todoTxt }}</span></span>
+            <button type="button" onClick="{{ cd.log }}" class="c-tap" style="{{ cd.logBtn }}">{{ cd.logLbl }}</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0 4px"><span style="font-size: 18px; line-height: 24px; font-weight: 500">Tomorrow</span><span style="font-size: 14px; line-height: 20px; color: #5E5E5E">{{ cd.tomorrow }}</span></div>
+        </div>
+        <div style="border-radius: 20px; background: #0B0B0B; color: #FFFFFF; padding: 18px; display: flex; align-items: center; gap: 18px">
+          <span aria-hidden="true" style="width: 70px; flex-shrink: 0; padding-right: 16px; border-right: 1px solid rgba(255, 255, 255, 0.25); display: flex; justify-content: center"><svg width="54" height="44" viewBox="0 0 54 44" fill="none" stroke="#E9C98C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32a21 21 0 0 1 42 0zM3 32h48M27 11V8M23 8h8M9 37h36"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13.5px; color: rgba(255, 255, 255, 0.8)">{{ cd.rewardKicker }}</span><span style="font-size: 23px; line-height: 28px; font-weight: 500; color: #F6C453">{{ cd.reward }}</span><span style="font-size: 13px; color: rgba(255, 255, 255, 0.8)">{{ cd.unlock }}</span></span>
+        </div>
+        <button type="button" onClick="{{ cd.invite }}" class="c-tap" style="height: 50px; border-radius: 25px; border: 1.5px solid #111111; background: #FFFFFF; font-size: 15px; font-weight: 500; color: #111111">Invite a friend</button>
+        <div style="{{ cd.others }}">
+          <span style="font-size: 12.5px; color: #6B6B6B">Also in progress</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{ joinedOther }}" as="jo" hint-placeholder-count="2"><button type="button" onClick="{{ jo.open }}" class="c-tap" style="height: 34px; padding: 0 14px; border-radius: 17px; border: 1.3px solid #CFCFCF; background: #FFFFFF; font-size: 12.5px; font-weight: 400; color: #111111">{{ jo.t }} · {{ jo.pct }}</button></sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE -->
+  <div class="{{ vCls }}" style="{{ vCreate }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 8px 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ crBack }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="flex: 1; margin: 0; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.4px">Create a challenge</h1>
+    </div>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0 2px; font-size: 28px; line-height: 33px; font-weight: 500; letter-spacing: -0.6px">What would you like to start?</h2>
+      <div style="border-radius: 20px; background: #EFE9E1; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="position: relative; width: 34px; height: 34px; flex-shrink: 0"><img src="assets/24343bbed41ccafe41c8905349c72b88.jpg" alt="" width="34" height="34" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block"><span aria-hidden="true" style="position: absolute; right: -1px; bottom: 0; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #2DBE6C; border: 2px solid #EFE9E1"></span></span>
+          <span style="display: flex; flex-direction: column"><span style="font-size: 13.5px; line-height: 18px; font-weight: 400">Mariam</span><span style="font-size: 11.5px; line-height: 15px; color: #6B6B6B">{{ mStatus }}</span></span>
+        </div>
+        <sc-for list="{{ mMsgs }}" as="mm" hint-placeholder-count="2">
+          <div class="c-msg" style="{{ mm.row }}"><span style="{{ mm.bubble }}">{{ mm.text }}<span aria-hidden="true" style="{{ mm.caret }}"></span></span></div>
+        </sc-for>
+        <div style="{{ mTyping }}"><span class="c-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8A8A8A"></span><span class="c-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8A8A8A; animation-delay: 150ms"></span><span class="c-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8A8A8A; animation-delay: 300ms"></span></div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px">
+          <input type="text" value="{{ crPrompt }}" onInput="{{ crInput }}" onKeyDown="{{ crKey }}" aria-label="Reply to Mariam" placeholder="Describe your challenge…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: none; border-radius: 22px; background: #FFFFFF; padding: 0 16px; font-size: 14px; color: #111111; outline: none">
+          <button type="button" aria-label="Send to Mariam" onClick="{{ crSend }}" class="c-tap" style="width: 44px; height: 44px; flex-shrink: 0; border: none; border-radius: 50%; background: #8F1440; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12l15-7-5 15-3-6z"></path></svg></button>
+        </div>
+      </div>
+      <div style="{{ catWrap }}">
+        <span style="padding: 0 2px; font-size: 12px; letter-spacing: 1px; color: #8A8A8A">OR PICK A TYPE</span>
+        <div class="x-scroll" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+          <sc-for list="{{ crCats }}" as="cc" hint-placeholder-count="8"><button type="button" aria-pressed="{{ cc.on }}" onClick="{{ cc.pick }}" class="c-tap" style="{{ cc.style }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ cc.icon }}"></path></svg>{{ cc.t }}</button></sc-for>
+        </div>
+      </div>
+      <div class="c-msg" style="{{ crPlanS }}">
+        <h3 style="margin: 4px 2px 0; font-size: 20px; line-height: 26px; font-weight: 500">Your suggested plan</h3>
+        <div style="position: relative; height: 230px; border-radius: 18px; overflow: hidden; background: #2A2A2A; color: #FFFFFF">
+          <img src="assets/bd5f677db3d34a69e50853ea98b89188.jpg" alt="" width="350" height="230" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+          <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%)"></span>
+          <span style="position: absolute; left: 18px; right: 18px; bottom: 14px; display: flex; flex-direction: column"><span style="font-size: 26px; line-height: 31px; font-weight: 500; letter-spacing: -0.4px">{{ crName }}</span><span style="font-size: 13.5px; color: rgba(255, 255, 255, 0.9)">{{ crDays }} walking days · {{ crPer }}% per day</span></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 2px"><span style="font-size: 18px; line-height: 24px; font-weight: 500; color: #8F1440">Add variety each week</span><span style="font-size: 13.5px; line-height: 19px; color: #5E5E5E">New routes and optional group walks.</span></div>
+        <div style="border-radius: 16px; background: #FFFFFF; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+          <span style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13.5px; font-weight: 400">Length</span><span style="display: flex; gap: 6px"><sc-for list="{{ crLens }}" as="ln" hint-placeholder-count="3"><button type="button" aria-pressed="{{ ln.on }}" onClick="{{ ln.pick }}" style="{{ ln.style }}">{{ ln.t }}</button></sc-for></span></span>
+          <span style="display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #F0ECE7"><span style="font-size: 13.5px; font-weight: 400">Member reward</span><span style="font-size: 13.5px; font-weight: 500; color: #8F1440">20% off breakfast</span></span>
+        </div>
+        <div style="border-radius: 16px; background: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 500">Entry &amp; prize money</span><span style="font-size: 12px; line-height: 17px; color: #6B6B6B">Make it free, or add a joining fee and a cash prize for the top 3.</span></span>
+          <span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13.5px; font-weight: 400">Joining fee</span><span style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ feeOpts }}" as="fo" hint-placeholder-count="4"><button type="button" aria-pressed="{{ fo.on }}" onClick="{{ fo.pick }}" style="{{ fo.style }}">{{ fo.t }}</button></sc-for></span></span>
+          <span style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13.5px; font-weight: 400">Your prize money <span style="font-weight: 400; color: #8A8A8A">· optional</span></span><span style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ prizeOpts }}" as="po" hint-placeholder-count="4"><button type="button" aria-pressed="{{ po.on }}" onClick="{{ po.pick }}" style="{{ po.style }}">{{ po.t }}</button></sc-for></span></span>
+          <span style="border-radius: 12px; background: #F7F4F0; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+            <span style="display: flex; flex-direction: column"><span style="font-size: 12.5px; color: #6B6B6B">Estimated prize pool at 25 members</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #8F1440">{{ poolEst }}</span></span>
+            <span style="font-size: 11.5px; line-height: 16px; color: #8A8A8A">{{ poolNote }}</span>
+          </span>
+        </div>
+        <div role="radiogroup" aria-label="Visibility" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+          <sc-for list="{{ crVis }}" as="vs" hint-placeholder-count="2">
+            <button type="button" role="radio" aria-checked="{{ vs.on }}" onClick="{{ vs.pick }}" class="c-tap" style="{{ vs.style }}"><span aria-hidden="true" style="{{ vs.dot }}"><span style="{{ vs.core }}"></span></span><span style="display: flex; flex-direction: column; text-align: left"><span style="font-size: 14.5px; font-weight: 400">{{ vs.t }}</span><span style="font-size: 11px; color: #8A8A8A">{{ vs.s }}</span></span></button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="flex-shrink: 0; padding: 8px 20px 12px"><button type="button" onClick="{{ crReview }}" class="c-tap" style="{{ crReviewS }}">{{ crReviewLbl }}</button></div>
+  </div>
+
+  <!-- REVIEW CHALLENGE -->
+  <div class="{{ vCls }}" style="{{ vRev }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 8px 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ toCreate }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="flex: 1; margin: 0; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.4px">Review challenge</h1>
+    </div>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 20px 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="position: relative; height: 260px; border-radius: 18px; overflow: hidden; background: #2A2A2A; color: #FFFFFF">
+        <img src="assets/3f68e453b39c03fa1f2af73225eab584.jpg" alt="" width="350" height="260" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+        <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.78) 100%)"></span>
+        <span style="position: absolute; left: 18px; right: 18px; bottom: 14px; display: flex; flex-direction: column"><span style="font-size: 27px; line-height: 32px; font-weight: 500; letter-spacing: -0.4px">{{ crName }}</span><span style="font-size: 13.5px; color: rgba(255, 255, 255, 0.9)">By Nuwaid · {{ crVisT }} · {{ crDays }} days</span><span style="font-size: 13px; font-style: italic; color: #F6C453">Created with Dieture Chat</span></span>
+      </div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 2px 16px">
+        <sc-for list="{{ crWeeks }}" as="wk" hint-placeholder-count="4">
+          <button type="button" aria-expanded="{{ wk.open }}" onClick="{{ wk.toggle }}" style="{{ wk.row }}"><span style="width: 74px; flex-shrink: 0; font-size: 15px; font-weight: 500; text-align: left">{{ wk.w }}</span><span style="flex: 1; text-align: left; display: flex; flex-direction: column"><span style="font-size: 14.5px">{{ wk.t }}</span><span style="{{ wk.dS }}">{{ wk.d }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="{{ wk.chev }}"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        </sc-for>
+      </div>
+      <button type="button" aria-expanded="{{ optOpenA }}" onClick="{{ optToggle }}" style="border: none; background: none; padding: 6px 4px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #3D3D3D"><span>Optional prompts</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="{{ optChev }}"><path d="M6.5 9.5L12 15l5.5-5.5" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <div class="c-fade" style="{{ optList }}">
+        <sc-for list="{{ crOpts }}" as="op" hint-placeholder-count="3"><button type="button" role="checkbox" aria-checked="{{ op.on }}" onClick="{{ op.toggle }}" style="border: none; background: none; padding: 8px 4px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 13.5px; color: #111111"><span aria-hidden="true" style="{{ op.box }}"><svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{ op.t }}</button></sc-for>
+      </div>
+      <div style="border-radius: 18px; background: #0B0B0B; color: #FFFFFF; padding: 16px 18px; display: flex; align-items: center; gap: 18px">
+        <span aria-hidden="true" style="width: 70px; flex-shrink: 0; padding-right: 16px; border-right: 1px solid rgba(255, 255, 255, 0.25); display: flex; justify-content: center"><svg width="54" height="44" viewBox="0 0 54 44" fill="none" stroke="#E9C98C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32a21 21 0 0 1 42 0zM3 32h48M27 11V8M23 8h8M9 37h36"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13.5px; color: rgba(255, 255, 255, 0.85)">Member reward</span><span style="font-size: 22px; line-height: 27px; font-weight: 500; color: #F6C453">20% off breakfast</span><span style="font-size: 12.5px; color: rgba(255, 255, 255, 0.75)">Dieture approved</span></span>
+      </div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 4px 16px">
+        <sc-for list="{{ revMoney }}" as="rm" hint-placeholder-count="4"><div style="{{ rm.s }}"><span style="color: #6B6B6B">{{ rm.k }}</span><span style="font-weight: 500; text-align: right">{{ rm.v }}</span></div></sc-for>
+      </div>
+    </div>
+    <div style="flex-shrink: 0; padding: 8px 20px 12px"><button type="button" onClick="{{ crPublish }}" class="c-tap" style="width: 100%; height: 52px; border: none; border-radius: 26px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; font-weight: 400">Publish &amp; share</button></div>
+  </div>
+
+  <!-- CREATOR REWARDS -->
+  <div class="{{ vCls }}" style="{{ vCreator }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 8px 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ toChalTab }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="flex: 1; margin: 0; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.4px">Creator rewards</h1>
+    </div>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="position: relative; border-radius: 20px; overflow: hidden; background: radial-gradient(120% 90% at 20% 0%, #2A231A 0%, #0B0B0B 60%); color: #F3D9A4; padding: 22px 18px; box-shadow: inset 0 0 0 2px #C9A45C, inset 0 0 0 6px #0B0B0B, inset 0 0 0 7px rgba(201, 164, 92, 0.5); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+        <svg aria-hidden="true" width="120" height="120" viewBox="0 0 120 120" style="position: absolute; right: -10px; bottom: -14px; opacity: 0.5" fill="none" stroke="#C9A45C" stroke-width="1"><path d="M10 120C40 80 80 70 120 60M25 120C55 88 90 80 120 75M40 120C66 96 96 90 120 90M55 120C76 104 100 100 120 104"></path></svg>
+        <svg aria-hidden="true" width="120" height="120" viewBox="0 0 120 120" style="position: absolute; left: -10px; top: -14px; opacity: 0.4; transform: rotate(180deg)" fill="none" stroke="#C9A45C" stroke-width="1"><path d="M10 120C40 80 80 70 120 60M25 120C55 88 90 80 120 75M40 120C66 96 96 90 120 90"></path></svg>
+        <span style="font-size: 11px; letter-spacing: 3px; font-weight: 400; color: #E9C98C">DIETURE · CREATOR</span>
+        <span class="{{ tierPop }}" style="font-size: 34px; line-height: 38px; font-weight: 500; letter-spacing: -0.6px; color: #F6D79A">{{ tierPct }} off your renewal</span>
+        <span aria-hidden="true" style="width: 70%; height: 1px; background: rgba(201, 164, 92, 0.6)"></span>
+        <span style="font-size: 14px; font-style: italic; color: #E9C98C">{{ crName }}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; padding: 0 2px"><span style="font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: -0.4px">{{ memN }} active members</span><span style="font-size: 14px; color: #5E5E5E">{{ memNext }}</span></div>
+      <div style="{{ crPoolS }}"><span style="display: flex; flex-direction: column"><span style="font-size: 12.5px; color: #6B6B6B">Live prize pool</span><span class="{{ tierPop }}" style="font-size: 22px; line-height: 28px; font-weight: 500; color: #8F1440">{{ poolLive }}</span></span><span style="text-align: right; font-size: 12px; line-height: 17px; color: #6B6B6B">{{ poolSplit }}</span></div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 2px 16px">
+        <sc-for list="{{ tiers }}" as="tr" hint-placeholder-count="4">
+          <div style="{{ tr.row }}"><span aria-hidden="true" style="{{ tr.dot }}"><svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="flex: 1; font-size: 15px">{{ tr.m }} members</span><span style="{{ tr.pS }}">{{ tr.p }} off</span></div>
+        </sc-for>
+      </div>
+      <p style="margin: 0 2px; font-size: 12.5px; line-height: 19px; color: #6B6B6B">Members count after 3 verified days. Highest tier applies once per renewal.</p>
+      <button type="button" onClick="{{ toBoard }}" class="c-tap" style="border-radius: 16px; background: #FFFFFF; border: none; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left; color: #111111">
+        <span aria-hidden="true" style="width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; background: #F8EBF0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8F1440" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20v-7h4v7M10 20V9h4v11M15.5 20v-4h4v4M3 20h18"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">Leaderboard &amp; live scores</span><span style="font-size: 12.5px; color: #6B6B6B">{{ leadLine }}</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M9.5 6.5L15 12l-5.5 5.5" fill="none" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button type="button" onClick="{{ shareLink }}" class="c-tap" style="height: 52px; border: none; border-radius: 26px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; font-weight: 400">Share invite link</button>
+      <button type="button" onClick="{{ shareWa }}" class="c-tap" style="height: 52px; border-radius: 26px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; font-size: 16px; font-weight: 400">Invite via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="{{ vCls }}" style="{{ vBoard }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 8px 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ toCreator }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="flex: 1; margin: 0; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.4px">Leaderboard</h1>
+    </div>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="border-radius: 20px; background: #0B0B0B; color: #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <span style="display: flex; justify-content: space-between; font-size: 12px; color: rgba(255, 255, 255, 0.65)"><span>{{ crName }} · Day 9 of {{ crDays }}</span><span>Group goal</span></span>
+        <span style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 28px; line-height: 32px; font-weight: 500">{{ grpPct }}</span><span style="font-size: 13px; color: rgba(255, 255, 255, 0.75)">{{ grpWalks }}</span></span>
+        <span aria-hidden="true" style="height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); overflow: hidden"><span style="{{ grpBar }}"></span></span>
+        <span style="font-size: 12.5px; color: #F6C453">{{ grpFore }}</span>
+        <span style="{{ bPoolS }}">{{ bPool }}</span>
+      </div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; letter-spacing: 1px; font-weight: 500; color: #8A8A8A">YOUR POSITION</span>
+        <span style="display: flex; align-items: center; gap: 12px"><span class="{{ youPop }}" style="font-size: 34px; line-height: 38px; font-weight: 500; color: #8F1440">#{{ youRank }}</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">{{ youPts }} pts · {{ youStreak }}-day streak</span><span style="font-size: 12.5px; line-height: 18px; color: #5E5E5E">{{ youGap }}</span></span></span>
+        <span style="font-size: 12.5px; line-height: 18px; color: #1E7A4C">{{ youFore }}</span>
+        <button type="button" onClick="{{ logWalk }}" class="c-tap" style="{{ logWalkS }}">{{ logWalkLbl }}</button>
+      </div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 4px 16px">
+        <sc-for list="{{ board }}" as="bd" hint-placeholder-count="6">
+          <div class="{{ bd.cls }}" style="{{ bd.row }}">
+            <span style="{{ bd.rankS }}">{{ bd.rank }}</span>
+            <span aria-hidden="true" style="{{ bd.av }}">{{ bd.ini }}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14.5px; line-height: 20px; font-weight: 400">{{ bd.name }}</span><span style="font-size: 11.5px; line-height: 16px; color: #8A8A8A">{{ bd.sub }}</span></span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums">{{ bd.pts }}</span><span style="{{ bd.moveS }}">{{ bd.move }}</span><span style="{{ bd.payS }}">{{ bd.pay }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 15px; font-weight: 500">How scores work</span>
+        <sc-for list="{{ rules }}" as="ru" hint-placeholder-count="4"><span style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 19px"><span style="color: #3D3D3D">{{ ru.k }}</span><span style="font-weight: 500; white-space: nowrap">{{ ru.v }}</span></span></sc-for>
+        <span style="font-size: 11.5px; line-height: 17px; color: #8A8A8A">Walks are verified from Apple Health or your watch. Ties go to the longer streak.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT -->
+  <div class="{{ vCls }}" style="{{ vEvent }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 8px 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ toHome }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="flex: 1; margin: 0; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.4px">Plan an event</h1>
+    </div>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+      <div style="position: relative; height: 190px; border-radius: 20px; overflow: hidden; background: #2A2A2A; color: #FFFFFF">
+        <img src="assets/3f68e453b39c03fa1f2af73225eab584.jpg" alt="" width="350" height="190" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+        <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 20%, rgba(0, 0, 0, 0.8) 100%)"></span>
+        <span style="position: absolute; left: 18px; right: 18px; bottom: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; letter-spacing: 1.4px; color: #F6C453">DIETURE FOR EVENTS</span><span style="font-size: 22px; line-height: 27px; font-weight: 500">Every plate sized to every guest</span><span style="font-size: 12.5px; line-height: 17px; color: rgba(255, 255, 255, 0.8)">Corporate days, weddings, retreats and team camps.</span></span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 2px"><span style="font-size: 17px; line-height: 23px; font-weight: 500">1. The event</span></div>
+      <div style="border-radius: 18px; background: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 14px">
+        <div class="x-scroll" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -14px; padding: 0 14px"><sc-for list="{{ evTypes }}" as="et" hint-placeholder-count="5"><button type="button" aria-pressed="{{ et.on }}" onClick="{{ et.pick }}" style="{{ et.style }}">{{ et.t }}</button></sc-for></div>
+        <div style="display: flex; align-items: center; justify-content: space-between"><span style="display: flex; flex-direction: column"><span style="font-size: 14px">Guests</span><span style="font-size: 11.5px; color: #8A8A8A">{{ evDisc }}</span></span><span style="display: flex; align-items: center; gap: 12px"><button type="button" aria-label="Fewer guests" onClick="{{ evMinus }}" class="c-tap" style="width: 36px; height: 36px; border-radius: 50%; border: 1.3px solid #CFCFCF; background: #FFFFFF; font-size: 18px; color: #111111">−</button><span style="min-width: 44px; text-align: center; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums">{{ evN }}</span><button type="button" aria-label="More guests" onClick="{{ evPlus }}" class="c-tap" style="width: 36px; height: 36px; border-radius: 50%; border: 1.3px solid #CFCFCF; background: #FFFFFF; font-size: 18px; color: #111111">+</button></span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #F0ECE7"><span style="font-size: 14px">Meals per guest</span><span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ evMeals }}" as="em" hint-placeholder-count="3"><button type="button" aria-pressed="{{ em.on }}" onClick="{{ em.pick }}" style="{{ em.style }}"><span>{{ em.t }}</span><span style="font-size: 11px; opacity: 0.75">{{ em.p }}</span></button></sc-for></span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #F0ECE7"><span style="font-size: 14px">Menu focus</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ evFocus }}" as="ef" hint-placeholder-count="4"><button type="button" aria-pressed="{{ ef.on }}" onClick="{{ ef.pick }}" style="{{ ef.style }}">{{ ef.t }}</button></sc-for></span></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid #F0ECE7; font-size: 14px"><span>Date</span><span style="color: #6B6B6B">Thu, 14 Jan · 12:30 PM</span></div>
+      </div>
+
+      <div style="border-radius: 20px; background: #0B0B0B; color: #FFFFFF; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+        <span style="display: flex; justify-content: space-between; align-items: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 12px; letter-spacing: 1.2px; color: rgba(255, 255, 255, 0.6)">ESTIMATED TOTAL</span><span class="{{ evPop }}" style="font-size: 34px; line-height: 40px; font-weight: 500; letter-spacing: -0.6px">{{ evTotal }}</span><span style="font-size: 12.5px; color: rgba(255, 255, 255, 0.7)">{{ evPer }}</span></span><span style="{{ evSaveS }}">{{ evSave }}</span></span>
+        <span style="font-size: 12px; letter-spacing: 1.2px; color: rgba(255, 255, 255, 0.6)">PER GUEST, ON AVERAGE</span>
+        <span style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ evMac }}" as="mc" hint-placeholder-count="4"><span style="border-radius: 12px; background: rgba(255, 255, 255, 0.07); padding: 10px 8px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500">{{ mc.v }}</span><span style="font-size: 11px; color: rgba(255, 255, 255, 0.6)">{{ mc.k }}</span></span></sc-for></span>
+        <span style="font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, 0.65)">{{ evTot }}</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 2px"><span style="font-size: 17px; line-height: 23px; font-weight: 500">2. Guest onboarding</span><span style="font-size: 12.5px; line-height: 18px; color: #6B6B6B">Each guest shares their goal, measurements, allergies, likes and dislikes. We size and adapt their plate.</span></div>
+      <div style="border-radius: 18px; background: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <span style="display: flex; justify-content: space-between; font-size: 13.5px"><span>{{ evDone }} of {{ evN }} guests completed</span><span style="color: #8F1440; font-weight: 500">{{ evDonePct }}</span></span>
+        <span aria-hidden="true" style="height: 6px; border-radius: 3px; background: #F0EBE5; overflow: hidden"><span style="{{ evDoneBar }}"></span></span>
+        <span style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><button type="button" onClick="{{ evShare }}" class="c-tap" style="height: 42px; border: none; border-radius: 21px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; font-weight: 500">Share guest form</button><button type="button" onClick="{{ evUpload }}" class="c-tap" style="height: 42px; border-radius: 21px; border: 1.3px solid #CFCFCF; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 500">Upload guest list</button></span>
+        <span style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #F0ECE7"><span style="font-size: 12px; letter-spacing: 1px; color: #8A8A8A">DIETARY NEEDS SO FAR</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ evDiet }}" as="dd" hint-placeholder-count="5"><span style="height: 30px; padding: 0 11px; border-radius: 15px; background: #F7F4F0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px"><b style="font-weight: 500">{{ dd.n }}</b>{{ dd.t }}</span></sc-for></span></span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 2px"><span style="font-size: 17px; line-height: 23px; font-weight: 500">3. Plates per guest</span><span style="font-size: 12.5px; line-height: 18px; color: #6B6B6B">Calories and macros sized to each person’s goal.</span></div>
+      <div style="border-radius: 18px; background: #FFFFFF; padding: 4px 14px">
+        <sc-for list="{{ evGuests }}" as="eg" hint-placeholder-count="5">
+          <div style="{{ eg.row }}">
+            <span aria-hidden="true" style="{{ eg.av }}">{{ eg.ini }}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 19px">{{ eg.name }} <span style="color: #8A8A8A; font-size: 12px">· {{ eg.goal }}</span></span><span style="font-size: 11.5px; line-height: 16px; color: #8A8A8A">{{ eg.note }}</span></span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 14.5px; font-weight: 500; font-variant-numeric: tabular-nums">{{ eg.kcal }}</span><span style="font-size: 11px; color: #8A8A8A">{{ eg.mac }}</span></span>
+          </div>
+        </sc-for>
+        <button type="button" onClick="{{ evAll }}" style="width: 100%; border: none; background: none; padding: 12px 0; border-top: 1px solid #F0ECE7; font-size: 13px; font-weight: 500; color: #8F1440">{{ evAllLbl }}</button>
+      </div>
+
+      <div style="border-radius: 18px; background: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 15px; font-weight: 500">Served, guaranteed, measured</span>
+        <sc-for list="{{ evPromise }}" as="ep" hint-placeholder-count="4"><span style="display: flex; gap: 10px; font-size: 13px; line-height: 19px; color: #3D3D3D"><span aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; border-radius: 50%; background: #F8EBF0; display: flex; align-items: center; justify-content: center"><svg width="9" height="7" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#8F1440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{ ep }}</span></sc-for>
+      </div>
+    </div>
+    <div style="flex-shrink: 0; padding: 8px 20px 12px"><button type="button" onClick="{{ evQuote }}" class="c-tap" style="{{ evQuoteS }}">{{ evQuoteLbl }}</button></div>
+  </div>
+
+  <!-- DEVICE SHEET -->
+  <div aria-hidden="{{ dvHidden }}" onClick="{{ devClose }}" class="c-fade" style="{{ dvScrim }}"></div>
+  <section aria-label="Add a device" class="c-sheet" style="{{ dvSheet }}">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #DDD6CE"></span>
+    <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Add a device</h2><span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #6B6B6B"><span aria-hidden="true" class="mp-pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #1E7A4C"></span>Searching nearby. Keep Bluetooth on and the device close.</span></div>
+    <div class="x-scroll" style="overflow-y: auto; max-height: 470px; display: flex; flex-direction: column; gap: 14px; margin: 0 -4px; padding: 0 4px">
+      <sc-for list="{{ devGroups }}" as="dg" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 11px; letter-spacing: 1px; font-weight: 600; color: #8A8A8A">{{ dg.label }}</span>
+          <sc-for list="{{ dg.items }}" as="dv" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #F0ECE7">
+              <span aria-hidden="true" style="{{ dv.badge }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ dv.icon }}"></path></svg></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14.5px; line-height: 20px; font-weight: 500">{{ dv.name }}</span><span style="font-size: 12px; line-height: 17px; color: #8A8A8A">{{ dv.sub }}</span></span>
+              <button type="button" onClick="{{ dv.pair }}" class="c-tap" style="{{ dv.btn }}"><svg class="c-spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="{{ dv.spinS }}"><path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5"></path></svg>{{ dv.lbl }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <button type="button" onClick="{{ devClose }}" class="c-tap" style="height: 50px; border: none; border-radius: 25px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 500">Done</button>
+  </section>
+
+  <!-- LOG SHEET -->
+  <div aria-hidden="{{ logHidden }}" onClick="{{ closeLog }}" class="c-fade" style="{{ logScrim }}"></div>
+  <section aria-label="Log weight" class="c-sheet" style="{{ logSheet }}">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #DDD6CE"></span>
+    <h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Log today’s weight</h2>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 20px; padding: 8px 0">
+      <button type="button" aria-label="Decrease" onClick="{{ logMinus }}" class="c-tap" style="width: 48px; height: 48px; border-radius: 50%; border: 1.3px solid #CFCFCF; background: #FFFFFF; font-size: 22px; color: #111111">−</button>
+      <span style="display: flex; align-items: baseline; gap: 6px; min-width: 130px; justify-content: center"><span style="font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -1px">{{ logVal }}</span><span style="font-size: 16px; color: #6B6B6B">kg</span></span>
+      <button type="button" aria-label="Increase" onClick="{{ logPlus }}" class="c-tap" style="width: 48px; height: 48px; border-radius: 50%; border: 1.3px solid #CFCFCF; background: #FFFFFF; font-size: 22px; color: #111111">+</button>
+    </div>
+    <button type="button" onClick="{{ logSave }}" class="c-tap" style="height: 50px; border: none; border-radius: 25px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 500">Save weight</button>
+  </section>
+
+  <!-- BOOK -->
+  <div class="{{ vCls }}" style="{{ vBook }}">
+    <div style="flex-shrink: 0; padding: 6px 20px 10px 14px; display: flex; align-items: center; gap: 8px">
+      <button type="button" aria-label="Back" onClick="{{ bookBack }}" style="width: 36px; height: 36px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <h1 style="margin: 0; font-size: 25px; line-height: 32px; font-weight: 600; letter-spacing: -0.4px">Book a dietitian</h1>
+    </div>
+    <div class="x-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+      <section aria-label="Your dietitian" style="border-radius: 16px; background: #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 16px">
+        <img src="assets/be0576a78a682044e74a4ade81a03e01.jpg" alt="Sara Hassan" width="96" height="96" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; flex-shrink: 0">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 21px; line-height: 27px; font-weight: 500">Sara Hassan</span><span style="font-size: 15px; line-height: 21px; color: #6B6B6B">Clinical dietitian</span><span style="font-size: 13px; line-height: 19px; color: #6B6B6B">English · Arabic</span></span>
+      </section>
+      <h2 style="margin: 6px 4px 0; font-size: 18px; line-height: 24px; font-weight: 500">What would you like help with?</h2>
+      <div role="group" aria-label="Topics" style="border-radius: 16px; background: #FFFFFF; padding: 4px; display: flex; flex-direction: column">
+        <sc-for list="{{ topics }}" as="tp" hint-placeholder-count="3">
+          <button type="button" role="checkbox" aria-checked="{{ tp.on }}" onClick="{{ tp.toggle }}" class="c-tap" style="{{ tp.row }}"><span aria-hidden="true" style="{{ tp.box }}"><svg width="12" height="10" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size: 15px; line-height: 20px; color: #111111">{{ tp.label }}</span></button>
+        </sc-for>
+      </div>
+      <div style="border-radius: 16px; background: #FFFFFF; padding: 12px 16px; display: flex; align-items: center; gap: 16px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 12px; background: #E7F3EC; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h11v10h-11zM14.5 10.5l6-3.5v10l-6-3.5"></path></svg></span><span style="display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 22px; font-weight: 500">Video consultation</span><span style="font-size: 14px; line-height: 20px; color: #6B6B6B">30 min · QAR 150</span></span></div>
+      <h2 style="margin: 6px 4px 0; font-size: 18px; line-height: 24px; font-weight: 500">Choose a time</h2>
+      <div style="border-radius: 16px; background: #FFFFFF; overflow: hidden">
+        <button type="button" aria-expanded="{{ dayOpenA }}" onClick="{{ dayToggle }}" style="width: 100%; height: 50px; border: none; background: none; padding: 0 16px; display: flex; align-items: center; gap: 14px; text-align: left; color: #111111"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4"></path></svg><span style="flex: 1; font-size: 15px">{{ dayLabel }}</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="{{ dayChev }}"><path d="M6.5 9.5L12 15l5.5-5.5" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="c-fade" style="{{ dayList }}">
+          <sc-for list="{{ days }}" as="dy" hint-placeholder-count="4">
+            <button type="button" onClick="{{ dy.pick }}" style="{{ dy.style }}">{{ dy.label }}<span style="{{ dy.tickS }}">✓</span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ slots }}" as="sl" hint-placeholder-count="3">
+          <button type="button" aria-pressed="{{ sl.on }}" onClick="{{ sl.pick }}" class="c-tap" style="{{ sl.style }}">{{ sl.t }}</button>
+        </sc-for>
+      </div>
+      <button type="button" role="checkbox" aria-checked="{{ shareOn }}" onClick="{{ shareToggle }}" class="c-tap" style="border-radius: 16px; background: #FFFFFF; border: none; padding: 14px 16px; display: flex; align-items: center; gap: 16px; text-align: left; color: #111111"><span aria-hidden="true" style="{{ shareBox }}"><svg width="12" height="10" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px">Share my meal preferences with Sara</span><span style="font-size: 12.5px; line-height: 17px; color: #8A8A8A">Optional</span></span></button>
+    </div>
+    <div style="flex-shrink: 0; padding: 8px 20px 12px">
+      <button type="button" onClick="{{ review }}" class="c-tap" style="{{ reviewS }}">Review booking</button>
+    </div>
+  </div>
+
+  <!-- REVIEW SHEET -->
+  <div aria-hidden="{{ shHidden }}" onClick="{{ closeSheet }}" class="c-fade" style="{{ scrimS }}"></div>
+  <section aria-label="Review booking" class="c-sheet" style="{{ sheetS }}">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #DDD6CE"></span>
+    <div style="{{ sumS }}">
+      <h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Review booking</h2>
+      <div style="display: flex; align-items: center; gap: 12px"><img src="assets/be0576a78a682044e74a4ade81a03e01.jpg" alt="" width="48" height="48" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; display: block"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">Sara Hassan</span><span style="font-size: 12.5px; color: #6B6B6B">Video consultation · 30 min</span></span></div>
+      <div style="border-radius: 14px; background: #F7F4F0; padding: 4px 14px">
+        <sc-for list="{{ sumRows }}" as="sr" hint-placeholder-count="4"><div style="{{ sr.s }}"><span style="color: #6B6B6B">{{ sr.k }}</span><span style="font-weight: 500; text-align: right">{{ sr.v }}</span></div></sc-for>
+      </div>
+      <button type="button" onClick="{{ confirm }}" class="c-tap" style="height: 50px; border: none; border-radius: 25px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 500">Confirm &amp; pay QAR 150</button>
+    </div>
+    <div class="c-fade" style="{{ okS }}">
+      <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #1E7A4C; display: flex; align-items: center; justify-content: center"><svg width="24" height="20" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">You’re booked with Sara</h2>
+      <span style="font-size: 13.5px; line-height: 20px; color: #6B6B6B">{{ okWhen }}. We’ll send the video link to your app 15 minutes before.</span>
+      <button type="button" onClick="{{ done }}" class="c-tap" style="align-self: stretch; margin-top: 8px; height: 50px; border: none; border-radius: 25px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 500">Done</button>
+    </div>
+  </section>
+  <div role="status" aria-live="polite" style="{{ toastS }}">{{ toast }}</div>
+
+  <nav aria-label="Main" class="tabbar" style="position: relative; z-index: 6; flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #D8DCE0; font-family: 'Poppins', system-ui, sans-serif">
+    <div style="height: 68px; box-sizing: border-box; padding: 11px 0 0 21px; display: flex; align-items: flex-start">
+      <a href="Home.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/home.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Dieture</span></a>
+      <a href="Shop.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/shop.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Shop</span></a>
+      <a href="MyMenu.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/menu.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">My Menu</span></a>
+      <a href="Support.dc.html" aria-current="page" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #000000"><img src="assets/nav/support-on.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 600">Support</span></a>
+      <a href="Address.dc.html" style="width: 70px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 1px; color: #9A9A9A"><img src="assets/nav/profile.svg" alt="" width="24" height="24" style="display: block"><span style="font-size: 12px; line-height: 1.2; font-weight: 400">Profile</span></a>
+    </div>
+    <div aria-hidden="true" style="height: 21px; position: relative"><span style="position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: rgba(132, 132, 132, 0.25)"></span></div>
+  </nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: 'home', from: 'home', dir: 1, note: null, swapped: null, extra: [], typing: false, draft: '', topics: { variety: true }, day: 0, dayOpen: false, slot: 2, share: false, sheet: null, booked: false, range: 1, w: [62.0, 62.3, 62.1, 62.6, 62.9, 63.1, 63.0, 63.4, 63.8, 63.7, 64.1, 64.4], syncing: false, lastSync: '6:42 AM', logOpen: false, logV: 64.4, wTick: 0, src: { health: true, scale: true, applewatch: true }, paired: ['health', 'scale', 'applewatch'], devSheet: false, pairing: null, evType: 0, evN: 40, evMeal: 0, evFocus: 0, evDone: 28, evAllOpen: false, evSent: false, evTk: 0,
+      crPrompt: '', crGen: false, crCat: null, mm: [], mTyping: false, crThink: false, crLen: 1, crVis: 'public', crWk: null, crOpt: false, crOpts: { photo: true }, crPub: false, crFee: 50, crPrize: 250, mem: 18, tierTk: 0, you: { d: 9, s: 4, g: 1 }, youTk: 0, youLogged: false,
+      chJoin: { corniche: true, burn: true }, chProg: { corniche: 8, burn: 62 }, chToday: false, chTab: 'disc', chGoal: 'all', chSel: 'corniche', chTk: 0, toastOn: false, toast: '' }; }
+  toastMsg(t) { var self = this; clearTimeout(this._t); this.setState({ toast: t, toastOn: true }); this._t = setTimeout(function () { self.setState({ toastOn: false }); }, 2200); }
+  mRun(txt) {
+    var self = this; (this._mt || []).forEach(clearTimeout); this._mt = [];
+    var T = function (fn, ms) { self._mt.push(setTimeout(fn, ms)); };
+    var q = 'Hi Nuwaid! What kind of challenge would you like to create? Tell me who it’s for and what you’d like to do.';
+    var base = [{ me: false, text: q }];
+    if (!txt) {
+      this.setState({ mm: [], mTyping: true, crGen: false });
+      T(function () { self.setState({ mTyping: false, mm: [{ me: false, text: q, typed: 0 }] }); var n = 0; var tick = function () { n = Math.min(q.length, n + 3); var mm = self.state.mm.slice(); mm[0] = { me: false, text: q, typed: n }; self.setState({ mm: mm }); if (n < q.length) T(tick, 22); }; T(tick, 30); }, 900);
+      return;
+    }
+    var reply = /run|10k|marathon/i.test(txt) ? 'Love it. I’ve built a training plan that ramps up each week, with a group run on Fridays.' : (/sugar|eat|food/i.test(txt) ? 'Great choice. Here’s a daily check-in plan with weekly swaps your friends can follow too.' : (/sleep/i.test(txt) ? 'Nice. Here’s a gentle plan with a wind-down reminder every night.' : 'Great idea! Here’s a plan with new routes each week and optional group sessions.'));
+    this.setState({ mm: base.concat([{ me: true, text: txt }]), mTyping: false, crGen: false, crPrompt: '' });
+    T(function () { self.setState({ mTyping: true }); }, 450);
+    T(function () { self.setState({ mTyping: false, mm: self.state.mm.concat([{ me: false, text: reply, typed: 0 }]) }); var n = 0; var tick = function () { n = Math.min(reply.length, n + 3); var mm = self.state.mm.slice(); mm[mm.length - 1] = { me: false, text: reply, typed: n }; self.setState({ mm: mm }); if (n < reply.length) T(tick, 22); else T(function () { self.setState({ crGen: true, crLastPrompt: txt }); }, 250); }; T(tick, 30); }, 1700);
+  }
+  go(v) { var cur = this.state.v, order = { home: 0, event: 1, prog: 1, chal: 1, create: 2, rev: 3, creator: 4, board: 5, chat: 2, book: 3 }; this.setState({ v: v, from: cur, dir: order[v] >= order[cur] ? 1 : -1, sheet: null }); if (v === 'chat') this.toBottom(); if (v === 'create' && cur === 'chal' && !(this.state.mm || []).length) this.mRun(); }
+  toBottom() { setTimeout(function () { try { var el = document.getElementById('c-thread'); if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); } catch (e) {} }, 60); }
+  say(text) { var self = this, ex = (this.state.extra || []).concat([{ me: true, text: text, time: '9:16 AM' }]); this.setState({ extra: ex, draft: '', typing: true }); this.toBottom();
+    var R = /dietitian|nutrition/i.test(text) ? 'Of course. You can book Sara, our clinical dietitian, right from here.' : (/thank/i.test(text) ? 'Anytime! I’m here if you need anything else.' : 'Got it. I’ll take care of that and update your menu.');
+    clearTimeout(this._r); this._r = setTimeout(function () { self.setState({ typing: false, extra: (self.state.extra || []).concat([{ me: false, text: R, time: '9:16 AM', link: /dietitian|nutrition/i.test(text) }]) }); self.toBottom(); }, 1400); }
+  progVals() {
+    var self = this, st = this.state;
+    {
+        var W = st.w, now = W[W.length - 1], N = [4, W.length, W.length][st.range], pts = W.slice(-N), lo = 61, hi = 69;
+        var px = function (i, n, w, x0) { return x0 + (n < 2 ? 0 : i * (w - x0 * 2) / (n - 1)); };
+        var py = function (val, h, pad) { return pad + (hi - val) / (hi - lo) * (h - pad * 2); };
+        var line = function (arr, w, h, pad, x0) { return arr.map(function (val, i) { return (i ? 'L' : 'M') + px(i, arr.length, w, x0).toFixed(1) + ' ' + py(val, h, pad).toFixed(1); }).join(' '); };
+        var area = function (arr, w, h, pad, x0) { return line(arr, w, h, pad, x0) + ' L' + px(arr.length - 1, arr.length, w, x0).toFixed(1) + ' ' + h + ' L' + x0 + ' ' + h + ' Z'; };
+        var gy = py(68, 150, 12).toFixed(1), left = Math.max(0, 68 - now);
+        var sp = W.slice(-8);
+        var tg = function (on) { return 'width: 44px; height: 26px; flex-shrink: 0; border: none; border-radius: 13px; padding: 3px; display: flex; transition: background-color 200ms ease; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#1E7A4C' : '#D6D0C9'); };
+        var WATCH = 'M8.5 6.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM9 6.5l.6-3h4.8l.6 3M9 17.5l.6 3h4.8l.6-3M12 10v2.5l1.5 1', BAND = 'M9 3.5h6v4.5H9zM9 16h6v4.5H9zM8 8h8v8H8zM10.5 12h3', APP = 'M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z', SC = 'M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5zM8.5 10a3.5 3.5 0 0 1 7 0';
+        var DEV = { health: ['Apple Health', 'Steps, sleep, heart rate', '#FF2D55', APP, 'Apps'], scale: ['Dieture Smart Scale', 'Weight & body composition', '#111111', SC, 'Smart scales'], applewatch: ['Apple Watch Series 10', 'Workouts, heart rate, rings', '#1C1C1E', WATCH, 'Smartwatches'], galaxy: ['Galaxy Watch 7', 'Steps, sleep, body composition', '#1F4E9A', WATCH, 'Smartwatches'], garmin: ['Garmin Venu 3', 'Runs, GPS routes, recovery', '#0A7ABF', WATCH, 'Smartwatches'], fitbit: ['Fitbit Charge 6', 'Steps, heart rate, sleep', '#00A3AD', BAND, 'Fitness bands'], xiaomi: ['Xiaomi Smart Band 9', 'Steps, sleep, SpO₂', '#FF6900', BAND, 'Fitness bands'], whoop: ['WHOOP 4.0', 'Strain, recovery, sleep', '#3A3A3A', BAND, 'Fitness bands'], amazfit: ['Amazfit Bip 5 mini', 'Steps, heart rate, GPS', '#E0445B', WATCH, 'Mini watches'], kids: ['Fitbit Ace LTE', 'Kids’ activity for family challenges', '#7A5AF8', WATCH, 'Mini watches'], google: ['Google Fit', 'Steps & workouts', '#4285F4', APP, 'Apps'] };
+        var paired = st.paired || ['health', 'scale', 'applewatch'];
+        var SRC = paired.map(function (k) { return [k, DEV[k][0], DEV[k][1], DEV[k][2]]; });
+        return {
+          wNow: now.toFixed(1), wDelta: (now - 62 >= 0 ? '+' : '') + (now - 62).toFixed(1) + ' kg', wPop: st.wTick ? (st.wTick % 2 ? 'c-pop-a' : 'c-pop-b') : '',
+          goalLeft: left ? left.toFixed(1) + ' kg to goal' : 'Goal reached',
+          goalBar: 'display: block; height: 100%; border-radius: 3px; background: #1E7A4C; transition: width 500ms ease; width: ' + Math.min(100, Math.round((now - 62) / 6 * 100)) + '%',
+          sparkLine: line(sp, 150, 56, 6, 4), sparkArea: area(sp, 150, 56, 6, 4), sparkX: px(sp.length - 1, sp.length, 150, 4).toFixed(1), sparkY: py(now, 56, 6).toFixed(1),
+          syncLine: (st.src.scale ? 'Synced from smart scale · ' : 'Logged manually · ') + st.lastSync,
+          ranges: ['1M', '3M', 'All'].map(function (r, i) { var on = i === st.range; return { label: r, on: on ? 'true' : 'false', pick: function () { self.setState({ range: i }); }, style: 'height: 28px; padding: 0 11px; border: none; border-radius: 9px; font-size: 12px; font-weight: 500; transition: background-color 160ms ease; background: ' + (on ? '#FFFFFF' : 'transparent') + '; color: ' + (on ? '#111111' : '#6B6B6B') + '; box-shadow: ' + (on ? '0 1px 3px rgba(0, 0, 0, 0.08)' : 'none') }; }),
+          chartLine: line(pts, 310, 150, 12, 6), chartArea: area(pts, 310, 150, 12, 6), chartX: px(pts.length - 1, pts.length, 310, 6).toFixed(1), chartY: py(now, 150, 12).toFixed(1),
+          goalPath: 'M0 ' + gy + 'H310', goalTy: (gy - 5).toFixed(1), chartAria: 'Weight trend, now ' + now.toFixed(1) + ' kg',
+          chartLbls: [['24 Nov', '1 Dec', '8 Dec', 'Today'], ['1 Nov', '15 Nov', '1 Dec', 'Today'], ['1 Nov', '15 Nov', '1 Dec', 'Today']][st.range],
+          scaleSub: st.syncing ? 'Syncing…' : (st.src.scale ? 'Connected · last sync ' + st.lastSync : 'Not connected'), scaleSubS: 'font-size: 12px; line-height: 17px; color: ' + (st.src.scale ? '#1E7A4C' : '#8A8A8A'),
+          syncLbl: st.syncing ? 'Syncing' : 'Sync now', syncSpin: st.syncing ? 'c-spin' : '',
+          syncBtn: 'flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 17px; border: 1.3px solid #CFCFCF; background: #FFFFFF; color: #111111; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; opacity: ' + (st.src.scale ? 1 : 0.45),
+          syncNow: function () { if (self.state.syncing || !self.state.src.scale) return; self.setState({ syncing: true }); setTimeout(function () { var w = self.state.w.slice(), nv = Math.round((w[w.length - 1] + 0.2) * 10) / 10; w.push(nv); self.setState({ syncing: false, w: w, lastSync: 'just now', wTick: (self.state.wTick || 0) + 1, logV: nv }); self.toastMsg('New reading: ' + nv.toFixed(1) + ' kg'); }, 1600); },
+          body: [['Body fat', '18.4%', '-0.6'], ['Muscle', '31.2kg', '+0.9'], ['Water', '57%', '+1'], ['BMI', (now / (1.72 * 1.72)).toFixed(1), '']].map(function (b) { return { k: b[0], v: b[1], d: b[2] ? b[2] + ' · 30d' : 'Healthy', dS: 'font-size: 10px; line-height: 13px; color: #1E7A4C' }; }),
+          health: [['Steps', '7,840', '', '10,000 goal', 78, '#1E7A4C', 'M8 4.5c1.5 0 2.5 1.4 2.5 3.6 0 2-1 3.4-2.5 3.4S5.5 10 5.5 8.1C5.5 6 6.5 4.5 8 4.5zM16 9c1.5 0 2.5 1.4 2.5 3.6 0 2-1 3.4-2.5 3.4s-2.5-1.5-2.5-3.4C13.5 10.5 14.5 9 16 9zM6.5 14.5h3v3a1.5 1.5 0 0 1-3 0zM14.5 19h3v.5a1.5 1.5 0 0 1-3 0z'], ['Sleep', '7h 20m', '', '8h goal', 92, '#5B5BD6', 'M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z'], ['Water', '1.8', 'L', '2.5 L goal', 72, '#1F7AE0', 'M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z'], ['Resting HR', '62', 'bpm', 'Normal range', 60, '#E0445B', 'M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z']].map(function (h) { return { k: h[0], v: h[1], u: h[2], goal: h[3], c: h[5], icon: h[6], bar: 'display: block; height: 100%; border-radius: 3px; width: ' + h[4] + '%; background: ' + h[5] }; }),
+          sources: SRC.map(function (x, i) { var on = !!st.src[x[0]]; return { name: x[1], sub: on ? x[2] + ' · syncing' : x[2], ini: x[1].charAt(0), on: on ? 'true' : 'false', aria: x[1] + (on ? ' connected' : ' not connected'), sw: tg(on), knob: 'width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2)',
+            badge: 'width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #FFFFFF; background: ' + x[3],
+            row: 'display: flex; align-items: center; gap: 12px; padding: 12px 0' + (i ? '; border-top: 1px solid #F0ECE7' : ''),
+            toggle: function () { var m = Object.assign({}, self.state.src); m[x[0]] = !m[x[0]]; self.setState({ src: m }); self.toastMsg(x[1] + (m[x[0]] ? ' connected' : ' disconnected')); } }; }),
+          devOpen: function () { self.setState({ devSheet: true }); }, devClose: function () { self.setState({ devSheet: false }); },
+          dvHidden: st.devSheet ? 'false' : 'true', dvScrim: st.devSheet ? 'position: absolute; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.42)' : 'display: none',
+          dvSheet: st.devSheet ? 'position: absolute; left: 0; right: 0; bottom: 0; z-index: 31; background: #FFFFFF; border-radius: 26px 26px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12)' : 'display: none',
+          devGroups: ['Smartwatches', 'Fitness bands', 'Mini watches', 'Smart scales', 'Apps'].map(function (g) { return { label: g.toUpperCase(), items: Object.keys(DEV).filter(function (k) { return DEV[k][4] === g; }).map(function (k) { var d = DEV[k], on = paired.indexOf(k) >= 0, busy = st.pairing === k;
+            return { name: d[0], sub: d[1], icon: d[3], badge: 'width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: ' + d[2],
+              lbl: on ? 'Connected' : (busy ? 'Pairing' : 'Connect'), spinS: busy ? 'display: block' : 'display: none',
+              btn: 'flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 17px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; ' + (on ? 'border: none; background: #E7F3EC; color: #155C38' : (busy ? 'border: 1.3px solid #E3C3D0; background: #F8EBF0; color: #8F1440' : 'border: 1.3px solid #CFCFCF; background: #FFFFFF; color: #111111')),
+              pair: function () { if (on || self.state.pairing) return; self.setState({ pairing: k }); setTimeout(function () { var p = (self.state.paired || []).concat([k]), sr = Object.assign({}, self.state.src); sr[k] = true; self.setState({ paired: p, src: sr, pairing: null }); self.toastMsg(d[0] + ' connected'); }, 1500); } }; }) }; }),
+          openLog: function () { self.setState({ logOpen: true, logV: self.state.w[self.state.w.length - 1] }); }, closeLog: function () { self.setState({ logOpen: false }); },
+          logHidden: st.logOpen ? 'false' : 'true', logScrim: st.logOpen ? 'position: absolute; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.42)' : 'display: none',
+          logSheet: st.logOpen ? 'position: absolute; left: 0; right: 0; bottom: 0; z-index: 31; background: #FFFFFF; border-radius: 26px 26px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12)' : 'display: none',
+          logVal: Number(st.logV).toFixed(1), logMinus: function () { self.setState({ logV: Math.round((self.state.logV - 0.1) * 10) / 10 }); }, logPlus: function () { self.setState({ logV: Math.round((self.state.logV + 0.1) * 10) / 10 }); },
+          logSave: function () { var w = self.state.w.slice(); w.push(self.state.logV); self.setState({ w: w, logOpen: false, lastSync: 'just now', wTick: (self.state.wTick || 0) + 1 }); self.toastMsg('Weight saved'); }
+        };
+      }
+  }
+  evVals() {
+    var self = this, st = this.state, n = st.evN;
+    var TYPES = ['Corporate day', 'Wedding', 'Retreat', 'Sports team', 'Family gathering'];
+    var MEALS = [['Lunch', 55, 620], ['Lunch + snack', 72, 850], ['Full day', 125, 1650]];
+    var FOCUS = [['Balanced', 0, [0.3, 0.45, 0.25]], ['High protein', 8, [0.4, 0.35, 0.25]], ['Low carb', 6, [0.35, 0.2, 0.45]], ['Plant-based', 0, [0.22, 0.53, 0.25]]];
+    var ml = MEALS[st.evMeal], fc = FOCUS[st.evFocus], per = ml[1] + fc[1], disc = n >= 100 ? 0.2 : (n >= 50 ? 0.15 : (n >= 20 ? 0.1 : 0));
+    var gross = per * n, total = Math.round(gross * (1 - disc)), kcal = ml[2], P = Math.round(kcal * fc[2][0] / 4), C = Math.round(kcal * fc[2][1] / 4), F = Math.round(kcal * fc[2][2] / 9);
+    var pill = function (on) { return 'flex-shrink: 0; white-space: nowrap; height: 34px; padding: 0 13px; border-radius: 17px; font-size: 13px; font-weight: 400; border: 1px solid ' + (on ? '#8F1440' : '#DDD6CE') + '; background: ' + (on ? '#F8EBF0' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111'); };
+    var bump = function (u) { u.evTk = (self.state.evTk || 0) + 1; self.setState(u); };
+    var done = Math.min(st.evDone, n), q = function (x) { return 'QAR ' + Math.round(x).toLocaleString('en-US'); };
+    var G = [['Aisha', 'Lose weight', 0.82, 'No nuts · dislikes mushrooms', '#8F1440'], ['Omar', 'Gain muscle', 1.28, 'Extra protein · loves spicy', '#1F7AE0'], ['Fatima', 'Maintain', 1.0, 'Gluten-free', '#C2410C'], ['Hamad', 'Diabetic-friendly', 0.9, 'Low GI carbs · no added sugar', '#1E7A4C'], ['Sara', 'Plant-based', 0.95, 'Vegan · dairy-free', '#5B5BD6'], ['Yousef', 'Athlete', 1.35, 'High carb before match', '#111111'], ['Noor', 'Pregnancy', 1.1, 'No raw fish · extra iron', '#E0445B']];
+    var shown = st.evAllOpen ? G : G.slice(0, 4);
+    return {
+      toEvent: function () { self.go('event'); },
+      evTypes: TYPES.map(function (t, i) { var on = st.evType === i; return { t: t, on: on ? 'true' : 'false', pick: function () { self.setState({ evType: i }); }, style: pill(on) }; }),
+      evN: n, evMinus: function () { bump({ evN: Math.max(5, self.state.evN - 5) }); }, evPlus: function () { bump({ evN: Math.min(500, self.state.evN + 5) }); },
+      evDisc: disc ? Math.round(disc * 100) + '% bulk saving applied' : 'Bulk savings from 20 guests',
+      evMeals: MEALS.map(function (m, i) { var on = st.evMeal === i; return { t: m[0], p: 'QAR ' + m[1] + ' / head', on: on ? 'true' : 'false', pick: function () { bump({ evMeal: i }); }, style: 'height: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12.5px; font-weight: 400; border: 1px solid ' + (on ? '#8F1440' : '#DDD6CE') + '; background: ' + (on ? '#F8EBF0' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111') }; }),
+      evFocus: FOCUS.map(function (f, i) { var on = st.evFocus === i; return { t: f[0], on: on ? 'true' : 'false', pick: function () { bump({ evFocus: i }); }, style: pill(on) }; }),
+      evTotal: q(total), evPer: q(total / n) + ' per guest · ' + n + ' guests', evPop: st.evTk ? (st.evTk % 2 ? 'c-pop-a' : 'c-pop-b') : '',
+      evSave: 'You save ' + q(gross - total), evSaveS: disc ? 'height: 26px; padding: 0 10px; border-radius: 13px; background: #F6C453; color: #3A2600; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 500; white-space: nowrap' : 'display: none',
+      evMac: [[kcal.toLocaleString('en-US'), 'kcal'], [P + 'g', 'protein'], [C + 'g', 'carbs'], [F + 'g', 'fat']].map(function (x) { return { v: x[0], k: x[1] }; }),
+      evTot: 'Whole event: ' + (kcal * n).toLocaleString('en-US') + ' kcal · ' + (P * n / 1000).toFixed(1) + ' kg protein. Each plate is adjusted ±35% to the guest’s goal.',
+      evDone: done, evDonePct: Math.round(done / n * 100) + '%', evDoneBar: 'display: block; height: 100%; border-radius: 3px; background: #8F1440; transition: width 500ms ease; width: ' + Math.round(done / n * 100) + '%',
+      evShare: function () { self.toastMsg('Guest form link copied'); setTimeout(function () { self.setState({ evDone: Math.min(self.state.evN, self.state.evDone + 6) }); self.toastMsg('6 more guests completed their form'); }, 1500); },
+      evUpload: function () { self.toastMsg('Guest list imported · invites sent'); },
+      evDiet: [[Math.round(done * 0.18), 'vegetarian'], [Math.round(done * 0.11), 'gluten-free'], [Math.round(done * 0.07), 'nut allergy'], [Math.round(done * 0.09), 'dairy-free'], [Math.round(done * 0.07), 'diabetic-friendly']].map(function (d) { return { n: d[0], t: d[1] }; }),
+      evGuests: shown.map(function (g, i) { var k = Math.round(kcal * g[2] / 10) * 10; return { name: g[0], goal: g[1], note: g[3], ini: g[0].charAt(0), kcal: k.toLocaleString('en-US') + ' kcal', mac: Math.round(k * fc[2][0] / 4) + 'P · ' + Math.round(k * fc[2][1] / 4) + 'C · ' + Math.round(k * fc[2][2] / 9) + 'F',
+        av: 'width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #FFFFFF; background: ' + g[4],
+        row: 'display: flex; align-items: center; gap: 12px; padding: 11px 0' + (i ? '; border-top: 1px solid #F0ECE7' : '') }; }),
+      evAll: function () { self.setState({ evAllOpen: !self.state.evAllOpen }); }, evAllLbl: st.evAllOpen ? 'Show less' : 'See all ' + done + ' guest plates',
+      evPromise: ['Every plate labelled with the guest’s name, calories and macros', 'Allergies separated and checked twice before packing', 'Served hot at your venue by our event team', 'Post-event report: what was served, eaten and each guest’s totals'],
+      evQuote: function () { if (self.state.evSent) return; self.setState({ evSent: true }); self.toastMsg('Request sent · Hamad, your event manager, will call within 2 hours'); },
+      evQuoteLbl: st.evSent ? 'Quote requested ✓' : 'Request quote · ' + q(total),
+      evQuoteS: 'width: 100%; height: 52px; border-radius: 26px; font-size: 15.5px; font-weight: 500; ' + (st.evSent ? 'border: 1.3px solid #E3C3D0; background: #F8EBF0; color: #8F1440' : 'border: none; background: #0B0B0B; color: #FFFFFF')
+    };
+  }
+  creVals() {
+    var self = this, st = this.state;
+    var LEN = [10, 20, 30], days = LEN[st.crLen], per = Math.round(100 / days * 10) / 10;
+    var CATS = [['walk', 'Walking', 'M13 4.5a1.5 1.5 0 1 0 0 .1M10 21l1.5-6.5 3 3V21M9 11l2.5-3 3 1.5 1.5 3 2.5.5M11.5 8L9.5 14', 'A morning walking group in Doha.'], ['run', 'Running', 'M13.5 4.5a1.8 1.8 0 1 0 0 .1M9 21l2.5-6 3 2.5V21M7 11.5l3-3.5 3.5 1.5 2 3 3 .5', 'A sunrise run club training for a 10K.'], ['steps', 'Steps', 'M8 4.5c1.5 0 2.5 1.4 2.5 3.6 0 2-1 3.4-2.5 3.4S5.5 10 5.5 8.1C5.5 6 6.5 4.5 8 4.5zM16 9c1.5 0 2.5 1.4 2.5 3.6 0 2-1 3.4-2.5 3.4s-2.5-1.5-2.5-3.4C13.5 10.5 14.5 9 16 9z', 'A 10,000 steps a day battle with my office.'], ['cycle', 'Cycling', 'M6 17.5a3.5 3.5 0 1 0 0-.1M18 17.5a3.5 3.5 0 1 0 0-.1M6 17.5l4-8h5l3 8M10 9.5L8.5 6H6', 'Weekend cycling at Al Bidda Park.'], ['food', 'Eat clean', 'M4 11.5h16a8 8 0 0 1-16 0zM9 7.5c0-1.2 1-1.2 1-2.4M12 7.5c0-1.2 1-1.2 1-2.4M15 7.5c0-1.2 1-1.2 1-2.4', '30 days sugar-free with my friends.'], ['strength', 'Strength', 'M6.5 8v8M17.5 8v8M4 10v4M20 10v4M6.5 12h11', 'Three strength sessions a week to build muscle.'], ['family', 'Family', 'M8 8.5a2.5 2.5 0 1 0 0-.1M16 9.5a2 2 0 1 0 0-.1M3.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M12.5 19c0-2.5 1.5-4 3.5-4s3.5 1.5 3.5 4', 'Active weekends with the whole family.'], ['mind', 'Sleep & calm', 'M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z', '8 hours of sleep every night for 3 weeks.']];
+    var name = (function (p) { p = p || ''; p = (p || '').toLowerCase(); if (/walk|corniche|morning/.test(p)) return 'Corniche mornings'; if (/run|marathon|5k|10k/.test(p)) return 'Doha run club'; if (/sugar|sweet/.test(p)) return 'Sugar-free squad'; if (/family|kids/.test(p)) return 'Family active weeks'; if (/step/.test(p)) return 'Step it up'; return 'My Doha challenge'; })(st.crLastPrompt || 'walk');
+    var gen = function (txt) { self.mRun(txt || self.state.crPrompt); };
+    var box = function (on) { return 'width: 22px; height: 22px; flex-shrink: 0; box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 1.6px solid ' + (on ? '#8F1440' : '#9A9A9A') + '; background: ' + (on ? '#8F1440' : '#FFFFFF'); };
+    var WK = [['Week 1', 'Pick a route', 'Choose a favourite 3–5 km stretch and walk it daily.'], ['Week 2', 'Try a new route', 'Explore Aspire Park, MIA Park or Katara beach.'], ['Week 3', 'Invite a friend', 'Bring one friend along. Both earn a group-walk bonus.'], ['Week 4', 'Lead a walk', 'Host a sunrise group walk for the whole challenge.']];
+    var OPT = [['photo', 'Daily photo check-in at your route'], ['hydrate', 'Drink 2 L of water on walk days'], ['sunrise', 'Bonus for walks before 7:00 AM']];
+    // members & tiers
+    var TIERS = [[5, '5%'], [15, '10%'], [25, '15%'], [50, '20%']], m = st.mem, cur = TIERS.filter(function (t) { return m >= t[0]; }).pop(), nxt = TIERS.filter(function (t) { return m < t[0]; })[0];
+    // leaderboard
+    var chip = function (on) { return 'height: 36px; padding: 0 4px; border-radius: 15px; font-size: 12px; font-weight: 400; white-space: nowrap; border: 1px solid ' + (on ? '#8F1440' : '#DDD6CE') + '; background: ' + (on ? '#F8EBF0' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111'); };
+    var pool = function (n) { return Math.round(st.crFee * n * 0.85 + st.crPrize); };
+    var you = st.you, score = function (d, sk, g) { return d * 50 + sk * 10 + g * 30; };
+    var P = [['Layla', 'L', 11, 6, 2, '#8F1440'], ['Ahmed', 'A', 10, 3, 2, '#1F7AE0'], ['Fatima', 'F', 9, 5, 1, '#C2410C'], ['Omar', 'O', 8, 2, 1, '#1E7A4C'], ['Noor', 'N', 7, 7, 0, '#5B5BD6']];
+    var rows = P.map(function (p) { return { name: p[0], ini: p[1], d: p[2], s: p[3], g: p[4], c: p[5], me: false }; }).concat([{ name: 'You (Nuwaid)', ini: 'N', d: you.d, s: you.s, g: you.g, c: '#111111', me: true }]);
+    rows.forEach(function (r) { r.pts = score(r.d, r.s, r.g); });
+    rows.sort(function (a, b) { return b.pts - a.pts || b.s - a.s; });
+    var yi = rows.findIndex(function (r) { return r.me; }), yr = rows[yi], ahead = yi > 0 ? rows[yi - 1] : null;
+    var prevRank = this._prevRank || yi + 1; if (this._lastYouTk !== st.youTk) { this._moved = prevRank - (yi + 1); this._prevRank = yi + 1; this._lastYouTk = st.youTk; }
+    var totalWalks = rows.reduce(function (a, r) { return a + r.d; }, 0) + (st.mem - rows.length) * 6, goal = st.mem * days, gp = Math.round(totalWalks / goal * 100);
+    var walksNeed = ahead ? Math.ceil((ahead.pts - yr.pts + 1) / 60) : 0;
+    var dayLeft = days - you.d, fin = new Date(2026, 11, 22 + dayLeft);
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WDN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    return {
+      feeOpts: [0, 25, 50, 100].map(function (v) { var on = st.crFee === v; return { t: v ? 'QAR ' + v : 'Free', on: on ? 'true' : 'false', pick: function () { self.setState({ crFee: v }); }, style: chip(on) }; }),
+      prizeOpts: [0, 100, 250, 500].map(function (v) { var on = st.crPrize === v; return { t: v ? 'QAR ' + v : 'None', on: on ? 'true' : 'false', pick: function () { self.setState({ crPrize: v }); }, style: chip(on) }; }),
+      poolEst: pool(25) ? 'QAR ' + pool(25).toLocaleString('en-US') : 'Rewards only',
+      poolNote: st.crFee ? '85% of fees go to the pool, 15% covers verification and payouts. Split 50% / 30% / 20% for the top 3.' + (st.crPrize ? ' Includes your QAR ' + st.crPrize + '.' : '') : (st.crPrize ? 'Free to join. Your QAR ' + st.crPrize + ' prize is split 50% / 30% / 20% for the top 3.' : 'Free to join. Members still earn 20% off breakfast.'),
+      revMoney: [['Joining fee', st.crFee ? 'QAR ' + st.crFee : 'Free'], ['Your prize', st.crPrize ? 'QAR ' + st.crPrize : 'None'], ['Prize split', pool(1) ? '1st 50% · 2nd 30% · 3rd 20%' : '—'], ['Pool now', pool(m) ? 'QAR ' + pool(m).toLocaleString('en-US') : 'Rewards only']].map(function (r, i) { return { k: r[0], v: r[1], s: 'display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 13.5px' + (i ? '; border-top: 1px solid #F0ECE7' : '') }; }),
+      crPoolS: pool(m) ? 'border-radius: 16px; background: #FFFFFF; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px' : 'display: none',
+      poolLive: 'QAR ' + pool(m).toLocaleString('en-US'), poolSplit: '1st QAR ' + Math.round(pool(m) * 0.5) + '<br>'.replace('<br>', ' · ') + '2nd ' + Math.round(pool(m) * 0.3) + ' · 3rd ' + Math.round(pool(m) * 0.2),
+      bPool: 'Prize pool QAR ' + pool(m).toLocaleString('en-US') + ' · grows with every member', bPoolS: pool(m) ? 'font-size: 12.5px; color: rgba(255, 255, 255, 0.8)' : 'display: none',
+      crBack: function () { self.go('chal'); }, toCreate: function () { self.go('create'); }, toCreator: function () { self.go('creator'); }, toBoard: function () { self.go('board'); },
+      toChalTab: function () { self.setState({ chTab: 'active' }); self.go('chal'); },
+      crPrompt: st.crPrompt, crInput: function (e) { self.setState({ crPrompt: e.target.value }); }, crKey: function (e) { if (e.key === 'Enter') gen(); }, crSend: function () { gen(); },
+      crCats: CATS.map(function (c) { var on = st.crCat === c[0]; return { t: c[1], icon: c[2], on: on ? 'true' : 'false', pick: function () { self.setState({ crCat: c[0], crPrompt: c[3] }); gen(c[3]); },
+        style: 'flex-shrink: 0; white-space: nowrap; height: 38px; padding: 0 14px 0 12px; border-radius: 19px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 400; border: 1px solid ' + (on ? '#8F1440' : '#DDD6CE') + '; background: ' + (on ? '#F8EBF0' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111') }; }),
+      mMsgs: (st.mm || []).map(function (m) { return { text: m.typed !== undefined ? m.text.slice(0, m.typed) : m.text,
+        row: 'display: flex; justify-content: ' + (m.me ? 'flex-end' : 'flex-start'),
+        bubble: 'max-width: 84%; box-sizing: border-box; padding: 10px 14px; font-size: 14px; line-height: 20px; font-weight: 400; ' + (m.me ? 'border-radius: 16px 16px 4px 16px; background: #0B0B0B; color: #FFFFFF' : 'border-radius: 16px 16px 16px 4px; background: #FFFFFF; color: #111111'),
+        caret: m.typed !== undefined && m.typed < m.text.length ? 'display: inline-block; width: 2px; height: 14px; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: c-dot 0.9s steps(1) infinite' : 'display: none' }; }),
+      mTyping: st.mTyping ? 'align-self: flex-start; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; display: flex; gap: 4px' : 'display: none',
+      mStatus: st.mTyping ? 'typing…' : 'Your personal host · online',
+      catWrap: (st.mm || []).length >= 1 ? 'display: flex; flex-direction: column; gap: 8px' : 'display: none',
+      crThinking: false ? 'display: flex; align-items: center; gap: 5px; padding: 4px 6px; font-size: 13px; color: #8F1440' : 'display: none',
+      crPlanS: st.crGen ? 'display: flex; flex-direction: column; gap: 14px' : 'display: none',
+      crName: name, crDays: days, crPer: per,
+      crLens: LEN.map(function (n, i) { var on = i === st.crLen; return { t: n + ' days', on: on ? 'true' : 'false', pick: function () { self.setState({ crLen: i }); }, style: 'height: 30px; padding: 0 11px; border-radius: 15px; font-size: 12px; font-weight: 400; border: 1px solid ' + (on ? '#8F1440' : '#DDD6CE') + '; background: ' + (on ? '#F8EBF0' : '#FFFFFF') + '; color: ' + (on ? '#8F1440' : '#111111') }; }),
+      crVis: [['public', 'Public', 'Anyone can join'], ['private', 'Private', 'Invite only']].map(function (v) { var on = st.crVis === v[0]; return { t: v[1], s: v[2], on: on ? 'true' : 'false', pick: function () { self.setState({ crVis: v[0] }); },
+        style: 'height: 58px; border-radius: 29px; padding: 0 16px; display: flex; align-items: center; gap: 12px; color: #111111; border: 1.3px solid ' + (on ? '#8F1440' : '#D6CFC7') + '; background: ' + (on ? '#FBF3F6' : '#FFFFFF'),
+        dot: 'width: 22px; height: 22px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid ' + (on ? '#8F1440' : '#9A9A9A') + '; display: flex; align-items: center; justify-content: center', core: on ? 'width: 10px; height: 10px; border-radius: 50%; background: #8F1440' : 'display: none' }; }),
+      crVisT: st.crVis === 'public' ? 'Public' : 'Private',
+      crReview: function () { if (!st.crGen) { if ((self.state.crPrompt || '').trim()) gen(); else self.toastMsg('Tell Mariam about your challenge first'); return; } self.go('rev'); }, crReviewLbl: st.crGen ? 'Review challenge' : 'Create my plan',
+      crReviewS: 'width: 100%; height: 52px; border: none; border-radius: 26px; background: #0B0B0B; color: #FFFFFF; font-size: 16px; font-weight: 400',
+      crWeeks: WK.map(function (w, i) { var o = st.crWk === i; return { w: w[0], t: w[1], d: w[2], open: o ? 'true' : 'false', toggle: function () { self.setState({ crWk: o ? null : i }); },
+        dS: o ? 'margin-top: 2px; font-size: 12.5px; line-height: 18px; color: #6B6B6B' : 'display: none', chev: 'flex-shrink: 0; transition: transform 200ms ease; transform: rotate(' + (o ? 90 : 0) + 'deg)',
+        row: 'width: 100%; border: none; background: none; padding: 13px 0; display: flex; align-items: center; gap: 8px; color: #111111' + (i ? '; border-top: 1px solid #F0ECE7' : '') }; }),
+      optOpenA: st.crOpt ? 'true' : 'false', optToggle: function () { self.setState({ crOpt: !self.state.crOpt }); }, optChev: 'transition: transform 200ms ease; transform: rotate(' + (st.crOpt ? 180 : 0) + 'deg)',
+      optList: st.crOpt ? 'display: flex; flex-direction: column; margin-top: -6px' : 'display: none',
+      crOpts: OPT.map(function (o) { var on = !!st.crOpts[o[0]]; return { t: o[1], on: on ? 'true' : 'false', box: box(on), toggle: function () { var m = Object.assign({}, self.state.crOpts); m[o[0]] = !m[o[0]]; self.setState({ crOpts: m }); } }; }),
+      crPublish: function () { self.setState({ crPub: true }); self.go('creator'); self.toastMsg('Published! Share it to start earning'); },
+      tierPct: cur ? cur[1] : '0%', tierPop: st.tierTk ? (st.tierTk % 2 ? 'c-pop-a' : 'c-pop-b') : '',
+      memN: m, memNext: nxt ? (nxt[0] - m) + ' more to reach ' + nxt[1] + ' off' : 'Top tier reached',
+      tiers: TIERS.map(function (t, i) { var on = m >= t[0]; return { m: t[0], p: t[1], row: 'display: flex; align-items: center; gap: 14px; padding: 13px 0' + (i ? '; border-top: 1px solid #F0ECE7' : ''),
+        dot: 'width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #1E7A4C; border: none' : 'border: 1.6px solid #9A9A9A; background: #FFFFFF'),
+        pS: 'font-size: 16px; font-weight: 500; color: ' + (on ? '#1E7A4C' : '#111111') }; }),
+      shareLink: function () { self.toastMsg('Invite link copied'); setTimeout(function () { var n = self.state.mem + 3; var crossed = TIERS.some(function (t) { return self.state.mem < t[0] && n >= t[0]; }); self.setState({ mem: n, tierTk: crossed ? (self.state.tierTk || 0) + 1 : self.state.tierTk }); self.toastMsg(crossed ? 'New tier unlocked!' : '3 friends joined'); }, 1400); },
+      shareWa: function () { self.toastMsg('Opening WhatsApp…'); },
+      leadLine: rows[0].me ? 'You’re leading!' : rows[0].name + ' leads · you’re #' + (yi + 1),
+      grpPct: gp + '% of group goal', grpWalks: totalWalks + ' / ' + goal + ' walks', grpBar: 'display: block; height: 100%; border-radius: 4px; background: #F6C453; transition: width 500ms ease; width: ' + Math.min(100, gp) + '%',
+      grpFore: gp >= Math.round(9 / days * 100) ? 'On pace to finish together by ' + WDN[fin.getDay()] + ', ' + fin.getDate() + ' ' + MON[fin.getMonth()] : 'Slightly behind pace. A group walk this week gets you back on track.',
+      youRank: yi + 1, youPts: yr.pts, youStreak: you.s, youPop: st.youTk ? (st.youTk % 2 ? 'c-pop-a' : 'c-pop-b') : '',
+      youGap: ahead ? walksNeed + (walksNeed === 1 ? ' more walk' : ' more walks') + ' to pass ' + ahead.name + ' (' + (ahead.pts - yr.pts) + ' pts ahead)' : 'You’re in first place. Keep your streak to stay there.',
+      youFore: 'At your pace you’ll finish all ' + days + ' days on ' + WDN[fin.getDay()] + ', ' + fin.getDate() + ' ' + MON[fin.getMonth()] + '.',
+      logWalk: function () { if (self.state.youLogged) return; var y = Object.assign({}, self.state.you); y.d += 1; y.s += 1; self.setState({ you: y, youLogged: true, youTk: (self.state.youTk || 0) + 1 }); self.toastMsg('+60 pts · walk verified'); },
+      logWalkLbl: st.youLogged ? 'Today’s walk logged ✓' : 'Log today’s walk · +60 pts',
+      logWalkS: 'height: 44px; border-radius: 22px; font-size: 14px; font-weight: 400; ' + (st.youLogged ? 'border: 1.3px solid #E3C3D0; background: #F8EBF0; color: #8F1440' : 'border: none; background: #8F1440; color: #FFFFFF'),
+      board: rows.map(function (r, i) { var mv = r.me && self._moved ? self._moved : 0; return { rank: i + 1, name: r.name, ini: r.ini, pts: r.pts.toLocaleString('en-US'), sub: r.d + ' walks · ' + r.s + '-day streak' + (r.g ? ' · ' + r.g + ' group' : ''),
+        cls: r.me && st.youTk ? (st.youTk % 2 ? 'c-msg' : 'c-fade') : '',
+        row: 'display: flex; align-items: center; gap: 12px; padding: 11px 8px; margin: 0 -8px; border-radius: 12px' + (r.me ? '; background: #F8EBF0' : '') + (i ? '; box-shadow: inset 0 1px 0 #F0ECE7' : ''),
+        rankS: 'width: 22px; flex-shrink: 0; text-align: center; font-size: 14px; font-weight: 600; color: ' + (i === 0 ? '#C9A45C' : (r.me ? '#8F1440' : '#8A8A8A')),
+        av: 'width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: #FFFFFF; background: ' + r.c,
+        pay: i < 3 && pool(m) ? 'QAR ' + Math.round(pool(m) * [0.5, 0.3, 0.2][i]) : '', payS: i < 3 && pool(m) ? 'font-size: 11px; font-weight: 500; color: #1E7A4C' : 'display: none',
+        move: mv > 0 ? '▲ ' + mv : (i === 0 ? 'Leader' : ''), moveS: mv > 0 ? 'font-size: 11px; font-weight: 500; color: #1E7A4C' : (i === 0 ? 'font-size: 11px; font-weight: 500; color: #C9A45C' : 'display: none') }; }),
+      rules: [['Each verified walk day', '+50 pts'], ['Streak bonus, per day in a row', '+10 pts'], ['Group walk with 2+ members', '+30 pts'], ['Missed day', 'streak resets']].map(function (r) { return { k: r[0], v: r[1] }; })
+    };
+  }
+  chalVals() {
+    var self = this, st = this.state, J = st.chJoin || {}, P = st.chProg || {};
+    var IMG = { corniche: 'assets/fff050745d14231b838b5cec310d1ffd.jpg', dune: 'assets/e9dd6bed94620bbcbbb2519fa0272f1d.jpg', family: 'assets/d1d6c1aaca9600c801041ec633f1bd19.jpg', walk: 'assets/cce85fb966b31896f4ea4df1ab5fb3e7.jpg', couple: 'assets/55e73c923d7e0a319cf66f43fe102c72.jpg' };
+    var IMG2 = { half: 'assets/370f41dc9c9bbef17c6569e19b85e42a.jpg', sugar: 'assets/f498dc935c063a5f796e58fbed47d5ad.jpg', steps: 'assets/111e8f5ebbb7b2edda89c778c7b04611.jpg', cyc: 'assets/a116d5f43709552a44ec67e615960729.jpg' };
+    var mk = function (t, by, desc, meta, reward, short, lvl, unit, total, goals, photo, hero, today, tomorrow, rule) { return { t: t, by: by, desc: desc, meta: meta, reward: reward, short: short, lvl: lvl, unit: unit, total: total, goals: goals, photo: photo, hero: hero, today: today, tomorrow: tomorrow, rule: rule || desc }; };
+    var C = {
+      corniche: mk('Corniche mornings', 'By Layla · Public · 20 days', 'Walk the Corniche once a day for 20 days. Any distance counts.', 'Free · 20 days · 860 joined', '20% off breakfast', '20% off breakfast', 'EASY', 'walks', 20, ['lose', 'maintain'], IMG.corniche, IMG.walk, 'Today’s walk', 'Choose a new route or repeat your walk.'),
+      half: mk('Half-marathon ready', 'By Dieture Athletes · 8 weeks', 'Run 21.1 km in one go within 8 weeks.', 'Free · 8 weeks · 412 joined', '50% off next month', '50% off next month', 'HARD', 'training runs', 24, ['athlete', 'lose'], IMG2.half, IMG2.half, 'Today’s run', 'Easy 5 km, then stretch for 10 minutes.'),
+      sugar: mk('30 days sugar-free', 'By Sara Hassan · 30 days', 'No added sugar for 30 days. Log daily check-ins.', '30 days · 1.2k joined', '1 week free', '1 week free', 'MEDIUM', 'check-ins', 30, ['lose', 'maintain'], IMG2.sugar, IMG2.sugar, 'Today’s check-in', 'Swap dessert for fruit and yogurt.'),
+      steps: mk('300K steps in a month', 'By Dieture · 30 days', 'About 10,000 steps a day for 30 days.', '30 days · 2.4k joined', '+1,000 points', '+1,000 points', 'MEDIUM', 'days', 30, ['lose', 'maintain', 'family'], IMG2.steps, IMG2.steps, 'Today’s steps', 'Take the stairs and walk after dinner.'),
+      dune: mk('Dune explorers', 'By Doha Trail Club · Public', 'Join 4 group desert hikes with Doha Trail Club.', 'QAR 25 entry · 214 joined', 'QAR 4,550 pool + 40% off lunch', '40% off lunch', 'HARD', 'hikes', 4, ['adventure', 'athlete'], IMG.dune, IMG.dune, 'This week’s hike', 'Next group hike: Fri, 6:00 AM at Sealine.'),
+      family: mk('Family weekends', 'By Dieture Chat · Public', 'Three outdoor outings with your family. Snap a photo to check in.', '4 weeks · 530 joined', 'Free family dessert', 'Free family dessert', 'EASY', 'outings', 3, ['family', 'maintain'], IMG.family, IMG.family, 'This weekend', 'Pick a park or the beach for Saturday.'),
+      strength: mk('Strength builder', 'By Dieture Athletes · 6 weeks', 'Three strength sessions a week and hit your protein goal daily.', '6 weeks · 640 joined', 'Free protein shakes', 'Free protein shakes', 'MEDIUM', 'sessions', 18, ['gain', 'athlete'], IMG2.cyc, IMG2.cyc, 'Today’s session', 'Upper body, 40 minutes. Protein shake after.'),
+      burn30: mk('30K Burn', 'By Dieture · 30 days', 'Burn 30,000 active kcal in 30 days.', '30 days · 186 joined', '100% free month', '100% free month', 'EXTREME', '% burned', 100, ['athlete', 'lose'], IMG2.cyc, IMG2.cyc, 'Today’s burn', 'Aim for 1,000 kcal: spin class plus a walk.'),
+      marathon: mk('Doha Marathon', 'By Dieture Athletes · 12 weeks', 'Train 12 weeks with us and finish all 42.2 km.', 'QAR 100 entry · 88 joined', 'QAR 7,480 pool + free month', '100% free month', 'EXTREME', 'training runs', 36, ['athlete', 'adventure'], IMG.couple, IMG.couple, 'Today’s run', 'Rest day, then a 6 km easy run.'),
+      burn: mk('10K Burn', 'By Dieture · 14 days', 'Burn 10,000 active kcal in 14 days.', '14 days · 1.6k joined', '1 week free', '1 week free', 'MEDIUM', '% burned', 100, ['lose', 'athlete'], IMG.walk, IMG.walk, 'Today’s burn', 'Aim for 700 kcal with a brisk walk or class.')
+    };
+    var ORDER = ['corniche', 'half', 'sugar', 'steps', 'dune', 'family', 'strength', 'burn30', 'marathon', 'burn'];
+    var G = [['all', 'All'], ['lose', 'Lose weight'], ['gain', 'Gain weight'], ['maintain', 'Maintain'], ['athlete', 'Athlete'], ['family', 'Family fun'], ['adventure', 'Adventure']];
+    var match = function (id) { return st.chGoal === 'all' || C[id].goals.indexOf(st.chGoal) >= 0; };
+    var join = function (id) { var j = Object.assign({}, self.state.chJoin), p = Object.assign({}, self.state.chProg); j[id] = !j[id]; if (j[id] && p[id] === undefined) p[id] = 0; self.setState({ chJoin: j, chProg: p }); self.toastMsg(j[id] ? (C[id].meta.indexOf(' entry') >= 0 ? 'Paid ' + C[id].meta.split(' entry')[0] + ' · joined ' : 'Joined ') + C[id].t : 'Left ' + C[id].t); };
+    var share = function () { self.toastMsg('Challenge link copied'); };
+    var pctOf = function (id) { return Math.min(100, Math.round((P[id] || 0) / C[id].total * 100)); };
+    var countOf = function (id) { return id === 'burn' ? Math.round((P.burn || 0) * 100).toLocaleString('en-US') + ' of 10,000 kcal burned' : (P[id] || 0) + ' of ' + C[id].total + ' ' + C[id].unit + ' logged'; };
+    var openC = function (id) { self.setState({ chSel: id, chTab: 'prog' }); try { document.getElementById('c-chal').scrollTop = 0; } catch (e) {} };
+    var joinedIds = ORDER.filter(function (id) { return J[id]; });
+    var sel = J[st.chSel] ? st.chSel : (joinedIds[0] || 'corniche'), c = C[sel], pc = pctOf(sel), done = st.chToday && sel === 'corniche';
+    var tab = function (k, l, n) { var on = st.chTab === k || (k === 'active' && st.chTab === 'prog'); return { label: l, count: n ? String(n) : '', on: on ? 'true' : 'false', pick: function () { self.setState({ chTab: k }); },
+      countS: n ? 'margin-left: 6px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 500; background: ' + (on ? '#8F1440' : '#E8E2DB') + '; color: ' + (on ? '#FFFFFF' : '#6B6B6B') : 'display: none',
+      style: 'height: 46px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: ' + (on ? 500 : 400) + '; color: ' + (on ? '#111111' : '#6B6B6B') + '; box-shadow: inset 0 ' + (on ? -2.5 : 0) + 'px 0 #111111; transition: box-shadow 200ms ease, color 200ms ease' }; };
+    var EARN = [['30 days sugar-free', '1 week free', 'Completed 28 Nov', 'Applied'], ['300K steps in November', '+1,000 points', 'Completed 30 Nov', 'Applied'], ['Corniche walks · week 48', '+200 points', 'Completed 29 Nov', 'Applied'], ['Family weekends', 'Free family dessert', 'Completed 6 Dec', 'Use now']];
+    var discIds = ORDER.filter(match), rest = discIds;
+    var panel = function (on) { return on ? 'display: flex; flex-direction: column; gap: 16px' : 'display: none'; };
+    return {
+      hrNow: Math.round((P.burn || 0) * 100).toLocaleString('en-US'), hrGoal: '10,000 kcal', hrTitle: '10K Burn', hrRound: 'Round 2 · Day 8 of 14', hrAria: '10K Burn, ' + (P.burn || 0) + '% complete',
+      hrDash: (2 * Math.PI * 52 * Math.min(1, (P.burn || 0) / 100)).toFixed(1) + ' ' + (2 * Math.PI * 52).toFixed(1),
+      hrSync: function () { var p = Object.assign({}, self.state.chProg); p.burn = Math.min(100, (p.burn || 0) + 4); self.setState({ chProg: p }); self.toastMsg('+400 kcal synced from Apple Watch'); },
+      chActiveN: joinedIds.length + ' active', homeCh: joinedIds.slice(0, 2).map(function (id) { var p = pctOf(id); return { t: C[id].t, pct: p + '%', reward: C[id].short, bar: 'display: block; height: 100%; border-radius: 2px; background: #C9A45C; width: ' + p + '%' }; }),
+      chNew: function () { self.go('create'); },
+      chTabs: [tab('disc', 'Discover', 0), tab('active', 'Active', joinedIds.length), tab('earned', 'Earned', EARN.length)],
+      dEarned: panel(st.chTab === 'earned'), backActive: function () { self.setState({ chTab: 'active' }); },
+      earnTotal: 'QAR 385', earnPts: '3,200 pts',
+      earned: EARN.map(function (e, i) { return { t: e[0], r: e[1], d: e[2], st: e[3], use: function () { self.toastMsg(e[3] === 'Use now' ? e[1] + ' added to your next order' : 'Already applied to your plan'); },
+        stS: 'flex-shrink: 0; height: 30px; padding: 0 12px; border-radius: 15px; font-size: 12px; font-weight: 400; ' + (e[3] === 'Use now' ? 'border: none; background: #0B0B0B; color: #FFFFFF' : 'border: 1px solid #DDD6CE; background: #FFFFFF; color: #6B6B6B'),
+        row: 'display: flex; align-items: center; gap: 12px; padding: 13px 0' + (i ? '; border-top: 1px solid #F0ECE7' : '') }; }),
+      dDisc: panel(st.chTab === 'disc'), dActive: panel(st.chTab === 'active'), dProg: panel(st.chTab === 'prog'),
+      toDisc: function () { self.setState({ chTab: 'disc' }); },
+      goals: G.map(function (g) { var on = st.chGoal === g[0]; return { label: g[1], on: on ? 'true' : 'false', pick: function () { self.setState({ chGoal: g[0] }); },
+        style: 'flex-shrink: 0; white-space: nowrap; height: 38px; padding: 0 16px; border-radius: 19px; font-size: 13.5px; font-weight: ' + (on ? 500 : 400) + '; border: 1.3px solid ' + (on ? '#8F1440' : '#D6CFC7') + '; background: ' + (on ? '#8F1440' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#111111') }; }),
+      feat: false ? [featId].map(function (id) { var on = !!J[id]; return { t: C[id].t, by: C[id].by, rule: C[id].rule, reward: C[id].reward, photo: C[id].photo, share: share, join: function () { if (on) openC(id); else join(id); }, btnLbl: on ? 'Joined · view progress' : 'Join challenge',
+        btn: 'height: 50px; border-radius: 25px; font-size: 15px; font-weight: 500; ' + (on ? 'border: 1.3px solid #E3C3D0; background: #F8EBF0; color: #8F1440' : 'border: none; background: #0B0B0B; color: #FFFFFF') }; }) : [],
+      disc: rest.map(function (id) { var on = !!J[id], x = C[id], LV = { EASY: '#BFE3CC', MEDIUM: '#FFFFFF', HARD: '#FFFFFF', EXTREME: '#F6C453' }; return { t: x.t, desc: x.desc, meta: on ? 'Joined · ' + x.meta.split(' · ')[0] : x.meta, reward: x.reward, photo: x.photo, lvl: x.lvl, share: share,
+        lvlS: 'position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; height: 24px; padding: 0 10px; border-radius: 12px; align-items: center; font-size: 10.5px; font-weight: 500; letter-spacing: 0.6px; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid ' + LV[x.lvl] + '; color: ' + LV[x.lvl],
+        join: function () { if (on) openC(id); else join(id); }, btnLbl: on ? 'Joined ✓' : 'Join',
+        btn: 'flex-shrink: 0; height: 44px; padding: 0 24px; border-radius: 22px; font-size: 15px; font-weight: 500; ' + (on ? 'border: 1.3px solid #E3C3D0; background: #F8EBF0; color: #8F1440' : 'border: none; background: #FFFFFF; color: #111111') }; }),
+      discEmpty: discIds.length ? 'display: none' : 'padding: 24px 16px; border-radius: 16px; background: #FFFFFF; font-size: 13.5px; line-height: 20px; color: #6B6B6B; text-align: center',
+      joined: joinedIds.map(function (id) { var p = pctOf(id); return { t: C[id].t, photo: C[id].photo, pct: p + '%', s: countOf(id), reward: C[id].short, open: function () { openC(id); },
+        bar: 'display: block; height: 100%; border-radius: 3px; background: #8F1440; width: ' + p + '%' }; }),
+      cd: { t: c.t, by: c.by.split(' · ')[0] + ' · ' + (sel === 'burn' ? 'Day 8 of 14' : 'Day ' + Math.max(1, (P[sel] || 0)) + ' of ' + c.total), photo: c.hero, share: function () { self.toastMsg('Progress shared'); },
+        pct: pc + '%', count: countOf(sel), popCls: st.chTk ? (st.chTk % 2 ? 'c-pop-a' : 'c-pop-b') : '',
+        bar: 'display: block; height: 100%; border-radius: 4px; background: #E9F5E1; transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1); width: ' + pc + '%',
+        todayT: c.today, doneTxt: 'Completed · +' + (sel === 'burn' ? 7 : Math.round(100 / c.total)) + '% progress', todoTxt: 'Not logged yet',
+        doneRow: done ? 'display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #5E5E5E' : 'display: none',
+        todoRow: done ? 'display: none' : 'font-size: 13.5px; color: #8A8A8A',
+        logLbl: done ? 'Logged' : 'Log now', logBtn: 'flex-shrink: 0; height: 38px; padding: 0 16px; border-radius: 19px; font-size: 13px; font-weight: 400; ' + (done ? 'border: none; background: #F0EBE5; color: #8A8A8A' : 'border: none; background: #8F1440; color: #FFFFFF'),
+        log: function () { if (done) return; var p = Object.assign({}, self.state.chProg); p[sel] = Math.min(c.total, (p[sel] || 0) + (sel === 'burn' ? 7 : 1)); self.setState({ chProg: p, chToday: sel === 'corniche' ? true : self.state.chToday, chTk: (self.state.chTk || 0) + 1 }); self.toastMsg(sel === 'burn' ? '+700 kcal synced' : 'Logged · keep it going'); },
+        tomorrow: c.tomorrow, rewardKicker: pc >= 100 ? 'Reward unlocked' : 'Your reward', reward: c.short,
+        unlock: pc >= 100 ? 'Applied to your next plan' : (sel === 'burn' ? 'Unlock at 10,000 kcal' : 'Unlock after ' + c.total + ' ' + c.unit),
+        invite: function () { self.toastMsg('Invite link copied. Walk together!'); },
+        others: joinedIds.length > 1 ? 'display: flex; flex-direction: column; gap: 8px; padding: 4px 4px 0' : 'display: none' },
+      joinedOther: joinedIds.filter(function (id) { return id !== sel; }).map(function (id) { return { t: C[id].t, pct: pctOf(id) + '%', open: function () { openC(id); } }; })
+    };
+  }
+  renderVals() {
+    var self = this, st = this.state, v = st.v;
+    var view = function (on) { return on ? 'position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column' : 'display: none'; };
+    var DAYS = ['Wed, 9 Dec', 'Thu, 10 Dec', 'Sat, 12 Dec', 'Sun, 13 Dec'], SLOTS = ['10:00 AM', '2:00 PM', '5:00 PM'];
+    var TP = [['variety', 'More variety in my meals'], ['portion', 'Better portion sizes'], ['goals', 'Nutrition for my goals']];
+    var anyTopic = Object.keys(st.topics || {}).some(function (k) { return st.topics[k]; });
+    var box = function (on) { return 'width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: background-color 160ms ease, border-color 160ms ease; border: 1.6px solid ' + (on ? '#1E7A4C' : '#9A9A9A') + '; background: ' + (on ? '#1E7A4C' : '#FFFFFF'); };
+    var base = [
+      { me: true, text: 'Lunch is better. Breakfast is getting repetitive.', time: '9:10 AM' },
+      { me: false, text: 'Glad lunch is better. Would you like to try something new for breakfast?', time: '9:14 AM' },
+      { card: true }
+    ];
+    var all = base.concat(st.extra || []);
+    var sw = st.swapped;
+    var msgs = all.map(function (m, i) {
+      var last = i === all.length - 1 || (all[i + 1] && (all[i + 1].me !== m.me || all[i + 1].card));
+      return {
+        row: 'display: flex; flex-direction: column; align-items: ' + (m.card ? 'stretch' : (m.me ? 'flex-end' : 'flex-start')) + '; gap: 4px; margin-top: ' + (i ? 8 : 0) + 'px',
+        bubble: m.card ? 'display: none' : 'max-width: 82%; box-sizing: border-box; padding: 11px 16px; font-size: 15px; line-height: 22px; ' + (m.me ? 'border-radius: 18px 18px 6px 18px; background: #0B0B0B; color: #FFFFFF' : 'border-radius: 18px 18px 18px 6px; background: #FFFFFF; color: #111111'),
+        text: m.text || '', time: m.time || '', timeS: m.card || !last ? 'display: none' : 'font-size: 11px; line-height: 14px; color: #8A8A8A; padding: 0 4px',
+        cardS: m.card ? 'margin: 6px 0 0; border-radius: 18px; background: #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px' : 'display: none',
+        curLbl: sw === 'swap' ? 'Was' : 'Current', curName: 'Egg muffins', sugLbl: sw === 'swap' ? 'Tomorrow' : 'Suggested',
+        actS: m.card && !sw ? 'display: flex; flex-direction: column; gap: 10px; padding-top: 2px' : 'display: none',
+        doneS: m.card && sw ? 'display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #E7F3EC; color: #155C38; font-size: 13px; font-weight: 500' : 'display: none',
+        doneText: sw === 'swap' ? 'Swapped. Berry chia bowl is on tomorrow’s menu.' : 'Kept. Egg muffins stay for tomorrow.',
+        linkS: (m.card || m.link) ? 'align-self: center; margin-top: 10px; border: none; background: none; padding: 6px; font-size: 14.5px; font-weight: 500; color: #1E7A4C' : 'display: none'
+      };
+    });
+    var NO = [['right', 'Just right', 'Thanks! I’ll keep lunch at this spice level.'], ['spicy', 'Still too spicy', 'Noted. I’ve asked the kitchen to make it milder again.']];
+    var sumRows = [['Date', DAYS[st.day]], ['Time', SLOTS[st.slot]], ['Topics', TP.filter(function (t) { return st.topics[t[0]]; }).map(function (t) { return t[1].replace(' in my meals', '').replace(' for my goals', ''); }).join(', ') || '—'], ['Share preferences', st.share ? 'Yes' : 'No']];
+    return Object.assign({
+      vCls: st.dir > 0 ? 'c-in' : 'c-back', chatCls: st.from === 'home' && st.dir > 0 ? 'c-reveal' : (st.dir > 0 ? 'c-in' : 'c-back'),
+      vHome: view(v === 'home'), vEvent: view(v === 'event'), vProg: view(v === 'prog'), vChal: view(v === 'chal'), vCreate: view(v === 'create'), vRev: view(v === 'rev'), vCreator: view(v === 'creator'), vBoard: view(v === 'board'), vChat: view(v === 'chat'), vBook: view(v === 'book'),
+      toProg: function () { self.go('prog'); }, contactTap: function () { self.toastMsg('Opening…'); }, toChal: function () { self.go('chal'); },
+      toChat: function () { self.go('chat'); }, toHome: function () { self.go('home'); }, toBook: function () { self.go('book'); },
+      bookBack: function () { self.go(st.from === 'chat' || st.from === 'prog' ? st.from : 'home'); },
+      callHost: function () { self.toastMsg('Calling Mariam…'); },
+      quick: [['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z', 'Track delivery', 'Where is my delivery today?'], ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5v5.5M12 16.3v.2', 'Report issue', 'I’d like to report an issue with my order.'], ['M5 8.5h12l-3-3M19 15.5H7l3 3', 'Swap meals', 'I’d like to change some meals.'], ['M9 6.5v11M15 6.5v11', 'Pause plan', 'Can I pause or skip some days?'], ['M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v3.5H16M12 8v4.2l2.8 1.8', 'Reschedule', 'I’d like to reschedule my delivery.']].map(function (q) { return { icon: q[0], label: q[1], cell: 'border: none; background: none; padding: 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px' + (q[1] !== 'Track delivery' ? '; box-shadow: inset 1px 0 0 #EFEAE4' : ''), go: function () { self.go('chat'); self.say(q[2]); } }; }),
+      noteOpts: NO.map(function (o, i) { var on = st.note === o[0]; return { label: o[1], on: on ? 'true' : 'false', flip: i ? 'transform: scaleY(-1)' : '', pick: function () { self.setState({ note: self.state.note === o[0] ? null : o[0] }); },
+        style: 'flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border-radius: 24px; transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 500; white-space: nowrap; ' + (on ? 'border: 1.3px solid #8F1440; background: #F8EBF0; color: #8F1440' : 'border: 1.3px solid #CFC8C0; background: #FFFFFF; color: #111111') }; }),
+      noteBtns: '',
+      noteMine: st.note ? 'display: flex; justify-content: flex-end' : 'display: none', noteMineT: st.note === 'right' ? 'Just right' : 'Still a bit too spicy',
+      noteTypingS: st.note && st.noteTyping ? 'display: flex; align-items: flex-end; gap: 8px' : 'display: none',
+      noteReplyS: 'display: none',
+      noteStatus: st.noteTyping ? 'typing…' : 'Your personal host · online',
+      noteThanks: false ? 'display: flex; align-items: center; gap: 10px; padding: 0 4px; color: #8F1440; font-size: 12.5px; line-height: 18px; font-weight: 500' : 'display: none',
+      noteReply: st.note ? NO.filter(function (o) { return o[0] === st.note; })[0][2] : '', noteUndo: function () { self.setState({ note: null }); },
+      chatSub: st.typing ? 'typing…' : 'Your personal host', chatSubS: 'font-size: 13.5px; line-height: 19px; color: #1E7A4C',
+      msgs: msgs, typingS: st.typing ? 'align-self: flex-start; margin-top: 8px; padding: 14px 16px; border-radius: 18px 18px 18px 6px; background: #FFFFFF; display: flex; gap: 5px' : 'display: none',
+      swap: function () { self.setState({ swapped: 'swap' }); self.toastMsg('Tomorrow’s breakfast swapped'); }, keep: function () { self.setState({ swapped: 'keep' }); },
+      draft: st.draft, onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      onKey: function (e) { if (e.key === 'Enter' && (self.state.draft || '').trim()) self.say(self.state.draft.trim()); },
+      send: function () { var d = (self.state.draft || '').trim(); if (d) self.say(d); else self.toastMsg('Hold to record a voice note'); },
+      sendAria: st.draft ? 'Send message' : 'Record voice note', micS: st.draft ? 'display: none' : 'display: block', sendS: st.draft ? 'display: block' : 'display: none',
+      topics: TP.map(function (t, i) { var on = !!(st.topics || {})[t[0]]; return { label: t[1], on: on ? 'true' : 'false', box: box(on), toggle: function () { var m = Object.assign({}, self.state.topics || {}); m[t[0]] = !m[t[0]]; self.setState({ topics: m }); },
+        row: 'border: ' + (on ? '1px solid #A9D6BC' : '1px solid transparent') + '; border-radius: 12px; background: ' + (on ? '#EAF5EE' : 'transparent') + '; padding: 13px 14px; display: flex; align-items: center; gap: 16px; text-align: left' + (i && !on ? '; box-shadow: inset 0 1px 0 #F0ECE7' : '') }; }),
+      dayLabel: DAYS[st.day], dayOpenA: st.dayOpen ? 'true' : 'false', dayToggle: function () { self.setState({ dayOpen: !self.state.dayOpen }); },
+      dayChev: 'flex-shrink: 0; transition: transform 200ms ease; transform: rotate(' + (st.dayOpen ? 180 : 0) + 'deg)',
+      dayList: st.dayOpen ? 'display: flex; flex-direction: column; border-top: 1px solid #F0ECE7; padding: 4px 0' : 'display: none',
+      days: DAYS.map(function (d, i) { var on = i === st.day; return { label: d, pick: function () { self.setState({ day: i, dayOpen: false }); }, tickS: on ? 'color: #1E7A4C; font-weight: 600' : 'display: none',
+        style: 'height: 42px; border: none; background: ' + (on ? '#F7F4F0' : 'none') + '; padding: 0 16px 0 50px; display: flex; align-items: center; justify-content: space-between; font-size: 14.5px; color: #111111; text-align: left' }; }),
+      slots: SLOTS.map(function (t, i) { var on = i === st.slot; return { t: t, on: on ? 'true' : 'false', pick: function () { self.setState({ slot: i }); },
+        style: 'height: 46px; border-radius: 12px; font-size: 14.5px; font-weight: 500; border: 1.3px solid ' + (on ? '#0B0B0B' : '#D8D2CB') + '; background: ' + (on ? '#0B0B0B' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#111111') }; }),
+      shareOn: st.share ? 'true' : 'false', shareBox: box(st.share), shareToggle: function () { self.setState({ share: !self.state.share }); },
+      review: function () { if (!anyTopic) { self.toastMsg('Pick at least one topic'); return; } self.setState({ sheet: 'review' }); },
+      reviewS: 'width: 100%; height: 52px; border: none; border-radius: 26px; font-size: 16px; font-weight: 500; transition: background-color 200ms ease; background: ' + (anyTopic ? '#0B0B0B' : '#CFCAC4') + '; color: #FFFFFF',
+      shHidden: st.sheet ? 'false' : 'true', closeSheet: function () { if (self.state.sheet === 'review') self.setState({ sheet: null }); },
+      scrimS: st.sheet ? 'position: absolute; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.42)' : 'display: none',
+      sheetS: st.sheet ? 'position: absolute; left: 0; right: 0; bottom: 0; z-index: 31; background: #FFFFFF; border-radius: 26px 26px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12)' : 'display: none',
+      sumS: st.sheet === 'review' ? 'display: flex; flex-direction: column; gap: 16px' : 'display: none',
+      sumRows: sumRows.map(function (r, i) { return { k: r[0], v: r[1], s: 'display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; font-size: 13.5px; line-height: 19px' + (i ? '; border-top: 1px solid #ECE6DF' : '') }; }),
+      confirm: function () { self.setState({ sheet: 'ok', booked: true }); },
+      okS: st.sheet === 'ok' ? 'display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0 0; text-align: center' : 'display: none',
+      okWhen: DAYS[st.day] + ' at ' + SLOTS[st.slot],
+      done: function () { self.setState({ sheet: null, v: 'home', from: 'book', dir: -1 }); self.toastMsg('Booking added to your calendar'); },
+      toast: st.toast, toastS: 'position: absolute; left: 50%; top: 56px; z-index: 40; padding: 11px 18px; border-radius: 22px; background: #0B0B0B; color: #FFFFFF; font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2); pointer-events: none; transition: opacity 220ms ease, transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1); opacity: ' + (st.toastOn ? 1 : 0) + '; transform: translateX(-50%) translateY(' + (st.toastOn ? 0 : -10) + 'px)'
+    }, this.progVals(), this.chalVals(), this.creVals(), this.evVals());
+  }
+}
+</script>
+</body>
+</html>

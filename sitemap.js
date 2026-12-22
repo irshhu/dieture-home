@@ -20,7 +20,7 @@ window.SITEMAP = [
       { title: 'Cart', screens: [['Your cart', 'Cart.html'], ['Added to delivery', 'Cart-done.html']] },
       { title: 'Your progress', href: 'Progress.html' },
       { title: 'Rewards', screens: [['Play & Win', 'PlayWin.html'], ['Get Rewards', 'Rewards.html']] },
-      { title: 'Help & support', screens: [['Help & support', 'Help.html'], ['Chat with Dieture Care', 'Chat.html']] },
+      { title: 'Support', screens: [['Care', 'Support.html'], ['Chat with Mariam', 'Help.html']] },
       { title: 'Account', screens: [['Delivery address', 'Address.html'], ['Payment & billing', 'Payment.html']] },
       { title: 'Search', screens: [['Search', 'Search.html'], ['Plan menu', 'PlanMenu.html']] }
     ]
