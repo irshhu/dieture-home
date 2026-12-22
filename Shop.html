@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Roboto:wght@500&amp;display=swap" rel="stylesheet">
 <style>
 html, body { margin: 0; }
-body { background: #FAF8F5; }
+body { background: #F3F3F3; }
 button { font: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 .x-scroll { scrollbar-width: none; }
@@ -37,7 +37,7 @@ a { color: inherit; text-decoration: none; }
 <body>
 <nav id="sidenav" aria-label="Screens"></nav>
 <div id="stage"><div id="phone"></div></div>
-<template id="dc-tpl"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #FAF8F5; font-family: 'Poppins', system-ui, sans-serif; color: #111111; overflow: hidden">
+<template id="dc-tpl"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F3F3F3; font-family: 'Poppins', system-ui, sans-serif; color: #111111; overflow: hidden">
   <div class="fake-sbar" style="height: 48px; flex-shrink: 0; padding: 0 26px 0 25px; display: flex; align-items: center; justify-content: space-between">
     <span style="font-family: 'Roboto', system-ui, sans-serif; font-size: 13.2px; line-height: 15px; font-weight: 500">12:30</span>
     <div style="display: flex; align-items: center; gap: 5.5px" aria-hidden="true">
@@ -159,7 +159,7 @@ a { color: inherit; text-decoration: none; }
       <div style="position: relative; display: flex; gap: 8px">
         <img src="assets/1b958fe42b7df0bacfa53a2531cc1cfa.jpg" alt="" width="96" height="96" style="flex: 1; min-width: 0; height: 92px; border-radius: 16px; object-fit: cover; display: block">
         <img src="assets/d3f0792271b7eb929afb6eaa645fef94.jpg" alt="" width="96" height="96" style="flex: 1; min-width: 0; height: 92px; border-radius: 16px; object-fit: cover; display: block">
-        <span style="flex: 1; min-width: 0; height: 92px; border-radius: 16px; background: #F4F1EC; display: flex; align-items: center; justify-content: center"><img src="assets/1e15ac84bb13560864f695d91c574842.png" alt="" width="70" height="70" style="width: 70px; height: 70px; object-fit: contain; display: block"></span>
+        <span style="flex: 1; min-width: 0; height: 92px; border-radius: 16px; background: #F3F3F3; display: flex; align-items: center; justify-content: center"><img src="assets/1e15ac84bb13560864f695d91c574842.png" alt="" width="70" height="70" style="width: 70px; height: 70px; object-fit: contain; display: block"></span>
       </div>
       <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px">
         <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 22px; font-weight: 600">QAR 43</span><span style="font-size: 12.5px; color: rgba(255, 255, 255, 0.5); text-decoration: line-through">QAR 55</span></span>
@@ -279,13 +279,13 @@ class Component extends DCLogic {
     var OF = [['kunafa', 'MEMBERS ONLY', '-30%', 'Layers of kunafa, dark chocolate and crunch. Only 307 kcal.', 'Ends in 2d 14h', '#3A1E12'], ['berry', 'DRINK OF THE MONTH', '-22%', '20 g protein, real berries, no added sugar.', 'This month only', '#5B1630'], ['tgold', 'NEW THIS WEEK', 'BUY 2 GET 1', 'Mango, passion fruit and a buttery crust.', 'While stocks last', '#5A3A06']];
     return {
       onSc: function (e) { var t = (e.currentTarget || e.target).scrollTop, p = Math.max(0, Math.min(1, t / 90)); p = Math.round(p * 20) / 20; if (p !== (self.state.hp || 0)) self.setState({ hp: p }); },
-      hdS: 'flex-shrink: 0; position: relative; z-index: 6; padding: ' + (4 - 2 * hp) + 'px 24px ' + (12 - 4 * hp) + 'px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FAF8F5; box-shadow: 0 8px 14px -12px rgba(0, 0, 0, ' + (0.25 * hp).toFixed(2) + ')',
+      hdS: 'flex-shrink: 0; position: relative; z-index: 6; padding: ' + (4 - 2 * hp) + 'px 24px ' + (12 - 4 * hp) + 'px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #F3F3F3; box-shadow: 0 8px 14px -12px rgba(0, 0, 0, ' + (0.25 * hp).toFixed(2) + ')',
       kickS: 'display: block; overflow: hidden; font-size: 11px; line-height: 15px; letter-spacing: 1px; font-weight: 600; color: #8A8A8A; height: ' + (15 * (1 - hp)).toFixed(1) + 'px; opacity: ' + (1 - hp * 1.4).toFixed(2) + '; transform: translateY(' + (-6 * hp).toFixed(1) + 'px)',
       h1S: 'margin: 0; font-weight: 600; letter-spacing: -0.5px; white-space: ' + (hp > 0.5 ? 'nowrap' : 'normal') + '; font-size: ' + (26 - 7 * hp).toFixed(1) + 'px; line-height: ' + (32 - 8 * hp).toFixed(1) + 'px',
       srchS: 'width: ' + (42 - 6 * hp) + 'px; height: ' + (42 - 6 * hp) + 'px; border-radius: 50%; border: none; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); display: flex; align-items: center; justify-content: center',
       cartS: 'position: relative; width: ' + (42 - 6 * hp) + 'px; height: ' + (42 - 6 * hp) + 'px; border-radius: 50%; background: #0B0B0B; display: flex; align-items: center; justify-content: center',
       search: function () { self.toastMsg('Search is coming soon'); }, viewAll: function () { self.toastMsg('Showing everything in this section'); }, profile: function () {},
-      cartN: n, cartAria: 'Cart, ' + n + ' items', badgeS: n ? 'position: absolute; right: -2px; top: -2px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: #F6C453; color: #3A2600; border: 2px solid #FAF8F5; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 700' : 'display: none', badgeCls: st.pop ? (st.pop.t % 2 ? 'sh-pop-a' : 'sh-pop-b') : '',
+      cartN: n, cartAria: 'Cart, ' + n + ' items', badgeS: n ? 'position: absolute; right: -2px; top: -2px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: #F6C453; color: #3A2600; border: 2px solid #F3F3F3; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 700' : 'display: none', badgeCls: st.pop ? (st.pop.t % 2 ? 'sh-pop-a' : 'sh-pop-b') : '',
       ofScroll: function (e) { var i = Math.round(e.target.scrollLeft / 354); if (i !== self.state.of) self.setState({ of: i }); },
       ofDots: OF.map(function (o, i) { return 'height: 6px; border-radius: 3px; transition: width 260ms ease, background-color 260ms ease; width: ' + (i === st.of ? 18 : 6) + 'px; background: ' + (i === st.of ? '#111111' : '#D6D0CA'); }),
       offers: OF.map(function (o) { var p = P[o[0]], q = cart[o[0]] || 0; return { name: p[0], photo: p[2], kicker: o[1], deal: o[2], sub: o[3], ends: o[4], cardS: 'position: relative; flex-shrink: 0; width: 342px; height: 380px; border-radius: 26px; overflow: hidden; scroll-snap-align: start; color: #FFFFFF; background: ' + o[5], price: 'QAR ' + p[1], was: 'QAR ' + (p[4] || Math.round(p[1] * 1.3)), add: function () { add(o[0]); }, btnLabel: q ? 'Added · ' + q : 'Add to cart',
