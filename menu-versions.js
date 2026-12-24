@@ -4,8 +4,8 @@
 (function () {
   'use strict';
   var VERSIONS = [
-    { id: 'v0', label: 'v0', note: 'Current menu', href: 'MyMenu.html' },
-    { id: 'v1', label: 'v1', note: 'Coming soon', soon: true },
+    { id: 'v0', label: 'v0', note: 'Original menu', href: 'MyMenu.html' },
+    { id: 'v1', label: 'v1', note: 'Available variations', href: 'MyMenuV1.html' },
     { id: 'v2', label: 'v2', note: 'Coming soon', soon: true },
     { id: 'v3', label: 'v3', note: 'Coming soon', soon: true }
   ];

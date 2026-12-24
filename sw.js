@@ -3,7 +3,7 @@
 // Pages: network first, so a new deploy shows up right away; saved copy offline.
 // Scripts, styles, data: network first too. Images and fonts: saved copy first.
 // The cache name changes whenever a file does.
-var VERSION = '3e1ffcbdcb2c';
+var VERSION = 'd03988ff27f8';
 var CACHE = 'dieture-' + VERSION;
 var PRECACHE = [
   '/',
@@ -14,6 +14,7 @@ var PRECACHE = [
   '/Help.html',
   '/HomeV2.html',
   '/MyMenu.html',
+  '/MyMenuV1.html',
   '/Payment.html',
   '/PlanMenu.html',
   '/PlayWin.html',
@@ -72,6 +73,7 @@ var PRECACHE = [
   '/assets/25a5485aec8059348e5f1d86fdfc2ff3.jpg',
   '/assets/27288d9e8f8c58336b4274228c1f5553.jpg',
   '/assets/295a1f08332836d4e187939d5627b7d7.jpg',
+  '/assets/30393f77d28f88e75c19c9b505334e79.jpg',
   '/assets/3115ad89c0bf1d47e56d1151aa170487.jpg',
   '/assets/3179f22ebcd32f5ae01415d218bcc37e.jpg',
   '/assets/328629b6f048fcd2d7d095ba30f08edd.jpg',
@@ -106,6 +108,7 @@ var PRECACHE = [
   '/assets/55e73c923d7e0a319cf66f43fe102c72.jpg',
   '/assets/5620de1e46bb4e8ee1973712af6d41b6.jpg',
   '/assets/5adaef2744a9a71f3d0d5a6653682e4b.jpg',
+  '/assets/5d16de17a1c3ebba6f00c09c99c176c4.jpg',
   '/assets/5e585e50648c45060d44e1e782ff92fe.png',
   '/assets/5fa4b57266c9fe7deeff8bc5b2ded0d2.jpg',
   '/assets/6292dd4be4481602ca0b5c31307a1803.jpg',
@@ -202,6 +205,7 @@ var PRECACHE = [
   '/assets/e24753a0c74d30a1d227e38b2ac01fbf.png',
   '/assets/e2d11976bd71d6014bee9e7af0d843ce.jpg',
   '/assets/e4ff4f992b370e4b7f2c832b97f7b8e4.jpg',
+  '/assets/e8262b021deeb6b211422bbcc99ad512.jpg',
   '/assets/e8f9079df8e18984564c3d42731f562f.jpg',
   '/assets/e9dd6bed94620bbcbbb2519fa0272f1d.jpg',
   '/assets/ee22f8af8679d2118bfcdcdffb1c75a0.png',
@@ -253,6 +257,7 @@ var PRECACHE = [
   '/shots/ib-android.png',
   '/shots/ib-instagram.png',
   '/shots/ib-safari.png',
+  '/shots/mv.png',
   '/vendor/lottie_light.min.js'
 ];
 

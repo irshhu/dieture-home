@@ -65,7 +65,7 @@ PAGE = """<!doctype html>
 
 # Colour at the top of each screen: the phone's real status bar takes it, so it
 # blends with the screen once the drawn status bar is hidden (see mark_status_bar).
-THEME = {'index.html': '#0B040A', 'HomeV2.html': '#030910', 'MyMenu.html': '#000000',
+THEME = {'index.html': '#0B040A', 'HomeV2.html': '#030910', 'MyMenu.html': '#000000', 'MyMenuV1.html': '#000000',
          'PlanMenu.html': '#3D3D3D', 'TodayMeals-detail.html': '#0B0B0B'}
 
 
