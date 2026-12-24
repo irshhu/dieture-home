@@ -17,6 +17,7 @@ window.SITEMAP = [
       { title: 'Today’s meals', screens: [['Today’s meals', 'TodayMeals.html'], ['Dish details', 'TodayMeals-detail.html']] },
       { title: 'My menu', href: 'MyMenu.html' },
       { title: 'My menu v1', href: 'MyMenuV1.html' },
+      { title: 'My menu v2', href: 'MyMenuV2.html' },
       { title: 'Shop', href: 'Shop.html' },
       { title: 'Cart', screens: [['Your cart', 'Cart.html'], ['Added to delivery', 'Cart-done.html']] },
       { title: 'Your progress', href: 'Progress.html' },

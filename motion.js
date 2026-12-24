@@ -16,7 +16,7 @@
   html.classList.add('intro');
   setTimeout(function () { html.classList.remove('intro'); }, 1400);
   // Bottom-nav tabs: moving between these crossfades under a still navbar.
-  var TABS = { 'index': 1, '': 1, 'HomeV2': 1, 'Shop': 1, 'MyMenu': 1, 'MyMenuV1': 1, 'Support': 1, 'Address': 1 };
+  var TABS = { 'index': 1, '': 1, 'HomeV2': 1, 'Shop': 1, 'MyMenu': 1, 'MyMenuV1': 1, 'MyMenuV2': 1, 'Support': 1, 'Address': 1 };
   function isTab(url) { return !!TABS[nameOf(url)]; }
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !e.activation || !e.activation.entry) return;
