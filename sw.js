@@ -3,7 +3,7 @@
 // Pages: network first, so a new deploy shows up right away; saved copy offline.
 // Scripts, styles, data: network first too. Images and fonts: saved copy first.
 // The cache name changes whenever a file does.
-var VERSION = 'bf6bea32dfd8';
+var VERSION = 'aa9f47e7b0e6';
 var CACHE = 'dieture-' + VERSION;
 var PRECACHE = [
   '/',
@@ -249,6 +249,9 @@ var PRECACHE = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/maskable-512.png',
+  '/shots/ib-android.png',
+  '/shots/ib-instagram.png',
+  '/shots/ib-safari.png',
   '/vendor/lottie_light.min.js'
 ];
 
