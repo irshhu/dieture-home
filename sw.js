@@ -3,7 +3,7 @@
 // Pages: network first, so a new deploy shows up right away; saved copy offline.
 // Scripts, styles, data: network first too. Images and fonts: saved copy first.
 // The cache name changes whenever a file does.
-var VERSION = 'aa9f47e7b0e6';
+var VERSION = '3e1ffcbdcb2c';
 var CACHE = 'dieture-' + VERSION;
 var PRECACHE = [
   '/',
@@ -28,6 +28,7 @@ var PRECACHE = [
   '/index.html',
   '/install.js',
   '/manifest.webmanifest',
+  '/menu-versions.js',
   '/motion.js',
   '/runtime.js',
   '/shell.css',

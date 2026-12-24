@@ -180,3 +180,23 @@ html.intro #phone > div > .sr-scroll > header { animation-name: fade; }
 #install-bar .ib-help p { margin: 0 0 10px; }
 #install-bar .ib-help .ib-btn { width: 100%; }
 #sidenav .sn-install { margin: 16px 12px 0; height: 36px; border: 1px solid #DADADA; border-radius: 18px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+/* My Menu version picker: press and hold the My Menu tab (menu-versions.js). */
+nav.tabbar a { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#menu-versions { position: fixed; inset: 0; z-index: 1100; font-family: 'Poppins', system-ui, sans-serif; }
+#menu-versions .mv-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0); transition: background 200ms ease; }
+#menu-versions.on .mv-scrim { background: rgba(0, 0, 0, 0.18); }
+#menu-versions .mv-card {
+  position: absolute; width: 220px; box-sizing: border-box; padding: 8px; border-radius: 18px; background: #FFFFFF;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transform: scale(0.85) translateY(8px); opacity: 0; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+#menu-versions.on .mv-card { transform: none; opacity: 1; }
+#menu-versions .mv-title { padding: 6px 10px 8px; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: #8A8A8A; }
+#menu-versions button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-radius: 12px; background: none; font: inherit; text-align: left; color: #0A0A0A; cursor: pointer; }
+#menu-versions button:hover:not(:disabled), #menu-versions button[aria-checked="true"] { background: #F3F3F3; }
+#menu-versions button:disabled { cursor: default; color: #A6A6A6; }
+#menu-versions .mv-tag { min-width: 30px; height: 24px; padding: 0 8px; box-sizing: border-box; border-radius: 12px; background: #0A0A0A; color: #FFFFFF; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+#menu-versions button:disabled .mv-tag { background: #E6E6E6; color: #8A8A8A; }
+#menu-versions .mv-note { flex: 1; font-size: 13px; line-height: 18px; }
+#menu-versions .mv-check { width: 16px; font-size: 14px; font-weight: 600; color: #8F1440; }
