@@ -54,6 +54,7 @@ PAGE = """<!doctype html>
 <script type="text/x-dc" id="dc-logic" data-props='{props}'>{logic}</script>
 <script src="sitemap.js"></script>
 <script src="sidebar.js"></script>
+<script src="install.js"></script>
 <script src="runtime.js"></script>
 <script>if ('serviceWorker' in navigator) {{ var hadSW = !!navigator.serviceWorker.controller, reloaded = false; navigator.serviceWorker.addEventListener('controllerchange', function () {{ if (hadSW && !reloaded) {{ reloaded = true; location.reload(); }} }}); addEventListener('load', function () {{ navigator.serviceWorker.register('/sw.js'); }}); }}</script>
 </body>
